@@ -31,10 +31,12 @@ const fmt = (t, a) => {
     const k = kon[idx];
     const namn = S.namn[idx];
     if (typ === 'genital') return k === 'man' ? 'kuk' : k === 'kvinna' ? 'fitta' : 'mellan benen';
+    if (typ === 'egen') return k === 'man' ? 'sin egen kuk' : k === 'kvinna' ? 'sin egen fitta' : 'sig själv mellan benen';
     if (typ === 'oral') return `ger ${namn} oralsex`;
     return '';
   };
   return t.replace(/@(as|bs|a|b)(?![a-zåäö])/g, (_, k) => ({ a: S.namn[a], b: S.namn[1 - a], as: gen(S.namn[a]), bs: gen(S.namn[1 - a]) })[k])
+    .replace(/@egenA/g, ord('a', 'egen')).replace(/@egenB/g, ord('b', 'egen'))
     .replace(/@genitalA/g, ord('a', 'genital')).replace(/@genitalB/g, ord('b', 'genital'))
     .replace(/@oralA/g, ord('a', 'oral')).replace(/@oralB/g, ord('b', 'oral'));
 };
@@ -49,7 +51,7 @@ function start() {
   if (S.g) return visa(fyll(), h('h1', {}, 'Ni är inte klara med varandra.'), h('p.svag', {}, S.g.slut ? 'Finalen väntar.' : `Senast var ni på ”${NIVA[S.g.niva].namn}”.`), fyll(),
     knapp('Fortsätt', () => { st.vackLjud(); fortsatt(); }), tomknapp('Avsluta den kvällen', () => { minns(); S.g = null; spara(); start(); }));
   if (S.namn.length === 2) return visa(fyll(), h('h1.titel', {}, 'Imma'), h('p', {}, `Välkomna tillbaka, ${S.namn[0]} och ${S.namn[1]}.`), fyll(), skuldrad(),
-    knapp('Kom närmare', () => { st.vackLjud(); setup(); }), tomknapp('Byt namn', namn), h('div.rad', {}, lank('Egna kort', egna), lank('Inställningar', () => meny()), lank('Favoriter', favoriter)));
+    knapp('Kom närmare', () => { st.vackLjud(); if (!S.kon?.every(Boolean)) return namn(); setup(); }), tomknapp('Byt namn', namn), h('div.rad', {}, lank('Egna kort', egna), lank('Inställningar', () => meny()), lank('Favoriter', favoriter)));
   namn();
 }
 function setup() {
@@ -75,7 +77,8 @@ function setup() {
     { id: 'breeding', namn: 'Inuti' },
     { id: 'hair', namn: 'Håret' },
     { id: 'choke', namn: 'Halsen' },
-    { id: 'peg', namn: 'Leksaken in' }
+    { id: 'peg', namn: 'Leksaken in' },
+    { id: 'penetration', namn: 'Precis utanför' }
   ];
   const kinks = kinkLista.map(k => h('label', { style: 'display:flex;align-items:center;gap:10px;min-height:36px;' }, h('input', { type: 'checkbox', checked: S.kinks[k.id] !== false, onchange: e => { S.kinks[k.id] = e.target.checked; spara(); } }), k.namn));
   visa(h('h1', {}, 'Hur vill ni ha det ikväll?'), h('h2', {}, 'Intensitet'), h('div', {}, ...intens), h('h2', {}, 'Läge'), h('div', {}, ...lage), h('h2', {}, 'Innehåll (avmarkera det ni vill hoppa över)'), h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;' }, ...kinks), fyll(), knapp('Börja', () => { st.vackLjud(); nyKvall(); }));

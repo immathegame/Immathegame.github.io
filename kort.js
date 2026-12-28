@@ -156,7 +156,7 @@ export const LOCKELSE = [
   { id: 'nekad', h: 4, slut: 'Inget mer nej. @a, ge @b allt som har hållits inne sedan början.', namn: 'Nekad', kort: [
     { x: '@a, för handen in mellan @bs ben i tio sekunder. Res dig och gå. Räkna till trettio innan du kommer tillbaka.' },
     { x: '@b får se @a njuta, på armlängds avstånd, med händerna bakom ryggen.', t: 180 },
-    { x: '@b använder munnen på @a tills tiden är ute. @b får inte röra sitt eget @genitalB under tiden.', t: 420 },
+    { x: '@b använder munnen på @a tills tiden är ute. @b får inte röra @egenB under tiden.', t: 420 },
     { x: '@b har väntat hela kvällen. @a, låt @b få det. Nästan. Nästan. Nu.', t: 480, dold: 1 }] },
   { id: 'mycket', h: 4, slut: '@a, ta @b över kanten och låt handen ligga kvar. Rör dig igen först när skalven nästan har lagt sig.', namn: 'Efterskalv', not: 'Allt är känsligare efteråt. ”Stopp” gäller direkt.', kort: [
     { x: '@a, kyss @bs hals precis under örat. Stanna kvar på samma punkt hela tiden.', t: 60 },
@@ -255,7 +255,7 @@ export const LOCKELSE = [
     { x: '@a, fortsätt. Kyss och låt tungan snudda. Långsamt och mjukt.', t: 150 },
     { x: '@a, sära försiktigt och använd tungan. @b får stöna i kudden.', t: 240, dold: 1 },
     { x: 'Tungan där bak och handen framme. Samma takt tills @b skakar.', t: 360, dold: 1 }] },
-  { id: 'nastan', h: 4, slut: 'Nästan in. Men inte riktigt.', namn: 'Nästan', kort: [
+  { id: 'nastan', h: 4, slut: 'Nästan in. Men inte riktigt.', namn: 'Precis utanför', kort: [
     { x: '@a, pressa könet mot @bs mellan benen. Kläderna är kvar. Rör dig långsamt fram och tillbaka.' },
     { x: '@a, dra ner @bs underkläder precis så att spetsen nuddar. Håll kvar där och rör dig lite.', t: 120 },
     { x: '@a, glid fram och tillbaka precis utanför. @b får dra dig närmare men inte in.', t: 180, dold: 1 },
@@ -437,7 +437,7 @@ export const FORBUD = [
   { h: 2, till: 4, x: 'Inga händer under kläderna, om inte ett kort säger det' },
   { h: 2, till: 4, x: '@b får inte ta av sig något själv' },
   { h: 3, till: 5, x: '@b måste fråga ”får jag?” före varje beröring' },
-  { h: 3, till: 5, x: 'Ingen får röra sitt eget @genitalA eller @genitalB. Bara den andre får göra det.' },
+  { h: 3, till: 5, x: 'Ingen får röra sig själv mellan benen. Bara den andre får göra det.' },
   { h: 4, till: 6, x: '@b får inte komma utan att @a säger ja högt' },
   { h: 5, till: 7, x: 'Ingen får komma före finalen' }];
 
