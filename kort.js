@@ -217,7 +217,7 @@ export const LOCKELSE = [
     { x: '@a, stanna inuti när det händer. Håll kvar en stund.', t: 360, dold: 1 }] },
   { id: 'choke', h: 3, tung: 1, slut: '@a, handen om @bs hals. Lätt.', namn: 'Halsen', not: 'Lätt tryck. Släpp direkt om det känns fel.', kort: [
     { x: '@a, lägg handen löst om @bs hals. Kyss @b. Känn pulsen.' },
-    { x: '@a, håll handen om @bs hals medan du tar @b. Lätt tryck.', t: 180 },
+    { x: '@a, lägg handen mjukt om @bs hals medan du rör @b mellan benen. Lätt tryck, eller inget alls.', t: 180 },
     { x: 'Håll kvar när det närmar sig. Släpp när @b kommer.', t: 360, dold: 1 }] },
   { id: 'breeding', h: 3, tung: 1, slut: '@a, säg det när du kommer in i @b.', namn: 'Fyll mig', kort: [
     { x: '@a, viska: ”Jag vill fylla dig.” @b drar @a intill sig eller lägger sig på rygg.' },
