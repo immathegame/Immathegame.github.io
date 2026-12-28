@@ -27,7 +27,7 @@ export const LOCKELSE = [
   { id: 'klader', h: 2, slut: 'Dra på er något igen. Gör det en gång till, som om ni redan var sena.', namn: 'Kläderna på', kort: [
     { x: '@a, ta tag i @bs kläder och dra @b nära. Knäpp upp en enda sak. Knäpp igen den.', kl: 1 },
     { x: 'Tryck er mot varandra med alla kläder på. Inget får knäppas upp, hur gärna ni än vill.', t: 120, kl: 1 },
-    { x: 'Ni har bråttom. Flytta bara undan det som absolut är i vägen.', t: 300 }] },
+    { x: 'En snabbis med kläderna på. Knäpp bara upp det ni måste, och ha sex som om ni ska vara ute genom dörren om fem minuter.', t: 300 }] },
   { id: 'olja', h: 2, slut: 'Allt är halt, varmt och ert. @a, avsluta det händerna började.', namn: 'Varma händer', kort: [
     { x: '@a, visa med ett finger i @bs handflata hur du tänker röra resten.' },
     { x: '@a, värm händerna och massera @bs rygg. Gå lägre för varje varv, och vänd precis innan det blir för mycket.', t: 180 },
