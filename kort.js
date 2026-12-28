@@ -239,6 +239,41 @@ export const LOCKELSE = [
     { x: '@a, viska något rått i @bs öra.' },
     { x: '@a, säg det medan du tar @b.', t: 180 },
     { x: 'Säg det när @b kommer. Sedan kyss mjukt.', t: 300, dold: 1 }] },
+  { id: 'edging2', h: 3, tung: 1, slut: '@a, för @b till gränsen om och om igen. Släpp inte förrän @b ber.', namn: 'Mer på gränsen', kort: [
+    { x: '@a, rör @b långsamt. Stanna varje gång andningen ändras. Vänta. Börja om.' },
+    { x: '@a, för @b nära tre gånger. Varje gång tar du bort handen eller munnen precis innan.', t: 240 },
+    { x: '@a, håll @b precis på gränsen. @b får säga ”snälla”. Först då får @a fortsätta.', t: 360, dold: 1 },
+    { x: 'Ingen mer väntan. @a, ta @b hela vägen. Stanna inte.', t: 480, dold: 1 }] },
+  { id: 'anal2', h: 4, tung: 1, stegvis: 1, slut: '@a tar @b bakifrån. Långsamt och djupt.', namn: 'Mer bakvägen', not: 'Mycket glidmedel. Stanna om det gör ont.', kort: [
+    { x: '@a, massera @bs rumpa och området mellan. Glidmedel. Långsamt.' },
+    { x: '@a, ett finger. Cirkla och tryck in lite. @b styr takten.', t: 180 },
+    { x: '@a, två fingrar eller leksak. @b lutar sig mot det. Den andra handen framifrån.', t: 300, dold: 1 },
+    { x: '@a tar @b bakifrån. @b bestämmer djupet. Rör framifrån hela vägen.', t: 480, dold: 1 }] },
+  { id: 'rim', h: 3, slut: '@a, använd munnen där bak. Långsamt.', namn: 'Med munnen bak', kort: [
+    { x: '@b på mage. @a, kyss längs ryggen ner till svanskotan. Stanna där.' },
+    { x: '@a, fortsätt. Kyss och låt tungan snudda. Långsamt och mjukt.', t: 150 },
+    { x: '@a, sära försiktigt och använd tungan. @b får stöna i kudden.', t: 240, dold: 1 },
+    { x: 'Tungan där bak och handen framme. Samma takt tills @b skakar.', t: 360, dold: 1 }] },
+  { id: 'dom', h: 3, tung: 1, slut: '@a styr helt. @b lyder.', namn: 'Dominant', kort: [
+    { x: '@a, säg till @b: ”Ikväll bestämmer jag. Du gör som jag säger.”' },
+    { x: '@a ger tre tydliga order. @b följer dem utan att diskutera.', t: 120 },
+    { x: '@a bestämmer ställning och tempo. @b tar emot och får bara säga ”ja” eller ”mer”.', t: 300, dold: 1 },
+    { x: '@a tar @b som @a vill. @b kommer bara när @a säger till.', t: 480, dold: 1 }] },
+  { id: 'sub', h: 3, tung: 1, slut: '@b ger sig helt. @a tar hand om resten.', namn: 'Undergiven', kort: [
+    { x: '@b, säg till @a: ”Jag vill att du bestämmer ikväll.”' },
+    { x: '@b ligger stilla. @a får göra vad @a vill. @b svarar bara med kroppen.', t: 180 },
+    { x: '@b på knä eller på rygg. @a använder @b. @b får be om mer men inte styra.', t: 300, dold: 1 },
+    { x: '@b ger sig helt. @a tar @b hela vägen och bestämmer när det är över.', t: 480, dold: 1 }] },
+  { id: 'switch', h: 3, slut: 'Ni byter vem som styr mitt i.', namn: 'Switch', kort: [
+    { x: 'En av er styr de första minuterna. Sedan byter ni.' },
+    { x: '@a styr. Efter en stund säger @a: ”Nu är det din tur.” @b tar över.', t: 180 },
+    { x: 'Byt tre gånger. Den som styr bestämmer ställning och tempo varje gång.', t: 360, dold: 1 },
+    { x: 'Sista bytet. Den som styr sist tar den andre hela vägen.', t: 480, dold: 1 }] },
+  { id: 'service', h: 2, slut: '@b tjänar @a. Fokus på den andres njutning.', namn: 'Tjänande', kort: [
+    { x: '@b, fråga: ”Vad vill du att jag gör för dig?”' },
+    { x: '@b använder händer och mun bara för @as njutning. @a behöver inte ge tillbaka.', t: 180 },
+    { x: '@b på knä. @a tar emot. @b stannar tills @a är nöjd.', t: 300, dold: 1 },
+    { x: '@b fortsätter tills @a kommer. Sedan tar @b hand om efteråt.', t: 420, dold: 1 }] },
 ];
 
 // Korta frågekort som kan dyka upp lite när som helst.

@@ -128,9 +128,10 @@ function kinkOk(l) {
     public: 'public', hair: 'hair', peg: 'peg', degrade: 'bdsm',
     bunden: 'bondage', utstrackt: 'bondage', smisk: 'smisk', straff: 'smisk',
     mun: 'oral', uppassad: 'oral', dyrka: 'oral',
-    bakvag: 'anal', kyssen: 'anal', smycke: 'anal',
+    bakvag: 'anal', kyssen: 'anal', smycke: 'anal', anal2: 'anal', rim: 'anal',
     leksak: 'leksaker', tron: 'femdom', order: 'dominance', titel: 'dominance', agd: 'dominance',
-    vanta: 'edging', be: 'edging'
+    dom: 'dominance', sub: 'submission', switch: 'dominance', service: 'submission',
+    vanta: 'edging', be: 'edging', edging2: 'edging'
   };
   const kink = map[l.id];
   return !kink || S.kinks[kink] !== false;
