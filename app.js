@@ -1,4 +1,4 @@
-import { NIVA, LOCKELSE, SANNING, SAMTAL, GOR, DUELL, FORBUD, MAKT, FORLUST, BREV, FINAL, EFTERAT } from './kort.js';
+import { NIVA, LOCKELSE, SANNING, SAMTAL, OPPEN, GOR, DUELL, FORBUD, MAKT, FORLUST, BREV, FINAL, EFTERAT } from './kort.js';
 import * as st from './stamning.js';
 import { blotta } from './blotta.js';
 import { handelser } from './handelser.js';
@@ -117,9 +117,18 @@ function samtal() {
     visa(fyll(), h('p.svag', {}, `${k.q} ${svar}.`), h('h1', {}, fmt(rad, a)), h('p', {}, k.f), fyll(), h('p.svag', {}, `${S.namn[b]}, hur låter det?`), knapp('Det vill jag med', med), h('div.rad', {}, tomknapp('Bra att veta', () => klarMedKort()), tomknapp('Inte min grej', () => klarMedKort())));
   } }, h('b', {}, svar)))), lank('Nej, inte den här', () => { g.tur = b; tur(); }));
 }
+/* Är du öppen för det här? Säger den första nej slipper den andra svara. */
+function oppen() {
+  const g = S.g, a = g.tur, b = 1 - a, pool = OPPEN.filter(([n, , id]) => n <= g.niva && g.mott[id] !== 'sen' && !(id === 'klader' && g.naken)); if (!pool.length) return samtal();
+  const [, vad, id] = dra(pool, x => 'o' + x[2]), fraga = `Är du öppen för ${vad}?`, SVAR = [['Ja', 2], ['Nyfiken', 1], ['Nej', 0]];
+  const stall = (vem, forst) => visa(h('p.svag', {}, forst === undefined ? `${S.namn[vem]}, vad säger du?` : `${S.namn[1 - vem]} sa ${forst === 2 ? 'ja' : 'nyfiken'}. ${S.namn[vem]}, och du?`), fyll(), h('h1', {}, fraga), fyll(), h('div', {}, SVAR.map(([t, v]) => h('button.val', { onclick: () => forst === undefined && v ? stall(b, v) : klar(forst ?? 0, v) }, h('b', {}, t)))), lank('Hoppa över', () => { g.tur = b; tur(); }));
+  const klar = (x, y) => { const ja = x && y; if (ja) g.trad = id; else g.mott[id] = 'sen'; spara(); if (ja) st.klang();
+    visa(fyll(), h('p.svag', {}, vad[0].toUpperCase() + vad.slice(1)), h('h1', {}, ja ? x + y === 4 ? 'Ni vill båda.' : 'Ni är nyfikna.' : 'Inte ikväll.'), h('p', {}, ja ? 'Det kan dyka upp när ni är varma nog.' : 'Då vet ni det. Det kommer inte upp mer ikväll.'), fyll(), knapp('Fortsätt', () => klarMedKort())); };
+  stall(a);
+}
 function sanning() {
   const e = Math.random() < .35 && eget('t'); if (e) return kort(e);
-  if (Math.random() < .55) return samtal();
+  { const t = Math.random(); if (t < .4) return oppen(); if (t < .7) return samtal(); }
   const g = S.g, a = g.tur, k = dra(SANNING[g.niva], x => x.q);
   visa(h('p.svag', {}, `${S.namn[a]}, tryck på ditt svar. Du behöver inte säga något.`), fyll(), h('h1', {}, k.q), fyll(), h('div', {}, k.o.map(([svar, x, t]) => h('button.val', { onclick: () => kort({ x, t, a, rubrik: svar }, { oppet: true }) }, h('b', {}, svar)))), lank('Nej, inte den här', () => { g.tur = 1 - a; tur(); }));
 }

@@ -250,6 +250,12 @@ export const SAMTAL = [
   { h: 3, q: 'Vad är jag nyfiken på att prova?', f: 'Vad skulle få det att kännas bra?', o: [['Något med makt', '@a är nyfiken på att ge eller ta kontroll.', 'agd'], ['Något nytt för kroppen', '@a är nyfiken på ställen ni sällan rör.', 'bakvag'], ['Något i fantasin', '@a är nyfiken på att låtsas.', 'fantasi']] },
   { h: 3, q: 'Hur vill jag ha det direkt efteråt?', f: 'Vad brukar saknas?', o: [['Håll om mig', '@a vill ligga kvar nära.'], ['Mer', '@a är inte klar efter en gång.', 'mycket'], ['En stund för mig själv', '@a behöver landa först.']] }];
 
+// ”Är du öppen för …?” [nivå, fråga, ämne]. Ett nej tar bort ämnet för kvällen, två ja väcker det.
+export const OPPEN = [
+  [1, 'sex framför en spegel', 'spegel'], [1, 'sex i duschen', 'dusch'], [1, 'en snabbis med kläderna på', 'klader'], [1, 'rollspel', 'roller'], [1, 'råa ord', 'ord'], [1, 'ögonbindel', 'bindel'],
+  [2, 'is mot huden', 'is'], [2, 'att den ena bestämmer allt i en kvart', 'order'], [2, 'att få ett sugmärke', 'marken'], [2, 'att bli kallad något särskilt', 'titel'], [2, 'att gnida er mot varandra utan att gå hela vägen', 'utanpa'], [2, 'oralsex åt varandra samtidigt', 'mun'], [2, 'leksaker', 'leksak'], [2, 'lätt smisk', 'smisk'],
+  [3, 'att få händerna bundna', 'bunden'], [3, 'att bli bunden vid sängen', 'utstrackt'], [3, 'att hållas kvar på gränsen länge', 'vanta'], [3, 'att fortsätta efter att du har kommit', 'mycket'], [3, 'att röra dig själv medan den andra tittar', 'titta'], [3, 'att fantisera om en tredje person', 'fantasi'], [3, 'att någon sitter på den andras ansikte', 'tron'], [3, 'ett finger där bak', 'bakvag'], [3, 'en tunga där bak', 'kyssen'], [3, 'en plugg', 'smycke']];
+
 export const GOR = [null, [
   { x: '@a, titta på @bs mun, sedan halsen, sedan nedåt. @b står still och låter det synas.', t: 45 },
   { x: '@a, säg @bs namn tre gånger, närmare örat för varje gång. Den sista ska bara vara luft.' },
