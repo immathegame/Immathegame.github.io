@@ -144,16 +144,20 @@ function kort(k, o = {}) {
   under.append(lank('Visa kortet', bort));
 }
 let pausad = false;
+// Speltid i ms: högst fyra minuter, hemlig tid högst tre.
+const speltid = k => (k.dold ? Math.min(k.t || 75, 180) * (.55 + Math.random() * .45) : Math.min(k.t || 75, 240)) * 1000;
+const HEMLIG = 'Hemlig tid, högst tre minuter.', SNART = 25000;
 function timer(k, text, klar, knappText = 'Vidare') {
-  let kvar = (k.dold ? k.t * (.65 + Math.random() * .7) : k.t) * 1000; const hel = kvar; let sist = performance.now(), slag = 0, las;
-  const siffra = h('span', {}, ''), hj = h('div.hjarta', { role: 'timer' }, siffra);
-  visa(fyll(), hj, h('p.stor', { style: text.length > 90 ? 'font-size:27px;line-height:1.2' : 'font-size:33px;line-height:1.15' }, text), k.dold && h('p.svag', {}, 'Sluta inte förrän ni hör mig.'), fyll(), tomknapp(knappText, () => klar()));
+  let kvar = speltid(k); const hel = kvar; let sist = performance.now(), slag = 0, las;
+  const siffra = h('span', {}, ''), hj = h('div.hjarta', { role: 'timer' }, siffra), rad = k.dold ? h('p.svag', {}, HEMLIG) : null;
+  visa(fyll(), hj, h('p.stor', { style: text.length > 90 ? 'font-size:27px;line-height:1.2' : 'font-size:33px;line-height:1.15' }, text), rad, fyll(), tomknapp(knappText, () => klar()));
   const vaken = () => navigator.wakeLock?.request('screen').then(l => { if (id) las = l; else l.release(); }).catch(() => {});
   const id = { v: setInterval(() => {
     const nu = performance.now(); if (pausad) { sist = nu; return; } kvar -= nu - sist; sist = nu;
     if (!k.dold) { const s = Math.max(0, Math.ceil(kvar / 1000)); siffra.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
+    if (rad && kvar < SNART) rad.textContent = 'Snart.';
     if (nu > slag) { slag = nu + 1150 - 600 * (1 - kvar / hel); st.slag(); hj.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' }); }
-    if (kvar <= 0) { st.klang(); stopp?.(); stopp = null; siffra.textContent = 'Nu'; scen.querySelector('.knapp').replaceWith(knapp('Vidare', () => klar())); }
+    if (kvar <= 0) { st.klang(); stopp?.(); stopp = null; siffra.textContent = 'Nu'; if (rad) rad.textContent = 'Tiden är slut.'; scen.querySelector('.knapp').replaceWith(knapp('Vidare', () => klar())); if (S.g && sjalv()) { const t = setTimeout(() => klar(), 4000); stopp = () => clearTimeout(t); } }
   }, 100) };
   vaken(); stopp = () => { clearInterval(id.v); las?.release().catch(() => {}); };
 }
@@ -171,18 +175,18 @@ function rulla() {
   g.forra = ''; rull(valjKort());
 }
 function rull(k, o = {}) {
-  const g = S.g, text = k.sagt ? `”${k.x.replace(/”/g, '’')}”` : fmt(k.x, k.a); let kvar = (k.t || 75) * (k.dold ? .7 + Math.random() * .6 : 1) * 1000, sist = performance.now(), slag = 0, tryck = sist, las, lever = true;
+  const g = S.g, text = k.sagt ? `”${k.x.replace(/”/g, '’')}”` : fmt(k.x, k.a); let kvar = speltid(k), sist = performance.now(), slag = 0, tryck = sist, las, lever = true;
   const slut = () => { tagit(k); o.klar ? o.klar() : klarMedKort(); }, nej = () => { if (k.lock) g.mott[k.lock.id] = 'sen'; if (o.passa) return o.passa(); g.tur = 1 - g.tur; tur(); };
   const mer = () => { const nu = performance.now(); if (nu - tryck < 1200) return; tryck = nu; st.slag();
     if (k.lock) villMer(k);
     if (k.lock && !o.klar) { tagit(k); if (kan(k.lock, 1)) { g.hetta = Math.min(100, g.hetta + 8); g.antal++; spara(); return rull({ ...lockSteg(k.lock, k.a), rubrik: 'Mer' }); } }
     kvar += 60000; mer0 += 60000; svar.textContent = 'Mer då.'; svar.animate([{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 0 }], 2600); spara(); };
-  const svar = h('span.svar', { 'aria-live': 'polite' }), hj = h('span.puls', { 'aria-hidden': 'true' }), hel = kvar, matare = h('b'); let mer0 = 0;
-  const yta = h('button.yta' + (k.het ? '.het' : '') + (text.length > 125 ? '.lang' : ''), { onclick: mer }, hj, k.rubrik && h('span.svag', {}, k.rubrik), h('span.text', {}, text), k.not && h('span.svag.liten', {}, fmt(k.not, k.a)), k.dold && h('span.svag.liten', {}, 'Hemlig tid. Jag byter när den är slut.'), svar);
+  const svar = h('span.svar', { 'aria-live': 'polite' }), hj = h('span.puls', { 'aria-hidden': 'true' }), hel = kvar, matare = h('b'), rad = k.dold ? h('span.svag.liten', {}, HEMLIG) : null; let mer0 = 0;
+  const yta = h('button.yta' + (k.het ? '.het' : '') + (text.length > 125 ? '.lang' : ''), { onclick: mer }, hj, k.rubrik && h('span.svag', {}, k.rubrik), h('span.text', {}, text), k.not && h('span.svag.liten', {}, fmt(k.not, k.a)), rad, svar);
   const vand = k.lock || (/@a/.test(k.x) && /@b/.test(k.x)) ? tomknapp('Tvärtom', () => rull({ ...k, a: 1 - k.a }, o)) : null;
   visa(k.dold ? null : h('div.prickar', { 'aria-hidden': 'true' }, h('i', {}, matare)), yta, g.forbud.length ? h('p.svag.liten', {}, g.forbud.map(f => fmt(f.x, f.a)).join('. ') + '.') : null, h('div.rad', {}, tomknapp('Nej', nej), vand, tomknapp('Vidare', slut)));
   st.vibrera([40, 60, 40]); if (st.val.rost) st.las(text); spara();
-  const id = setInterval(() => { const nu = performance.now(); if (pausad) { sist = nu; return; } kvar -= nu - sist; sist = nu; matare.style.transform = `scaleX(${1 - Math.max(0, kvar) / (hel + mer0)})`;
+  const id = setInterval(() => { const nu = performance.now(); if (pausad) { sist = nu; return; } kvar -= nu - sist; sist = nu; matare.style.transform = `scaleX(${1 - Math.max(0, kvar) / (hel + mer0)})`; if (rad) rad.textContent = kvar < SNART ? 'Snart.' : HEMLIG;
     if (nu > slag) { slag = nu + 1150 - g.niva * 60; st.slag(); hj.animate([{ transform: 'scale(1)', opacity: .5 }, { transform: 'scale(1.16)', opacity: .95 }, { transform: 'scale(1)', opacity: .5 }], { duration: 520, easing: 'ease-out' }); }
     if (kvar <= 0) { st.klang(); slut(); } }, 100);
   navigator.wakeLock?.request('screen').then(l => { if (lever) las = l; else l.release(); }).catch(() => {});
