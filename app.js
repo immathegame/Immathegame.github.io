@@ -176,13 +176,13 @@ function rull(k, o = {}) {
   const mer = () => { const nu = performance.now(); if (nu - tryck < 1200) return; tryck = nu; st.slag();
     if (k.lock) villMer(k);
     if (k.lock && !o.klar) { tagit(k); if (kan(k.lock, 1)) { g.hetta = Math.min(100, g.hetta + 8); g.antal++; spara(); return rull({ ...lockSteg(k.lock, k.a), rubrik: 'Mer' }); } }
-    kvar += 60000; svar.textContent = 'Mer då.'; svar.animate([{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 0 }], 2600); spara(); };
-  const svar = h('span.svar', { 'aria-live': 'polite' }), hj = h('span.puls', { 'aria-hidden': 'true' });
-  const yta = h('button.yta' + (k.het ? '.het' : '') + (text.length > 125 ? '.lang' : ''), { onclick: mer }, hj, k.rubrik && h('span.svag', {}, k.rubrik), h('span.text', {}, text), k.not && h('span.svag.liten', {}, fmt(k.not, k.a)), svar);
+    kvar += 60000; mer0 += 60000; svar.textContent = 'Mer då.'; svar.animate([{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 0 }], 2600); spara(); };
+  const svar = h('span.svar', { 'aria-live': 'polite' }), hj = h('span.puls', { 'aria-hidden': 'true' }), hel = kvar, matare = h('b'); let mer0 = 0;
+  const yta = h('button.yta' + (k.het ? '.het' : '') + (text.length > 125 ? '.lang' : ''), { onclick: mer }, hj, k.rubrik && h('span.svag', {}, k.rubrik), h('span.text', {}, text), k.not && h('span.svag.liten', {}, fmt(k.not, k.a)), k.dold && h('span.svag.liten', {}, 'Hemlig tid. Jag byter när den är slut.'), svar);
   const vand = k.lock || (/@a/.test(k.x) && /@b/.test(k.x)) ? tomknapp('Tvärtom', () => rull({ ...k, a: 1 - k.a }, o)) : null;
-  visa(yta, g.forbud.length ? h('p.svag.liten', {}, g.forbud.map(f => fmt(f.x, f.a)).join('. ') + '.') : null, h('div.rad', {}, tomknapp('Nej', nej), vand, tomknapp('Vidare', slut)));
+  visa(k.dold ? null : h('div.prickar', { 'aria-hidden': 'true' }, h('i', {}, matare)), yta, g.forbud.length ? h('p.svag.liten', {}, g.forbud.map(f => fmt(f.x, f.a)).join('. ') + '.') : null, h('div.rad', {}, tomknapp('Nej', nej), vand, tomknapp('Vidare', slut)));
   st.vibrera([40, 60, 40]); if (st.val.rost) st.las(text); spara();
-  const id = setInterval(() => { const nu = performance.now(); if (pausad) { sist = nu; return; } kvar -= nu - sist; sist = nu;
+  const id = setInterval(() => { const nu = performance.now(); if (pausad) { sist = nu; return; } kvar -= nu - sist; sist = nu; matare.style.transform = `scaleX(${1 - Math.max(0, kvar) / (hel + mer0)})`;
     if (nu > slag) { slag = nu + 1150 - g.niva * 60; st.slag(); hj.animate([{ transform: 'scale(1)', opacity: .5 }, { transform: 'scale(1.16)', opacity: .95 }, { transform: 'scale(1)', opacity: .5 }], { duration: 520, easing: 'ease-out' }); }
     if (kvar <= 0) { st.klang(); slut(); } }, 100);
   navigator.wakeLock?.request('screen').then(l => { if (lever) las = l; else l.release(); }).catch(() => {});

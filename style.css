@@ -105,7 +105,11 @@ h1.small { font-size: clamp(54px, 16.5vw, 82px); line-height: .98; }
 .rulle.satt { opacity: 1; text-shadow: 0 0 34px var(--glod); }
 .prickar { display: flex; gap: 8px; }
 .prickar i { flex: 1; height: 5px; border-radius: 3px; background: var(--kant); transition: background .5s; }
-.prickar .pa { background: var(--text); }
+.prickar i { overflow: hidden; }
+.prickar b { display: block; height: 100%; background: var(--text); transform: scaleX(0); transform-origin: left; }
+.bana { position: relative; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+.bana > :not(.puls) { position: relative; }
+.bana h1 { font-size: clamp(42px, 12.5vw, 62px); }
 #scen .kort.het { background: linear-gradient(165deg, #ff5a36, #b3122c 60%, #6d0a22); border-radius: 30px; padding: 30px 26px; box-shadow: 0 0 110px -8px #ff4a2e; animation: glod 2.4s ease-in-out infinite; }
 #scen .kort.het .svag { color: #fff; }
 @keyframes glod { 50% { box-shadow: 0 0 150px 14px #ff4a2e; } }
