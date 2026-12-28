@@ -1,4 +1,4 @@
-import { NIVA, LOCKELSE, SANNING, SAMTAL, OPPEN, GOR, DUELL, FORBUD, MAKT, FORLUST, BREV, FINAL, EFTERAT, FRAGOR } from './kort.js';
+import { NIVA, LOCKELSE, SANNING, SAMTAL, OPPEN, GOR, DUELL, FORBUD, MAKT, FORLUST, BREV, FINAL, EFTERAT, FRAGOR, EFTERVARD } from './kort.js';
 import * as st from './stamning.js';
 import { PLAGG, passar, efter } from './klader.js';
 import { blotta } from './blotta.js';
@@ -6,7 +6,7 @@ import { handelser } from './handelser.js';
 
 const $ = id => document.getElementById(id), scen = $('scen'), ark = $('ark'), svart = $('svart');
 const KEY = 'imma.v1';
-const tom = () => ({ ok: false, namn: [], egna: [], n: {}, minne: {}, brev: [], sist: null, val: { ljud: true, vib: true, rost: false, auto: true }, g: null });
+const tom = () => ({ ok: false, namn: [], egna: [], n: {}, minne: {}, brev: [], sist: null, intensitet: 'vanligt', lage: 'lang', kinks: {}, favoriter: {}, val: { ljud: true, vib: true, rost: false, auto: true }, g: null });
 let S = tom();
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* börja om */ }
 for (const k of Object.keys(S)) if (!(k in tom())) delete S[k]; // rensa sådant som äldre versioner sparat
@@ -43,8 +43,9 @@ function setup() {
   S.intensitet = S.intensitet || 'vanligt';
   S.lage = S.lage || 'lang';
   S.kinks = S.kinks || {};
-  const intens = ['mjukt', 'vanligt', 'utan broms'].map(i => h('button.val', { onclick: () => { S.intensitet = i; spara(); setup(); } }, h('b', {}, i.charAt(0).toUpperCase() + i.slice(1)), h('span', {}, i === 'mjukt' ? 'Långsammare och mjukare' : i === 'vanligt' ? 'Som vanligt' : 'Fullt ut från början')));
-  const lage = ['snabb', 'lang', 'overraska', 'en styr', 'fragor forst'].map(l => h('button.val', { onclick: () => { S.lage = l; spara(); setup(); } }, h('b', {}, l === 'snabb' ? 'Snabb' : l === 'lang' ? 'Lång kväll' : l === 'overraska' ? 'Överraska oss' : l === 'en styr' ? 'En styr' : 'Frågor först'), h('span', {}, l === 'snabb' ? '20–30 min' : l === 'lang' ? 'En hel kväll' : l === 'overraska' ? 'Helt slumpmässigt' : l === 'en styr' ? 'En person styr hela kvällen' : 'Bara frågor i början, sedan handling')));
+  const valdStyle = aktiv => aktiv ? 'box-shadow:inset 3px 0 0 var(--text);padding-left:14px;' : 'opacity:.65;';
+  const intens = ['mjukt', 'vanligt', 'utan broms'].map(i => h('button.val', { style: valdStyle(S.intensitet === i), 'aria-pressed': String(S.intensitet === i), onclick: () => { S.intensitet = i; spara(); setup(); } }, h('b', {}, i.charAt(0).toUpperCase() + i.slice(1)), h('span', {}, i === 'mjukt' ? 'Långsammare och mjukare' : i === 'vanligt' ? 'Som vanligt' : 'Startar hetare, snabbare tempo')));
+  const lage = ['snabb', 'lang', 'overraska', 'en styr', 'fragor forst'].map(l => h('button.val', { style: valdStyle(S.lage === l), 'aria-pressed': String(S.lage === l), onclick: () => { S.lage = l; spara(); setup(); } }, h('b', {}, l === 'snabb' ? 'Snabb' : l === 'lang' ? 'Lång kväll' : l === 'overraska' ? 'Överraska oss' : l === 'en styr' ? 'En styr' : 'Frågor först'), h('span', {}, l === 'snabb' ? '20–30 min' : l === 'lang' ? 'En hel kväll' : l === 'overraska' ? 'Slumpar nivå och upplägg' : l === 'en styr' ? 'En person styr hela kvällen' : 'Bara frågor i början, sedan handling')));
   const kinkLista = [
     { id: 'dominance', namn: 'En styr' },
     { id: 'submission', namn: 'En ger sig' },
@@ -63,28 +64,36 @@ function setup() {
     { id: 'choke', namn: 'Halsen' },
     { id: 'peg', namn: 'Leksaken in' }
   ];
-  const kinks = kinkLista.map(k => h('label', {}, h('input', { type: 'checkbox', checked: S.kinks[k.id] !== false, onchange: e => { S.kinks[k.id] = e.target.checked; spara(); } }), ' ' + k.namn));
-  visa(h('h1', {}, 'Hur vill ni ha det ikväll?'), h('h2', {}, 'Intensitet'), ...intens, h('h2', {}, 'Läge'), ...lage, h('h2', {}, 'Kinks (avmarkera det ni vill undvika)'), ...kinks, fyll(), knapp('Börja', () => { st.vackLjud(); nyKvall(); }));
+  const kinks = kinkLista.map(k => h('label', { style: 'display:flex;align-items:center;gap:10px;min-height:36px;' }, h('input', { type: 'checkbox', checked: S.kinks[k.id] !== false, onchange: e => { S.kinks[k.id] = e.target.checked; spara(); } }), k.namn));
+  visa(h('h1', {}, 'Hur vill ni ha det ikväll?'), h('h2', {}, 'Intensitet'), h('div', {}, ...intens), h('h2', {}, 'Läge'), h('div', {}, ...lage), h('h2', {}, 'Innehåll (avmarkera det ni vill hoppa över)'), h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;' }, ...kinks), fyll(), knapp('Börja', () => { st.vackLjud(); nyKvall(); }));
 }
 function favoriter() {
-  const fav = Object.entries(S.minne || {}).filter(([id, namn]) => S.favoriter?.[id]);
-  visa(h('h1', {}, 'Favoriter'), fav.length ? null : h('p.svag', {}, 'Inga sparade än. Markera kort ni gillar under spelet.'), ...fav.map(([id, namn]) => h('p', {}, namn)), fyll(), knapp('Stäng', start));
+  S.favoriter = S.favoriter || {};
+  const fav = Object.entries(S.favoriter).filter(([, v]) => v).map(([id]) => ({ id, namn: S.minne?.[id] || amne(id)?.namn || id }));
+  visa(h('h1', {}, 'Favoriter'), fav.length ? h('ul.lista', {}, fav.map(({ id, namn }) => h('li.rad', { style: 'align-items:center' }, h('span', {}, namn), h('button.lank', { style: 'flex:none', onclick: () => { delete S.favoriter[id]; spara(); favoriter(); } }, 'Ta bort')))) : h('p.svag', {}, 'Inga sparade än. Tryck på ”Spara favorit” på ett kort ni gillar.'), fyll(), knapp('Stäng', start));
 }
 function namn() {
   const f = [0, 1].map(i => h('input.falt', { value: S.namn[i] || '', maxLength: 14, autocomplete: 'off', placeholder: i ? 'Den andra' : 'Den ena', 'aria-label': i ? 'Den andras namn' : 'Den enas namn', oninput: () => { k.disabled = !ok(); } }));
   const ok = () => f.every(x => x.value.trim()) && f[0].value.trim() !== f[1].value.trim();
-  const k = knapp('Kom närmare', () => { S.namn = f.map(x => x.value.trim()); nyKvall(); }); k.disabled = !ok();
+  const k = knapp('Kom närmare', () => { S.namn = f.map(x => x.value.trim()); spara(); setup(); }); k.disabled = !ok();
   visa(h('h1', {}, 'Vilka är ni ikväll?'), h('p.svag', {}, 'Era egna namn, eller några ni bara använder i kväll.'), ...f, fyll(), h('p.svag', {}, 'Lägg mobilen mellan er. Allt på skärmen är för er båda, om jag inte säger till.'), k);
 }
 
 /* ---------- Kvällen ---------- */
 function nyKvall() {
-  const g = S.g = { niva: 1, max: 6, hetta: 0, tur: Math.random() * 2 | 0, forbud: [], mott: {}, fas: {}, mer: {}, trad: null, antal: 0, slut: null, forra: '', klad: [3, 3], start: Date.now(), lage: S.lage || 'lang', styr: null }, l = amne(S.sist?.id);
-  if (S.lage === 'en styr') {
+  const int = S.intensitet || 'vanligt', valtLage = S.lage || 'lang';
+  const startNiva = int === 'utan broms' ? 3 : 1;
+  const g = S.g = { niva: startNiva, max: 6, hetta: 0, tur: Math.random() * 2 | 0, forbud: [], mott: {}, fas: {}, mer: {}, trad: null, antal: 0, slut: null, forra: '', klad: startNiva >= 3 ? [2, 2] : [3, 3], start: Date.now(), intensitet: int, lage: valtLage, styr: null };
+  if (valtLage === 'overraska') {
+    g.niva = slump([1, 2, 3]);
+    g.klad = g.niva >= 3 ? [2, 2] : [3, 3];
+    if (Math.random() < .35) g.fragorKvar = 3;
+  }
+  if (valtLage === 'en styr') {
     visa(fyll(), h('h1', {}, 'Vem styr ikväll?'), fyll(), ...[0, 1].map(i => knapp(S.namn[i], () => { g.styr = i; g.tur = i; spara(); fortsattNy(); })), lank('Ingen, vanligt', () => { g.lage = 'lang'; fortsattNy(); }));
     return;
   }
-  if (S.lage === 'fragor forst') {
+  if (valtLage === 'fragor forst') {
     g.fragorKvar = 4;
   }
   fortsattNy();
@@ -92,7 +101,7 @@ function nyKvall() {
 function fortsattNy() {
   const g = S.g, l = amne(S.sist?.id);
   if (!l) { spara(); return tur(); }
-  g.niva = 2; g.trad = l.id; g.fas[l.id] = Math.max(0, Math.min(S.sist.steg, l.kort.length - 1) - (l.stegvis ? 2 : 0)); spara();
+  g.niva = Math.max(g.niva, 2); g.trad = l.id; g.fas[l.id] = Math.max(0, Math.min(S.sist.steg, l.kort.length - 1) - (l.stegvis ? 2 : 0)); spara();
   visa(fyll(), h('p.svag', {}, 'Sist stannade ni vid'), h('h1.small', {}, l.namn), h('p.stor', {}, 'Inte ikväll.'), fyll(), knapp('Kom', tur), lank('Börja om från början', () => { S.sist = null; nyKvall(); }));
 }
 const amne = id => LOCKELSE.find(l => l.id === id);
@@ -217,7 +226,13 @@ function chansa() {
   const p = v.filter(x => x[0] !== g.forra), vad = slump(p.flatMap(([n, k]) => Array(k).fill(n))); g.forra = vad;
   if (vad === 'hand') H.hand(() => klarMedKort()); else if (vad === 'forbud') forbud(); else if (vad === 'makt') makt(); else if (vad === 'over') kort(over); else duell();
 }
-function klarMedKort(poang = 1) { const g = S.g; g.antal++; g.tyst = 0; g.lugnt = (g.lugnt || 0) + 1; g.hetta = Math.min(100, g.hetta + (sjalv() ? [0, 0, 0, 0, 20, 17, 15] : [0, 34, 25, 17, 17, 17, 15])[g.niva] * poang); g.tur = 1 - g.tur; tur(); }
+function klarMedKort(poang = 1) {
+  const g = S.g; g.antal++; g.tyst = 0; g.lugnt = (g.lugnt || 0) + 1;
+  const intFaktor = g.intensitet === 'mjukt' ? .7 : g.intensitet === 'utan broms' ? 1.4 : 1;
+  const lageFaktor = g.lage === 'snabb' ? 1.5 : 1;
+  g.hetta = Math.min(100, g.hetta + (sjalv() ? [0, 0, 0, 0, 20, 17, 15] : [0, 34, 25, 17, 17, 17, 15])[g.niva] * poang * intFaktor * lageFaktor);
+  g.tur = 1 - g.tur; tur();
+}
 
 /* Ett kort: blottas på olika sätt, sedan text, eventuell timer, klart eller passa. */
 function kort(k, o = {}) {
@@ -231,9 +246,20 @@ function kort(k, o = {}) {
   const passa = () => { if (k.lock) g.mott[k.lock.id] = 'sen'; if (o.passa) return o.passa(); g.tur = 1 - g.tur; tur(); };
   const ruta = h('div.kort.dolt' + (text.length > 125 ? '.lang' : '') + (o.glod ? '.het' : ''), {}, k.rubrik && h('p.svag', {}, k.rubrik), h('p.text', { tabIndex: -1 }, text), k.not && h('p.svag.liten', {}, fmt(k.not, k.a)));
   const under = h('div.in', { style: 'animation:none;display:flex;flex-direction:column;gap:10px' });
+  const favKnapp = () => {
+    if (!k.lock) return null;
+    S.favoriter = S.favoriter || {};
+    const id = k.lock.id;
+    const b = lank(S.favoriter[id] ? 'Sparad som favorit' : 'Spara favorit', () => {
+      if (S.favoriter[id]) delete S.favoriter[id]; else { S.favoriter[id] = true; S.minne[id] = k.lock.namn; }
+      b.textContent = S.favoriter[id] ? 'Sparad som favorit' : 'Spara favorit';
+      spara();
+    });
+    return b;
+  };
   const fram = () => {
     ruta.classList.remove('dolt'); if (st.val.rost) st.las(text);
-    under.replaceChildren(...(k.t ? [knapp(slump(['Börja', 'Nu', 'Gör det']), () => timer(k, text, klar)), h('div.rad', {}, tomknapp('Nej', passa), tomknapp('Redan gjort', klar))] : [knapp('Klart', klar), tomknapp('Nej', passa)]), ...(st.rost() ? [lank('Läs upp', () => st.las(text))] : []));
+    under.replaceChildren(...(k.t ? [knapp(slump(['Börja', 'Nu', 'Gör det']), () => timer(k, text, klar)), h('div.rad', {}, tomknapp('Nej', passa), tomknapp('Redan gjort', klar))] : [knapp('Klart', klar), tomknapp('Nej', passa)]), ...(st.rost() ? [lank('Läs upp', () => st.las(text))] : []), ...(k.lock ? [favKnapp()] : []));
   };
   visa(ruta, under);
   if (o.oppet) return fram();
@@ -332,7 +358,7 @@ function final() {
   if (k === 'skuld') return vidare(); // från en äldre version
   if (k.lock) k.lock = amne(k.lock.id); sjalv() && k.t && g.slut.i ? rull(k, { klar: vidare, passa: vidare }) : kort(k, { klar: vidare, passa: vidare });
 }
-function efterat(i = 0, lista = EFTERAT) {
+function efterat(i = 0, lista = [...EFTERAT, ...EFTERVARD.map(e => e.x)]) {
   topp(); st.niva(1); st.varme(.15);
   if (i < lista.length) { visa(fyll(), h('h1', {}, lista[i]), fyll(), knapp(i < lista.length - 1 ? 'Nästa' : 'Klart', () => efterat(i + 1, lista))); st.niva(1); st.varme(.15); return; }
   if (!S.g.brev && S.brev.length < 4 && S.g.antal > 5) return brev(Math.random() * 2 | 0, 'Innan ni somnar', () => efterat(i, lista));
