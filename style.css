@@ -64,8 +64,6 @@ label > span { display: block; margin-bottom: 7px; color: var(--svag); }
 .kort canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: pointer; transition: opacity .7s; border-radius: 30px; }
 .lager { position: absolute; inset: 0; border-radius: 30px; overflow: hidden; touch-action: none; transition: opacity .5s; font: italic 400 30px/1.1 Newsreader, serif; }
 .lager.borta { pointer-events: none; }
-.glas { width: 100%; display: grid; place-items: center; color: #2e080b; background: radial-gradient(circle at 50% 50%, #e6a895, #a8574e); }
-.glas.borta, .morker.borta { opacity: 0; }
 .ledtext { position: absolute; left: 0; right: 0; bottom: 30px; text-align: center; pointer-events: none; color: #ffe6dc; transition: opacity .3s; }
 .tyg { position: absolute; top: 0; bottom: 0; width: 50.2%; background: repeating-linear-gradient(115deg, rgba(255, 255, 255, .025) 0 2px, transparent 2px 5px), linear-gradient(100deg, #4a0d18, #7d1a28 55%, #5a101c); transition: transform .5s cubic-bezier(.5, 0, .2, 1); }
 .tyg.v { left: 0; }
@@ -82,15 +80,6 @@ label > span { display: block; margin-bottom: 7px; color: var(--svag); }
 .knappt .ledtext { bottom: 3%; font-size: 24px; }
 .knappen { position: absolute; left: 50%; width: 60px; height: 60px; padding: 0; margin: -30px 0 0 -30px; border-radius: 50%; background: radial-gradient(circle at 38% 40%, #4a0d18 0 3px, transparent 4px), radial-gradient(circle at 62% 40%, #4a0d18 0 3px, transparent 4px), radial-gradient(circle at 38% 62%, #4a0d18 0 3px, transparent 4px), radial-gradient(circle at 62% 62%, #4a0d18 0 3px, transparent 4px), radial-gradient(circle at 40% 30%, #f7d5b5, #b87a50 85%); transition: transform .35s, opacity .35s; }
 .knappen:disabled { transform: translateY(40px) rotate(80deg) scale(.5); opacity: 0; }
-.morker { background: #080203; cursor: pointer; }
-.morker.lyser { -webkit-mask: radial-gradient(circle 110px at var(--x) var(--y), transparent 40%, #000 100%); mask: radial-gradient(circle 110px at var(--x) var(--y), transparent 40%, #000 100%); }
-.morker .ledtext { bottom: 46%; }
-.lyser .ledtext { opacity: 0; }
-.halva { width: 100%; height: 100%; overflow-wrap: anywhere; padding: 8px; font: inherit; touch-action: none; }
-.par .tyg { transition: transform .5s, filter .5s; }
-.par .tyg.varm { filter: brightness(1.75) saturate(1.2); }
-.viska { width: 100%; color: var(--text); }
-.viskad { animation: in 1s both; }
 .dolt > .text, .dolt > .svag { visibility: hidden; }
 .brickor { display: flex; flex-direction: column; gap: 6px; }
 .bricka { text-align: left; min-height: 44px; padding: 9px 16px; border-radius: 16px; background: rgba(18, 5, 8, .55); font-size: 15px; width: 100%; }
