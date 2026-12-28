@@ -57,8 +57,8 @@ const amne = id => LOCKELSE.find(l => l.id === id);
 const starkast = () => { const g = S.g; return LOCKELSE.filter(l => g.mott[l.id] === 'ja').sort((a, b) => (g.mer?.[b.id] || 0) - (g.mer?.[a.id] || 0) || (g.fas[b.id] || 0) - (g.fas[a.id] || 0)); };
 const minns = () => { const l = S.g && starkast()[0]; if (l) S.sist = { id: l.id, steg: S.g.fas[l.id] || 0 }; };
 const fortsatt = () => S.g.slut ? final() : tur();
-// Nästa steg i ett ämne. På de hetaste nivåerna hoppar vi över uppvärmningen.
-function stegFor(l) { const g = S.g; let f = Math.max(g.fas[l.id] || 0, l.stegvis ? 0 : g.niva >= 6 ? 2 : g.niva >= 5 ? 1 : 0); while (l.kort[f]?.kl && g.naken) f++; return f; }
+// Nästa steg i ett ämne. Från Hett hoppar vi över uppvärmningen.
+function stegFor(l) { const g = S.g; let f = Math.max(g.fas[l.id] || 0, l.stegvis ? 0 : g.niva >= 6 ? 2 : g.niva >= 5 || (g.niva === 4 && l.h < 4) ? 1 : 0); while (l.kort[f]?.kl && g.naken) f++; return f; }
 const kan = (l, extra = 0) => { const g = S.g, f = stegFor(l); return g.mott[l.id] !== 'sen' && f < l.kort.length && Math.min(6, l.h + f) <= Math.min(6, g.niva + extra) && !(l.id === 'klader' && g.naken); };
 function lockKort(extra = 0) {
   const g = S.g, t = amne(g.trad); if (t && Math.random() < .45 && kan(t, 1)) return { ...lockSteg(t, g.tur), rubrik: `${t.namn}, igen` };
