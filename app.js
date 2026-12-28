@@ -58,8 +58,10 @@ const starkast = () => { const g = S.g; return LOCKELSE.filter(l => g.mott[l.id]
 const minns = () => { const l = S.g && starkast()[0]; if (l) S.sist = { id: l.id, steg: S.g.fas[l.id] || 0 }; };
 const fortsatt = () => S.g.slut ? final() : tur();
 // Nästa steg i ett ämne. Från Hett hoppar vi över uppvärmningen.
-function stegFor(l) { const g = S.g; let f = Math.max(g.fas[l.id] || 0, l.stegvis ? 0 : g.niva >= 6 ? 2 : g.niva >= 5 || (g.niva === 4 && l.h < 4) ? 1 : 0); while (l.kort[f]?.kl && g.naken) f++; return f; }
-const kan = (l, extra = 0) => { const g = S.g, f = stegFor(l); return g.mott[l.id] !== 'sen' && f < l.kort.length && Math.min(6, l.h + f) <= Math.min(6, g.niva + extra) && !(l.id === 'klader' && g.naken); };
+// Hett börjar på steg 2, Kokande på steg 3 och Utan broms på det hetaste steget.
+const golv = l => l.stegvis ? 0 : Math.min(l.kort.length - 1, [0, 0, 0, 0, l.h < 4 ? 1 : 0, 2, 3][S.g.niva]);
+function stegFor(l) { const g = S.g; let f = Math.max(g.fas[l.id] || 0, golv(l)); while (l.kort[f]?.kl && g.naken) f++; return f; }
+const kan = (l, extra = 0) => { const g = S.g, f = stegFor(l); return g.mott[l.id] !== 'sen' && f < l.kort.length && (f <= golv(l) || Math.min(6, l.h + f) <= Math.min(6, g.niva + extra)) && !(l.id === 'klader' && g.naken) && !(l.stegvis && g.niva > 5 && !g.fas[l.id]); };
 function lockKort(extra = 0) {
   const g = S.g, t = amne(g.trad); if (t && Math.random() < .45 && kan(t, 1)) return { ...lockSteg(t, g.tur), rubrik: `${t.namn}, igen` };
   const k = dra(LOCKELSE.filter(l => kan(l, extra)).flatMap(l => l.tung ? [l, l, l] : [l]), l => 'l' + l.id + stegFor(l)); return k && lockSteg(k, g.tur);
@@ -144,8 +146,8 @@ function kort(k, o = {}) {
   under.append(lank('Visa kortet', bort));
 }
 let pausad = false;
-// Speltid i ms: högst fyra minuter, hemlig tid högst tre.
-const speltid = k => (k.dold ? Math.min(k.t || 75, 180) * (.55 + Math.random() * .45) : Math.min(k.t || 75, 240)) * 1000;
+// Speltid i ms: högst tre minuter, vill man ha mer trycker man.
+const speltid = k => (k.dold ? Math.min(k.t || 75, 180) * (.55 + Math.random() * .45) : Math.min(k.t || 75, 180)) * 1000;
 const HEMLIG = 'Hemlig tid, högst tre minuter.', SNART = 25000;
 function timer(k, text, klar, knappText = 'Vidare') {
   let kvar = speltid(k); const hel = kvar; let sist = performance.now(), slag = 0, las;
