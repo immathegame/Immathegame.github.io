@@ -1,4 +1,4 @@
-import { NIVA, LOCKELSE, SANNING, GOR, DUELL, FORBUD, MAKT, FORLUST, BREV, FINAL, EFTERAT } from './kort.js';
+import { NIVA, LOCKELSE, SANNING, SAMTAL, GOR, DUELL, FORBUD, MAKT, FORLUST, BREV, FINAL, EFTERAT } from './kort.js';
 import * as st from './stamning.js';
 import { blotta } from './blotta.js';
 import { handelser } from './handelser.js';
@@ -79,7 +79,7 @@ function tur() {
   g.lugnt ??= 0; if (g.lugnt >= 2 && (g.lugnt > 2 || Math.random() < .6)) { g.lugnt = 0; return H.hand(tur); }
   const val = (t, s, f) => h('button.val', { onclick: f }, h('b', {}, t), h('span', {}, s));
   visa(fyll(), h('h1', {}, `${S.namn[g.tur]}, din tur.`), fyll(),
-    h('div', {}, val('Gör', 'Låt kroppen svara', () => gor()), val('Chansa', g.niva < g.max ? 'En duell, en bonusbana, eller något från nivån över' : 'En duell, en bonusbana, eller något ni inte såg komma', () => chansa()), g.niva < 5 && !g.tyst && val('Sanning', 'Tryck på svaret, så händer det', () => sanning())), brickor());
+    h('div', {}, val('Gör', 'Låt kroppen svara', () => gor()), val('Chansa', g.niva < g.max ? 'En duell, en bonusbana, eller något från nivån över' : 'En duell, en bonusbana, eller något ni inte såg komma', () => chansa()), g.niva < 5 && !g.tyst && val('Sanning', 'Tryck på svaret, resten sköter spelet', () => sanning())), brickor());
 }
 function brickor() {
   const g = S.g, b = g.forbud.map(f => h('button.bricka', { onclick: () => brutet(f) }, h('em', {}, 'Förbjudet: '), fmt(f.x, f.a)));
@@ -109,8 +109,17 @@ function skulder() {
   oppna(h('h1', {}, S.brev.length ? 'Obetalt' : 'Allt är betalt'), S.brev.length ? null : h('p.svag', {}, 'Än så länge.'), ...S.brev.map(b => h('section.skuld', {}, h('p.svag', {}, `${b.vem} är skyldig. ${kvarText(b)}.`), h('p.stor', { style: 'font-size:27px;line-height:1.16' }, b.text), h('div.rad', {}, ...['Betald', 'Stryk den'].map(t => tomknapp(t, () => { S.brev.splice(S.brev.indexOf(b), 1); spara(); st.klang(); skulder(); }))))), fyll(), knapp('Stäng', () => { stang(); if (!S.g) start(); }));
 }
 const skuldrad = () => S.brev.length ? h('button.bricka', { onclick: skulder }, S.brev.length === 1 ? 'En obetald skuld. ' : `${S.brev.length} obetalda skulder. `, h('em', {}, kvarText([...S.brev].sort((a, b) => a.till - b.till)[0]))) : null;
+/* Berätta hur du vill ha det. Inget behöver hända nu, men ett delat ja kan dyka upp senare. */
+function samtal() {
+  const g = S.g, a = g.tur, b = 1 - a, k = dra(SAMTAL.filter(x => x.h <= g.niva && x.h >= g.niva - 1), x => x.q);
+  visa(h('p.svag', {}, `${S.namn[a]}, tryck på ditt svar.`), fyll(), h('h1', {}, k.q), fyll(), h('div', {}, k.o.map(([svar, rad, id]) => h('button.val', { onclick: () => {
+    const l = amne(id), med = () => { if (l && g.mott[id] !== 'sen') g.trad = id; klarMedKort(); };
+    visa(fyll(), h('p.svag', {}, `${k.q} ${svar}.`), h('h1', {}, fmt(rad, a)), h('p', {}, k.f), fyll(), h('p.svag', {}, `${S.namn[b]}, hur låter det?`), knapp('Det vill jag med', med), h('div.rad', {}, tomknapp('Bra att veta', () => klarMedKort()), tomknapp('Inte min grej', () => klarMedKort())));
+  } }, h('b', {}, svar)))), lank('Nej, inte den här', () => { g.tur = b; tur(); }));
+}
 function sanning() {
   const e = Math.random() < .35 && eget('t'); if (e) return kort(e);
+  if (Math.random() < .55) return samtal();
   const g = S.g, a = g.tur, k = dra(SANNING[g.niva], x => x.q);
   visa(h('p.svag', {}, `${S.namn[a]}, tryck på ditt svar. Du behöver inte säga något.`), fyll(), h('h1', {}, k.q), fyll(), h('div', {}, k.o.map(([svar, x, t]) => h('button.val', { onclick: () => kort({ x, t, a, rubrik: svar }, { oppet: true }) }, h('b', {}, svar)))), lank('Nej, inte den här', () => { g.tur = 1 - a; tur(); }));
 }
@@ -249,7 +258,7 @@ function efterat(i = 0, lista = EFTERAT) {
 const stang = () => { ark.hidden = true; ark.replaceChildren(); };
 const oppna = (...b) => { ark.replaceChildren(h('div', {}, ...b)); ark.hidden = false; ark.scrollTop = 0; ark.querySelector('button')?.focus({ preventScroll: true }); };
 function regler() {
-  oppna(h('h1', {}, 'Reglerna'), h('ul.lista', {}, ['Gör, Chansa eller Sanning. Ni turas om.', 'Varje kort gör er varmare. När det inte går att hålla emot längre väljer ni tillsammans om ni går vidare.', 'Ibland händer det något mellan korten. Häng med.', 'Från ”Hett” byter korten av sig själva. Tryck var som helst för mer.', 'Bryter någon ett förbud trycker ni på det. Spelet säger direkt vad den som föll ska göra.', 'Säg nej när du vill. Ingen frågar varför, och det kommer inte tillbaka ikväll.', 'Ett skuldebrev ska betalas inom en månad. Det går alltid att säga nej, både när det skrivs och när det drivs in.', 'Säger någon ”stopp” så stannar ni. Pausknappen uppe till höger släcker skärmen.'].map(x => h('li', {}, x))), fyll(), knapp('Stäng', stang));
+  oppna(h('h1', {}, 'Reglerna'), h('ul.lista', {}, ['Gör, Chansa eller Sanning. Ni turas om. Sanning kan leda till något direkt, eller bara berätta hur du vill ha det.', 'Varje kort gör er varmare. När det inte går att hålla emot längre väljer ni tillsammans om ni går vidare.', 'Ibland händer det något mellan korten. Häng med.', 'Från ”Hett” byter korten av sig själva. Tryck var som helst för mer.', 'Bryter någon ett förbud trycker ni på det. Spelet säger direkt vad den som föll ska göra.', 'Säg nej när du vill. Ingen frågar varför, och det kommer inte tillbaka ikväll.', 'Ett skuldebrev ska betalas inom en månad. Det går alltid att säga nej, både när det skrivs och när det drivs in.', 'Säger någon ”stopp” så stannar ni. Pausknappen uppe till höger släcker skärmen.'].map(x => h('li', {}, x))), fyll(), knapp('Stäng', stang));
 }
 function meny() {
   const g = S.g, vx = (n, t) => { const b = h('button.kryss', { role: 'switch', 'aria-checked': String(S.val[n]), onclick: () => { S.val[n] = st.val[n] = !S.val[n]; b.setAttribute('aria-checked', S.val[n]); st.vackLjud(); spara(); } }, h('i'), h('span', {}, t)); return b; };
