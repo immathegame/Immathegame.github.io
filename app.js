@@ -42,7 +42,7 @@ function namn() {
   const f = [0, 1].map(i => h('input.falt', { value: S.namn[i] || '', maxLength: 14, autocomplete: 'off', placeholder: i ? 'Den andra' : 'Den ena', 'aria-label': i ? 'Den andras namn' : 'Den enas namn', oninput: () => { k.disabled = !ok(); } }));
   const ok = () => f.every(x => x.value.trim()) && f[0].value.trim() !== f[1].value.trim();
   const k = knapp('Kom närmare', () => { S.namn = f.map(x => x.value.trim()); nyKvall(); }); k.disabled = !ok();
-  visa(h('h1', {}, 'Vilka är ni ikväll?'), h('p.svag', {}, 'Era egna namn, eller några ni bara använder i kväll.'), ...f, fyll(), k);
+  visa(h('h1', {}, 'Vilka är ni ikväll?'), h('p.svag', {}, 'Era egna namn, eller några ni bara använder i kväll.'), ...f, fyll(), h('p.svag', {}, 'Lägg mobilen mellan er. Allt på skärmen är för er båda, om jag inte säger till.'), k);
 }
 
 /* ---------- Kvällen ---------- */
@@ -267,7 +267,7 @@ function efterat(i = 0, lista = EFTERAT) {
 const stang = () => { ark.hidden = true; ark.replaceChildren(); };
 const oppna = (...b) => { ark.replaceChildren(h('div', {}, ...b)); ark.hidden = false; ark.scrollTop = 0; ark.querySelector('button')?.focus({ preventScroll: true }); };
 function regler() {
-  oppna(h('h1', {}, 'Reglerna'), h('ul.lista', {}, ['Gör, Chansa eller Sanning. Ni turas om. Sanning kan leda till något direkt, eller bara berätta hur du vill ha det.', 'Varje kort gör er varmare. När det inte går att hålla emot längre väljer ni tillsammans om ni går vidare.', 'Ibland händer det något mellan korten. Häng med.', 'Från ”Hett” byter korten av sig själva. Tryck var som helst för mer.', 'Bryter någon ett förbud trycker ni på det. Spelet säger direkt vad den som föll ska göra.', 'Säg nej när du vill. Ingen frågar varför, och det kommer inte tillbaka ikväll.', 'Ett skuldebrev ska betalas inom en månad. Det går alltid att säga nej, både när det skrivs och när det drivs in.', 'Säger någon ”stopp” så stannar ni. Pausknappen uppe till höger släcker skärmen.'].map(x => h('li', {}, x))), fyll(), knapp('Stäng', stang));
+  oppna(h('h1', {}, 'Reglerna'), h('ul.lista', {}, ['Skärmen är öppen för er båda. Bara hemliga uppdrag läser ni en i taget.', 'Gör, Chansa eller Sanning. Ni turas om. Sanning kan leda till något direkt, eller bara berätta hur du vill ha det.', 'Varje kort gör er varmare. När det inte går att hålla emot längre väljer ni tillsammans om ni går vidare.', 'Ibland händer det något mellan korten. Häng med.', 'Från ”Hett” byter korten av sig själva. Tryck var som helst för mer.', 'Bryter någon ett förbud trycker ni på det. Spelet säger direkt vad den som föll ska göra.', 'Säg nej när du vill. Ingen frågar varför, och det kommer inte tillbaka ikväll.', 'Ett skuldebrev ska betalas inom en månad. Det går alltid att säga nej, både när det skrivs och när det drivs in.', 'Säger någon ”stopp” så stannar ni. Pausknappen uppe till höger släcker skärmen.'].map(x => h('li', {}, x))), fyll(), knapp('Stäng', stang));
 }
 function meny() {
   const g = S.g, vx = (n, t) => { const b = h('button.kryss', { role: 'switch', 'aria-checked': String(S.val[n]), onclick: () => { S.val[n] = st.val[n] = !S.val[n]; b.setAttribute('aria-checked', S.val[n]); st.vackLjud(); spara(); } }, h('i'), h('span', {}, t)); return b; };
