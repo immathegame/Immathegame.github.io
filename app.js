@@ -145,7 +145,7 @@ function tur() {
   g.lugnt ??= 0; if (g.lugnt >= 2 && (g.lugnt > 2 || Math.random() < .6)) { g.lugnt = 0; return H.hand(tur); }
   const val = (t, s, f) => h('button.val', { onclick: f }, h('b', {}, t), h('span', {}, s));
   visa(fyll(), h('h1', {}, `${S.namn[g.tur]}, din tur.`), fyll(),
-    h('div', {}, val('Gör', 'Låt kroppen svara', () => gor()), val('Chansa', g.niva < g.max ? 'En duell, en bonusbana, eller något från nivån över' : 'En duell, en bonusbana, eller något ni inte såg komma', () => chansa()), g.niva < 5 && !g.tyst && val('Sanning', 'Tryck på svaret, resten sköter spelet', () => sanning())), brickor());
+    h('div', {}, val('Gör', 'Låt kroppen svara', () => gor()), val('Chansa', g.niva < g.max ? 'En duell, en sekvens, eller något från nivån över' : 'En duell, en sekvens, eller något ni inte såg komma', () => chansa()), g.niva < 5 && !g.tyst && val('Sanning', 'Tryck på svaret, resten sköter spelet', () => sanning())), brickor());
 }
 function brickor() {
   const g = S.g, b = g.forbud.map(f => h('button.bricka', { onclick: () => brutet(f) }, h('em', {}, 'Förbjudet: '), fmt(f.x, f.a)));
