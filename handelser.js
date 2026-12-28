@@ -7,9 +7,9 @@ const STUBIN = [null, 'Säg något du vill göra med den andra. Skicka vidare.',
 const VINST = [null, '@a vann. @b, säg det @a helst vill höra.', '@a vann och får en kyss precis där @a pekar.', '@a vann. @b, av med ett plagg. @a väljer.', '@a vann en minut där allt är tillåtet, utom för @b.', '@a vann. @b, ner på knä.', '@a vann och väljer ställning.'];
 const PLOTSLIGT = [
   { h: 1, x: 'Släck alla lampor utom en.' }, { h: 1, x: 'Flytta er så nära att ni delar luft.' }, { h: 1, x: 'Sätt på en låt ni har legat med varandra till. Eller en ni borde ha gjort det till.' },
-  { h: 2, x: 'Frys. Stanna exakt där ni är.', t: 20 }, { h: 2, x: '@b väljer ett plagg. @a tar av sig det.' }, { h: 2, x: 'Ingen får prata förrän nästa kort är klart.' },
-  { h: 3, x: 'Av med ett plagg. Båda. Nu.' }, { h: 3, x: 'Byt rum. Lämna kvar något av det ni har på er.' }, { h: 3, x: '@b blundar tills nästa kort är klart.' },
-  { h: 4, x: 'Allt som är kvar av kläder ska av. Trettio sekunder.', t: 30 }, { h: 4, x: '@as händer hör hemma på @bs kropp tills nästa kort är klart. Hela tiden.' },
+  { h: 2, x: 'Frys. Stanna exakt där ni är.', t: 20 }, { h: 2, x: '@b väljer ett plagg. @a tar av sig det.', kl: 1 }, { h: 2, x: 'Inga ord förrän nästa kort är klart. Bara ljud.', tyst: 1 },
+  { h: 3, x: 'Av med ett plagg. Båda. Nu.', kl: 1 }, { h: 3, x: 'Byt rum. Lämna kvar något av det ni har på er.', kl: 1 }, { h: 3, x: '@b blundar tills nästa kort är klart.' },
+  { h: 4, x: 'Allt som är kvar av kläder ska av. Trettio sekunder.', t: 30, kl: 1, av: 1 }, { h: 4, x: '@as händer hör hemma på @bs kropp tills nästa kort är klart. Hela tiden.' },
   { h: 5, x: 'Byt plats. Den som var underst är det inte längre.' }, { h: 5, x: 'Sluta. Rör er inte. Titta bara.', t: 25 }, { h: 6, x: 'Stanna precis där ni är. Andas. Räkna till tjugo. Fortsätt hårdare.' }];
 const UPPDRAG = ['Få @b att be om något, två gånger.', 'Få @b att ta av sig något utan att du ber om det.', 'Få @b att säga ditt namn, och inte för att ropa på dig.', 'Kyss @b på ett ställe du aldrig har kysst.', 'Rör @bs nacke fem gånger utan att bli påkommen.', 'Få @b att säga ”fortsätt”.', 'Få @b att tappa tråden mitt i en mening.'];
 const EXTRA = [
@@ -78,21 +78,25 @@ export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump,
     };
     visa(fyll(), h('h1', {}, `Lägg mobilen på ${/[sxz]$/i.test(S.namn[b]) ? S.namn[b] : S.namn[b] + 's'} mage.`), h('p', {}, `${S.namn[b]} får inte röra sig på 45 sekunder. ${S.namn[a]} får göra vad som helst, utom att röra mobilen.`), h('p.svag', {}, 'Rör den sig förlorar den som ligger ner.'), fyll(), knapp('Vi är redo', async () => { try { await globalThis.DeviceMotionEvent?.requestPermission?.(); } catch { /* spelas utan sensor */ } kor(); }), lank('Nej, inte nu', klar));
   }
-  function bana(klar) {
+  function bana(klar, sjalv) {
     const g = S.g, b = BANA[g.niva], a = g.tur; let i = -1, kvar = 0, sist = performance.now(), slag = 0;
     const text = h('h1', { 'aria-live': 'assertive' }, ''), prickar = b.steg.map(() => h('i')), start = () => {
       visa(h('div.prickar', { 'aria-hidden': 'true' }, prickar), fyll(), text, fyll(), tomknapp('Avbryt', klar));
-      const nasta = () => { if (++i >= b.steg.length) { clearInterval(id); g.hetta = Math.min(100, g.hetta + 20); st.klang(); visa(fyll(), h('h1', {}, 'Ni klarade banan.'), h('p', {}, 'Det märks.'), fyll(), knapp('Fortsätt', klar)); return; } prickar[i].className = 'pa'; const t = fmt(b.steg[i][0], a); text.textContent = t; text.animate([{ opacity: 0, filter: 'blur(12px)' }, { opacity: 1, filter: 'none' }], 500); kvar = b.steg[i][1] * 1000; if (i) st.klang(); if (st.val.rost) st.las(t); };
+      const nasta = () => { if (++i >= b.steg.length) { clearInterval(id); g.hetta = Math.min(100, g.hetta + 20); st.klang(); visa(fyll(), h('h1', {}, 'Ni klarade banan.'), h('p', {}, 'Det märks.'), fyll(), knapp('Fortsätt', klar)); if (sjalv) { const t = setTimeout(klar, 3500); satt(() => clearTimeout(t)); } return; } prickar[i].className = 'pa'; const t = fmt(b.steg[i][0], a); text.textContent = t; text.animate([{ opacity: 0, filter: 'blur(12px)' }, { opacity: 1, filter: 'none' }], 500); kvar = b.steg[i][1] * 1000; if (i) st.klang(); if (st.val.rost) st.las(t); };
       const id = setInterval(() => { const nu = performance.now(); if (pausad()) { sist = nu; return; } kvar -= nu - sist; sist = nu; if (nu > slag) { slag = nu + 950 - i * 90; st.slag(); } if (kvar <= 0) nasta(); }, 80); satt(() => clearInterval(id)); sist = performance.now(); nasta(); };
+    if (sjalv) return plotsligt(b.namn, start, 2200);
     visa(fyll(), h('p.svag', {}, 'Bonusbana'), h('h1.small', {}, b.namn), h('p', {}, 'Lägg mobilen där ni ser den. Den byter av sig själv, så ni har händerna fria.'), fyll(), knapp('Starta banan', start), lank('Nej, inte nu', klar));
   }
   function extra(klar) { const g = S.g, k = dra(EXTRA.filter(x => x.h <= g.niva + 1 && x.h >= g.niva - 1), x => x.x); plotsligt('Extra hett', () => kort({ ...k, a: g.tur, rubrik: 'Extra hett' }, { oppet: true, glod: true, klar: () => { g.hetta = Math.min(100, g.hetta + 20); klar(); }, passa: klar })); }
-  function avbrott(klar) { const g = S.g, k = dra(PLOTSLIGT.filter(x => x.h <= g.niva && x.h >= g.niva - 1), x => x.x), t = fmt(k.x, g.tur); plotsligt('Plötsligt', () => k.t ? timer({ t: k.t }, t, klar) : (visa(fyll(), h('h1', {}, t), fyll(), knapp('Klart', klar), tomknapp('Nej', klar)))); }
+  function avbrott(klar) { const g = S.g, k = dra(PLOTSLIGT.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && !(x.kl && g.naken)), x => x.x), t = fmt(k.x, g.tur); if (k.av) g.naken = 1; if (k.tyst) g.tyst = 1; plotsligt('Plötsligt', () => k.t ? timer({ t: k.t }, t, klar) : (visa(fyll(), h('h1', {}, t), fyll(), knapp('Klart', klar), tomknapp('Nej', klar)))); }
 
+  // Till det självgående läget: kort som inte kräver att någon trycker.
+  const dragExtra = () => { const g = S.g; return { ...dra(EXTRA.filter(x => x.h <= g.niva && x.h >= g.niva - 1), x => x.x), a: g.tur, rubrik: 'Extra hett', het: 1 }; };
+  const dragAvbrott = () => { const g = S.g, k = dra(PLOTSLIGT.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && !(x.kl && g.naken)), x => x.x); return { t: 25, ...k, a: g.tur, rubrik: 'Plötsligt' }; };
   const ALLA = { extra: [1, 4, extra], bana: [1, 4, bana], hjul: [2, 3, hjul], stubin: [1, 3, stubin], reflex: [1, 2, reflex], stilla: [3, 3, stilla], avbrott: [1, 2, avbrott], uppdrag: [2, 2, uppdrag] };
   function hand(klar, vilken) {
     const g = S.g; g.forut ??= []; const kan = Object.keys(ALLA).filter(k => ALLA[k][0] <= g.niva && !g.forut.includes(k) && (k !== 'uppdrag' || !g.uppdrag?.pagar));
     const k = vilken || slump(kan.flatMap(x => Array(ALLA[x][1]).fill(x))); g.forut = [k, ...g.forut].slice(0, 4); spara(); ALLA[k][2](klar);
   }
-  return { hand, uppdragKlart };
+  return { hand, uppdragKlart, dragExtra, dragAvbrott, bana, stilla };
 }
