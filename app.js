@@ -6,7 +6,7 @@ import { handelser } from './handelser.js';
 
 const $ = id => document.getElementById(id), scen = $('scen'), ark = $('ark'), svart = $('svart');
 const KEY = 'imma.v1';
-const tom = () => ({ ok: false, namn: [], egna: [], n: {}, minne: {}, brev: [], sist: null, intensitet: 'vanligt', lage: 'lang', kinks: {}, favoriter: {}, val: { ljud: true, vib: true, rost: false, auto: true }, g: null });
+const tom = () => ({ ok: false, namn: [], kon: [null, null], egna: [], n: {}, minne: {}, brev: [], sist: null, intensitet: 'vanligt', lage: 'lang', kinks: {}, favoriter: {}, val: { ljud: true, vib: true, rost: false, auto: true }, g: null });
 let S = tom();
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* börja om */ }
 for (const k of Object.keys(S)) if (!(k in tom())) delete S[k]; // rensa sådant som äldre versioner sparat
@@ -24,7 +24,20 @@ let stopp = null; // städar en pågående timer
 function visa(...barn) { stopp?.(); stopp = null; st.tyst(); scen.replaceChildren(h('div.in', {}, ...barn)); scen.scrollTop = 0; topp(); }
 function topp() { const g = S.g; $('topp').hidden = !g; st.niva(g ? g.niva : 1); st.varme(g ? Math.min(1, g.hetta / 100) * .75 + g.niva / 24 : .1); if (g) $('niva').textContent = g.slut ? (g.slut.i < g.slut.steg.length ? 'Finalen' : 'Efteråt') : NIVA[g.niva].namn; }
 const gen = n => /[sxz]$/i.test(n) ? n : n + 's';
-const fmt = (t, a) => t.replace(/@(as|bs|a|b)(?![a-zåäö])/g, (_, k) => ({ a: S.namn[a], b: S.namn[1 - a], as: gen(S.namn[a]), bs: gen(S.namn[1 - a]) })[k]);
+const fmt = (t, a) => {
+  const kon = S.kon || [null, null];
+  const ord = (vem, typ) => {
+    const idx = vem === 'a' ? a : 1 - a;
+    const k = kon[idx];
+    const namn = S.namn[idx];
+    if (typ === 'genital') return k === 'man' ? 'kuk' : k === 'kvinna' ? 'fitta' : 'mellan benen';
+    if (typ === 'oral') return `ger ${namn} oralsex`;
+    return '';
+  };
+  return t.replace(/@(as|bs|a|b)(?![a-zåäö])/g, (_, k) => ({ a: S.namn[a], b: S.namn[1 - a], as: gen(S.namn[a]), bs: gen(S.namn[1 - a]) })[k])
+    .replace(/@genitalA/g, ord('a', 'genital')).replace(/@genitalB/g, ord('b', 'genital'))
+    .replace(/@oralA/g, ord('a', 'oral')).replace(/@oralB/g, ord('b', 'oral'));
+};
 // Dra det som har visats minst gånger, så att inget upprepas i onödan.
 function dra(pool, id) { if (!pool.length) return null; const m = Math.min(...pool.map(k => S.n[id(k)] || 0)), v = slump(pool.filter(k => (S.n[id(k)] || 0) === m)); S.n[id(v)] = m + 1; return v; }
 
@@ -74,9 +87,14 @@ function favoriter() {
 }
 function namn() {
   const f = [0, 1].map(i => h('input.falt', { value: S.namn[i] || '', maxLength: 14, autocomplete: 'off', placeholder: i ? 'Den andra' : 'Den ena', 'aria-label': i ? 'Den andras namn' : 'Den enas namn', oninput: () => { k.disabled = !ok(); } }));
-  const ok = () => f.every(x => x.value.trim()) && f[0].value.trim() !== f[1].value.trim();
-  const k = knapp('Kom närmare', () => { S.namn = f.map(x => x.value.trim()); spara(); setup(); }); k.disabled = !ok();
-  visa(h('h1', {}, 'Vilka är ni ikväll?'), h('p.svag', {}, 'Era egna namn, eller några ni bara använder i kväll.'), ...f, fyll(), h('p.svag', {}, 'Lägg mobilen mellan er. Allt på skärmen är för er båda, om jag inte säger till.'), k);
+  const kon = [0, 1].map(i => h('select.falt', { 'aria-label': i ? 'Den andras kön' : 'Den enas kön', onchange: () => { k.disabled = !ok(); } },
+    h('option', { value: '', selected: !S.kon?.[i] }, 'Välj kön'),
+    h('option', { value: 'kvinna', selected: S.kon?.[i] === 'kvinna' }, 'Kvinna'),
+    h('option', { value: 'man', selected: S.kon?.[i] === 'man' }, 'Man'),
+    h('option', { value: 'annat', selected: S.kon?.[i] === 'annat' }, 'Annat')));
+  const ok = () => f.every(x => x.value.trim()) && f[0].value.trim() !== f[1].value.trim() && kon.every(x => x.value);
+  const k = knapp('Kom närmare', () => { S.namn = f.map(x => x.value.trim()); S.kon = kon.map(x => x.value); spara(); setup(); }); k.disabled = !ok();
+  visa(h('h1', {}, 'Vilka är ni ikväll?'), h('p.svag', {}, 'Era egna namn, eller några ni bara använder i kväll.'), ...f.flatMap((x, i) => [x, kon[i]]), fyll(), h('p.svag', {}, 'Lägg mobilen mellan er. Allt på skärmen är för er båda, om jag inte säger till.'), k);
 }
 
 /* ---------- Kvällen ---------- */
@@ -131,7 +149,8 @@ function kinkOk(l) {
     bakvag: 'anal', kyssen: 'anal', smycke: 'anal', anal2: 'anal', rim: 'anal',
     leksak: 'leksaker', tron: 'femdom', order: 'dominance', titel: 'dominance', agd: 'dominance',
     dom: 'dominance', sub: 'submission', switch: 'dominance', service: 'submission',
-    vanta: 'edging', be: 'edging', edging2: 'edging'
+    vanta: 'edging', be: 'edging', edging2: 'edging', edging3: 'edging', tease: 'edging',
+    nastan: 'penetration'
   };
   const kink = map[l.id];
   return !kink || S.kinks[kink] !== false;

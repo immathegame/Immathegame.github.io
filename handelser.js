@@ -3,7 +3,13 @@ const HJUL = {
   gor: { 1: ['Viska mot', 'Blås på'], 2: ['Kyss', 'Smek', 'Andas mot', 'Bit i'], 4: ['Slicka', 'Sug på', 'Håll fast', 'Pressa läpparna mot'], 5: ['Använd munnen på', 'Släpp inte taget om', 'Krama och kyss', 'Fingra', 'Knulla'] },
   var: { 1: ['örat', 'nacken', 'handleden'], 2: ['halsen', 'nyckelbenet', 'underläppen'], 3: ['magen', 'ryggslutet', 'insidan av låret'], 4: ['bröstet', 'rumpan', 'höften'], 5: ['mellangården', 'innerlåren ända upp', 'hela framsidan', 'fitta', 'kuk', 'röv'] },
   hur: { 1: ['alldeles för långsamt', 'med slutna ögon', 'som om det är förbjudet'], 2: ['utan händer', 'från fel håll först', 'tills det hörs'], 4: ['tills det inte går att ligga still', 'och stanna precis innan', 'medan du säger vad som kommer sen'], 5: ['tills rösten bryts', 'utan att be om lov', 'så hårt ni båda vill', 'tills du kommer', 'djupare'] } };
-const STUBIN = [null, 'Blås på den andras hals. Skicka vidare.', 'Kyss den andras hals, axel eller hand. Skicka vidare.', 'Av med något, eller en hand under kläderna. Skicka vidare.', 'En hand mellan den andras ben, fem sekunder. Skicka vidare.', 'Munnen på den andras insida av låret eller mage, fem sekunder. Skicka vidare.', 'Ner med munnen mellan den andras ben. Fem långa sekunder. Skicka vidare.'];
+const STUBIN = [null,
+  'Håll den andras blick i fem sekunder. Skicka vidare.',
+  'Lägg din hand på den andras lår. Skicka vidare.',
+  'Kyss den andras hals. Skicka vidare.',
+  'Låt din hand glida in under den andras kläder. Skicka vidare.',
+  'Viska vad du vill göra med den andre. Skicka vidare.',
+  'Gör det du just viskade. Skicka vidare.'];
 const PLOTSLIGT = [
   { h: 1, x: 'Släck alla lampor utom en.' }, { h: 1, x: 'Flytta er så nära att ni delar luft.' }, { h: 1, x: 'Sätt på en låt ni borde ha knullat till.' },
   { h: 2, x: 'Frys. Stanna exakt där ni är.', t: 20 }, { h: 2, x: '@b väljer ett plagg. @a tar av sig det.' }, { h: 2, x: 'Inga ord förrän nästa kort är klart. Bara andning och stön.', tyst: 1 },
