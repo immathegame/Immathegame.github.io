@@ -8,7 +8,7 @@ export const NIVA = [null,
   { namn: 'Kokande', rad: 'En styr. En ger sig.' },
   { namn: 'Utan broms', rad: 'Allt ni har hållit inne med.' }];
 
-// Utmaningar som trappas upp i tre eller fyra steg. kl = kräver kläder, av = efteråt är kläderna av. slut = i finalen.
+// Utmaningar som trappas upp i tre eller fyra steg. Vad kortet kräver för kläder står i klader.js. slut = i finalen.
 // stegvis = hoppar aldrig över ett steg. tung = kommer oftare.
 // h = nivån där det första steget kan komma.
 export const LOCKELSE = [
@@ -25,8 +25,8 @@ export const LOCKELSE = [
     { x: 'Ni är främlingar i en hiss som har stannat. @a, ta ett steg närmare. Prata bara som främlingar.', t: 120 },
     { x: 'Dörren till hotellrummet stängs. @a, tryck @b mot den och börja innan ni hinner till sängen.', t: 360, dold: 1 }] },
   { id: 'klader', h: 2, slut: 'Dra på er något igen. Gör det en gång till, som om ni redan var sena.', namn: 'Kläderna på', kort: [
-    { x: '@a, ta tag i @bs kläder och dra @b nära. Knäpp upp en enda sak. Knäpp igen den.', kl: 1 },
-    { x: 'Tryck er mot varandra med alla kläder på. Inget får knäppas upp, hur gärna ni än vill.', t: 120, kl: 1 },
+    { x: '@a, ta tag i @bs kläder och dra @b nära. Knäpp upp en enda sak. Knäpp igen den.' },
+    { x: 'Tryck er mot varandra med alla kläder på. Inget får knäppas upp, hur gärna ni än vill.', t: 120 },
     { x: 'En snabbis med kläderna på. Knäpp bara upp det ni måste, och ha sex som om ni ska vara ute genom dörren om fem minuter.', t: 300 }] },
   { id: 'olja', h: 2, slut: 'Allt är halt, varmt och ert. @a, avsluta det händerna började.', namn: 'Varma händer', kort: [
     { x: '@a, visa med ett finger i @bs handflata hur du tänker röra resten.' },
@@ -48,10 +48,10 @@ export const LOCKELSE = [
     { x: 'Ögonbindeln på. @a, få @b att gissa vad som händer härnäst. Gissar @b fel händer något värre.', t: 480, dold: 1 }] },
   { id: 'spegel', h: 2, slut: 'Tillbaka till spegeln. Se er själva hela vägen till slutet.', namn: 'Spegeln', kort: [
     { x: 'Ställ er framför en spegel. @a, stå bakom @b, håll om höfterna och möt blicken i glaset.' },
-    { x: '@a, klä långsamt av @b framför spegeln. Ingen av er får titta bort.', t: 180, kl: 1 },
+    { x: '@a, klä långsamt av @b framför spegeln. Ingen av er får titta bort.', t: 180 },
     { x: '@b lutar händerna mot spegeln. @a står bakom och tar för sig. Ingen av er får blunda.', t: 360, dold: 1 }] },
   { id: 'roller', h: 2, slut: 'Tillbaka i rollerna. Den som hade övertaget förlorar det nu.', namn: 'Roller', kort: [
-    { x: '@a är vakten. @b är tjuven som just blev påkommen. Ställ @b mot väggen och leta igenom varje ficka.', kl: 1 },
+    { x: '@a är vakten. @b är tjuven som just blev påkommen. Ställ @b mot väggen och leta igenom varje ficka.' },
     { x: 'Vakten har fångat tjuven. @a, håll fast @bs händer mot väggen och kyss halsen tills @b säger: ”Jag erkänner.”', t: 180 },
     { x: 'Tjuven betalar. @b, ner på knä framför vakten. @a släpper dig när skulden är betald.', t: 420, dold: 1 }] },
   { id: 'is', h: 3, slut: 'En sista isbit. Sedan bara hetta.', namn: 'Is och hetta', kort: [
@@ -91,7 +91,7 @@ export const LOCKELSE = [
     { x: '@b över @as knä. Blanda smällar och smekningar tills @b inte vet vilket som är vilket.', t: 240 },
     { x: '@b på alla fyra. @a varvar handen med allt annat. Säger @b ”hårdare” blir det hårdare.', t: 480, dold: 1 }] },
   { id: 'titta', h: 3, slut: 'Slut på att titta. Ta det ni har suttit och stirrat på.', namn: 'Betraktad', kort: [
-    { x: '@b, låt händerna gå över din egen kropp, utanpå kläderna. @a får bara titta.', kl: 1 },
+    { x: '@b, låt händerna gå över din egen kropp, utanpå kläderna. @a får bara titta.' },
     { x: '@b, rör vid dig själv så som du gör när du är ensam. @a sitter en bit bort och får bara titta.', t: 150 },
     { x: '@b ligger ner och rör vid sig själv. @a sitter vid sängkanten, tittar och får inte röra förrän tiden är ute.', t: 300, dold: 1 },
     { x: 'Mittemot varandra, isär benen, ingen brådska. Den som först reser sig och går över golvet har förlorat.', t: 480, dold: 1 }] },
@@ -119,7 +119,7 @@ export const LOCKELSE = [
     { x: '@b på knä. @a håller i håret. @b säger ”ja, chefen” varje gång munnen är ledig.', t: 360 },
     { x: '@a tar @b och stannar strax före slutet. ”Snälla, chefen” är orden som får @a att fortsätta.', t: 480, dold: 1 }] },
   { id: 'jakt', h: 2, slut: 'Bytet vänder sig om. @b, nu är det du som tar @a.', namn: 'Jakten', not: 'Plocka undan det man kan snubbla på.', kort: [
-    { x: '@b får tio sekunders försprång. @a får behålla det första plagget @a får tag i.', kl: 1 },
+    { x: '@b får tio sekunders försprång. @a får behålla det första plagget @a får tag i.' },
     { x: '@a har fångat @b. Håll fast @b mot närmaste vägg. Kyss hals, nacke och mun, och släpp först när tiden är ute.', t: 120 },
     { x: '@a, fäll ner @b på golvet eller sängen och ta för dig där ni landar.', t: 360, dold: 1 },
     { x: 'Fångad för sista gången. @b spjärnar emot bara så mycket att det är värt det. @a släpper bara vid ett ”stopp”.', t: 480, dold: 1 }] },
@@ -174,8 +174,8 @@ export const LOCKELSE = [
     { x: '@b sitter på sängkanten, @a på knä på golvet. Håll samma takt tills @bs händer hittar ditt hår.', t: 300 },
     { x: 'Lägg er på sidan, åt var sitt håll, så att båda når. Den som tappar takten börjar om från låren.', t: 420, dold: 1 }] },
   { id: 'utanpa', h: 2, tung: 1, slut: 'Glid mot varandra, hud mot hud, utan att gå in. Låt det räcka hela vägen.', namn: 'Nästan', kort: [
-    { x: '@a, sätt dig gränsle över @b med kläderna på. Rulla höfterna, en gång för varje andetag.', t: 75, kl: 1 },
-    { x: 'Bara underkläderna kvar. Tryck er mot varandra och hitta vinkeln där det känns rakt genom tyget.', t: 150, kl: 1 },
+    { x: '@a, sätt dig gränsle över @b med kläderna på. Rulla höfterna, en gång för varje andetag.', t: 75 },
+    { x: 'Bara underkläderna kvar. Tryck er mot varandra och hitta vinkeln där det känns rakt genom tyget.', t: 150 },
     { x: 'Inget emellan längre. Glid mot varandra, men gå inte in, hur nära det än är.', t: 270, dold: 1 }] },
   { id: 'utstrackt', h: 3, tung: 1, slut: 'Lossa allt utom ena handleden. @a överst, hela vägen till slutet.', namn: 'Utsträckt', not: 'Bind mjukt och löst, med en knut som går att öppna direkt. Aldrig runt halsen. Lämna aldrig den som är bunden ensam.', kort: [
     { x: '@b, lägg dig på rygg som ett X. @a, håll fast en handled i taget och kyss insidan av den.', t: 60 },
@@ -267,24 +267,24 @@ export const GOR = [null, [
   { x: 'Låt läpparna nästan nudda varandra. Håll ut så länge ni kan.', t: 60, dold: 1 },
   { x: '@a, låt fingertopparna gå från @bs handled till nacken. Använd hela tiden du har.', t: 60 },
   { x: '@a, kyss @bs hals på tre ställen. Pausa så länge före det tredje att @b hinner undra.' },
-  { x: '@a, knäpp upp allt på @b. Ta inte av något. Titta på det du inte får röra.', kl: 1 },
+  { x: '@a, knäpp upp allt på @b. Ta inte av något. Titta på det du inte får röra.' },
   { x: '@a, sätt dig bakom @b och andas mot nacken. Händerna håller du för dig själv.', t: 60 },
   { x: '@a, sätt dig i @bs knä. Eller låt @b sitta i ditt. Rör er så lite ni klarar.', t: 90 },
   { x: '@a, bit försiktigt i @bs underläpp. Dra dig undan när @b vill ha mer.' },
   { x: 'Höfterna mot varandra. Rör er inte. Den som börjar först har förlorat.', t: 90 }], [
-  { x: '@a, ta av @b ett plagg. Kyss huden som var under det, men ingen annanstans.', kl: 1 },
+  { x: '@a, ta av @b ett plagg. Kyss huden som var under det, men ingen annanstans.' },
   { x: '@a, kyss dig från @bs öra till höften. Vänd om precis där det blir spännande.', t: 90 },
   { x: '@b, lägg @as hand högt upp på insidan av ditt lår. @a låter den ligga. Bara ligga.', t: 60 },
-  { x: '@a, låt händerna gå under kläderna. De får bara stanna där det är varmast.', t: 90, kl: 1 },
-  { x: 'Klä av varandra till underkläderna. Den som skyndar sig får börja om.', kl: 1 },
+  { x: '@a, låt händerna gå under kläderna. De får bara stanna där det är varmast.', t: 90 },
+  { x: 'Klä av varandra till underkläderna. Den som skyndar sig får börja om.' },
   { x: '@a, utforska insidan av @bs lår. Bara med fingertoppar. Bara nästan.', t: 90, dold: 1 },
   { x: 'Kyss varandra som om det är allt ni får göra ikväll.', t: 120 },
   { x: '@a, ligg ovanpå @b helt stilla. Den som rör sig först har erkänt något.', t: 90, dold: 1 },
   { x: '@a, hitta stället som får @b att svära. Stanna där.', t: 90 }], [
   { x: '@b, ta @as hand och visa exakt var. Släpp när @a har förstått. Klaga om det går för fort.', t: 120 },
-  { x: '@a, ta av det sista @b har på sig. Använd tänderna.', av: 1 },
+  { x: '@a, ta av det sista @b har på sig. Använd tänderna.' },
   { x: '@a, kyss allt mellan @bs navel och knän utom det mest självklara. Tills tiden är ute.', t: 150, dold: 1 },
-  { x: 'Hud mot hud, inget emellan. Rör er som om ni redan gjorde det.', t: 150, av: 1 },
+  { x: 'Hud mot hud, inget emellan. Rör er som om ni redan gjorde det.', t: 150 },
   { x: '@a, hitta takten som får @b att blunda. Byt den varje gång @b vänjer sig.', t: 150, dold: 1 },
   { x: 'Händerna på varandra, samtidigt. Den som tittar bort får vänta på sin tur.', t: 150 },
   { x: '@a, låt munnen gå samma väg som händerna nyss gick. Hela vägen den här gången.', t: 180 },
@@ -317,7 +317,7 @@ export const DUELL = [
   { h: 2, x: 'Läppar mot läppar, helt stilla. Den som kysser först förlorar.' },
   { h: 2, x: 'Blås i varandras öron, en i taget. Den som drar sig undan förlorar.' },
   { h: 3, x: 'Kyss varandras halsar samtidigt. Den som låter först förlorar.' },
-  { h: 3, x: 'En minut var att reta den andra under kläderna. Den som ber om mer förlorar.', kl: 1 },
+  { h: 3, x: 'En minut var att reta den andra under kläderna. Den som ber om mer förlorar.' },
   { h: 4, x: 'Rör varandra samtidigt. Den som blundar först förlorar.' },
   { h: 5, x: 'Handen på varandra, samtidigt. Den som först måste ta ett djupt andetag förlorar.' }];
 
@@ -341,8 +341,8 @@ export const MAKT = { 4: [
 // Det händer direkt när någon förlorar. @a är den som förlorade.
 export const FORLUST = [
   { h: 1, x: '@a, sätt dig på knä framför @b och titta upp.', t: 20 }, { h: 1, x: '@a, viska i @bs öra: ”Du får mig när du vill.”' }, { h: 1, x: '@a, håll händerna bakom ryggen medan @b andas mot din hals.', t: 25 },
-  { h: 2, x: '@a, kyss @bs hals.', t: 30 }, { h: 2, x: '@a, ta av dig tröjan.', kl: 1 }, { h: 2, x: '@a, massera @bs axlar och nacke.', t: 60 }, { h: 2, x: '@a, stå still medan @b kysser dig var som helst ovanför midjan.', t: 40 },
-  { h: 3, x: '@a, ta av dig ett plagg. @b pekar på vilket.', kl: 1 }, { h: 3, x: '@a, kyss @bs mage och höftben.', t: 45 }, { h: 3, x: '@a, lägg dig ner. @b rör dig överallt, du rör inte tillbaka.', t: 60 }, { h: 3, x: '@a, lägg dig över @bs knä. Tre smällar.' },
+  { h: 2, x: '@a, kyss @bs hals.', t: 30 }, { h: 2, x: '@a, ta av dig tröjan.' }, { h: 2, x: '@a, massera @bs axlar och nacke.', t: 60 }, { h: 2, x: '@a, stå still medan @b kysser dig var som helst ovanför midjan.', t: 40 },
+  { h: 3, x: '@a, ta av dig ett plagg. @b pekar på vilket.' }, { h: 3, x: '@a, kyss @bs mage och höftben.', t: 45 }, { h: 3, x: '@a, lägg dig ner. @b rör dig överallt, du rör inte tillbaka.', t: 60 }, { h: 3, x: '@a, lägg dig över @bs knä. Tre smällar.' },
   { h: 4, x: '@a, använd munnen på @bs lår och höfter.', t: 75 }, { h: 4, x: '@a, använd handen på @b. Långsamt.', t: 90 }, { h: 4, x: '@a, ligg på rygg med händerna över huvudet medan @b rör dig.', t: 90 },
   { h: 5, x: '@a, ner på knä. Använd munnen på @b.', t: 120 }, { h: 5, x: '@a, upp på alla fyra. @b tar det därifrån.', t: 120 }, { h: 5, x: '@a, gör allt jobb medan @b ligger still.', t: 150 },
   { h: 6, x: '@a, överst. @b håller om dina höfter och styr.', t: 180 }, { h: 6, x: '@a, på mage. @b ovanpå.', t: 180 }];

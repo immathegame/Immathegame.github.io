@@ -6,9 +6,9 @@ const HJUL = {
 const STUBIN = [null, 'Blås på den andras hals. Skicka vidare.', 'Kyss den andras hals, axel eller hand. Skicka vidare.', 'Av med något, eller en hand under kläderna. Skicka vidare.', 'En hand mellan den andras ben, tre sekunder. Skicka vidare.', 'Munnen på den andras mage eller lår, tre sekunder. Skicka vidare.', 'Munnen mellan den andras ben, tre sekunder. Skicka vidare.'];
 const PLOTSLIGT = [
   { h: 1, x: 'Släck alla lampor utom en.' }, { h: 1, x: 'Flytta er så nära att ni delar luft.' }, { h: 1, x: 'Sätt på en låt ni har legat med varandra till. Eller en ni borde ha gjort det till.' },
-  { h: 2, x: 'Frys. Stanna exakt där ni är.', t: 20 }, { h: 2, x: '@b väljer ett plagg. @a tar av sig det.', kl: 1 }, { h: 2, x: 'Inga ord förrän nästa kort är klart. Bara ljud.', tyst: 1 },
-  { h: 3, x: 'Av med ett plagg. Båda. Nu.', kl: 1 }, { h: 3, x: 'Byt rum. Lämna kvar något av det ni har på er.', kl: 1 }, { h: 3, x: '@b blundar tills nästa kort är klart.' },
-  { h: 4, x: 'Allt som är kvar av kläder ska av. Trettio sekunder.', t: 30, kl: 1, av: 1 }, { h: 4, x: '@as händer hör hemma på @bs kropp tills nästa kort är klart. Hela tiden.' },
+  { h: 2, x: 'Frys. Stanna exakt där ni är.', t: 20 }, { h: 2, x: '@b väljer ett plagg. @a tar av sig det.' }, { h: 2, x: 'Inga ord förrän nästa kort är klart. Bara ljud.', tyst: 1 },
+  { h: 3, x: 'Av med ett plagg. Båda. Nu.' }, { h: 3, x: 'Byt rum. Lämna kvar något av det ni har på er.' }, { h: 3, x: '@b blundar tills nästa kort är klart.' },
+  { h: 4, x: 'Allt som är kvar av kläder ska av. Trettio sekunder.', t: 30 }, { h: 4, x: '@as händer hör hemma på @bs kropp tills nästa kort är klart. Hela tiden.' },
   { h: 5, x: 'Byt plats. Den som var underst är det inte längre.' }, { h: 5, x: 'Sluta. Rör er inte. Titta bara.', t: 25 }, { h: 6, x: 'Stanna precis där ni är. Andas. Räkna till tjugo. Fortsätt hårdare.' }];
 const UPPDRAG = ['Lägg handen på @bs lår och låt den ligga kvar.', 'Kyss @bs nacke. En enda gång.', 'Håll kvar @bs blick tre sekunder för länge.', 'Dra fingrarna genom @bs hår.', 'Flytta dig så nära att era ben rör vid varandra.', 'Bit @b försiktigt i örat.', 'Stryk med tummen över @bs läppar.'];
 const EXTRA = [
@@ -32,7 +32,7 @@ const BANA = [null,
   { namn: 'Upp och ner', steg: [['@a, munnen. Långsamt.', 35], ['Snabbare.', 25], ['Stanna. Titta upp.', 10], ['@b, lägg handen på @as huvud och visa takten.', 40], ['Byt plats.', 45]] },
   { namn: 'Berg och dal', steg: [['Långsamt.', 40], ['Djupare.', 35], ['Helt stilla.', 12], ['Snabbare än förut.', 35], ['Helt stilla igen.', 12], ['Snabbt, hela vägen.', 60]] }];
 
-export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump, dra, st, kort, timer, spara, satt, pausad, forlorar }) {
+export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump, dra, st, kort, timer, spara, satt, pausad, forlorar, ok, plagg }) {
   const nivaer = o => Object.keys(o).filter(n => n <= S.g.niva).flatMap(n => o[n]);
   const plotsligt = (t, sen, ms = 1500) => { visa(fyll(), h('h1.small', {}, t), fyll()); st.klang(); let id; const vakt = () => { if (pausad()) id = setTimeout(vakt, 400); else sen(); }; id = setTimeout(vakt, ms); satt(() => clearTimeout(id)); };
 
@@ -46,7 +46,7 @@ export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump,
   function stubin(klar) {
     const g = S.g; let hos = g.tur, kvar = 18000 + Math.random() * 27000, sist = performance.now(), slag = 0;
     const namn = h('h1.small', {}, S.namn[hos]), vidare = knapp(`Till ${S.namn[1 - hos]}`, () => { hos = 1 - hos; namn.textContent = S.namn[hos]; vidare.textContent = `Till ${S.namn[1 - hos]}`; st.vibrera(15); });
-    visa(h('p.svag', {}, 'Stubinen brinner. Gör det som står och lämna över. Den som håller mobilen när den tar slut förlorar.'), fyll(), namn, h('p.stor', { style: 'font-size:30px' }, STUBIN[g.niva]), fyll(), vidare, lank('Nej, inte nu', klar));
+    visa(h('p.svag', {}, 'Stubinen brinner. Gör det som står och lämna över. Den som håller mobilen när den tar slut förlorar.'), fyll(), namn, h('p.stor', { style: 'font-size:30px' }, STUBIN[g.niva === 3 && Math.min(...g.klad) < 1 ? 4 : g.niva]), fyll(), vidare, lank('Nej, inte nu', klar));
     const id = setInterval(() => { const nu = performance.now(); if (pausad()) { sist = nu; return; } kvar -= nu - sist; sist = nu; if (nu > slag) { slag = nu + Math.max(260, Math.min(1100, kvar / 22)); st.slag(); } if (kvar <= 0) { clearInterval(id); forlorar(hos, `Där tog den slut. ${S.namn[hos]} förlorade.`, klar); } }, 60); satt(() => clearInterval(id));
   }
   function reflex(klar) {
@@ -85,12 +85,12 @@ export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump,
     if (sjalv) return plotsligt(b.namn, start, 2200);
     visa(fyll(), h('p.svag', {}, 'Bonusbana'), h('h1.small', {}, b.namn), h('p', {}, 'Lägg mobilen där ni ser den. Den byter av sig själv, så ni har händerna fria.'), fyll(), knapp('Starta banan', start), lank('Nej, inte nu', klar));
   }
-  function extra(klar) { const g = S.g, k = dra(EXTRA.filter(x => x.h <= g.niva + 1 && x.h >= g.niva - 1), x => x.x); plotsligt('Extra hett', () => kort({ ...k, a: g.tur, rubrik: 'Extra hett' }, { oppet: true, glod: true, klar: () => { g.hetta = Math.min(100, g.hetta + 20); klar(); }, passa: klar })); }
-  function avbrott(klar) { const g = S.g, k = dra(PLOTSLIGT.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && !(x.kl && g.naken)), x => x.x), t = fmt(k.x, g.tur); if (k.av) g.naken = 1; if (k.tyst) g.tyst = 1; plotsligt('Plötsligt', () => k.t ? timer({ t: k.t }, t, klar) : (visa(fyll(), h('h1', {}, t), fyll(), knapp('Klart', klar), tomknapp('Nej', klar)))); }
+  function extra(klar) { const g = S.g, k = dra(EXTRA.filter(x => x.h <= g.niva + 1 && x.h >= g.niva - 1 && ok(x.x)), x => x.x); plotsligt('Extra hett', () => kort({ ...k, a: g.tur, rubrik: 'Extra hett' }, { oppet: true, glod: true, klar: () => { g.hetta = Math.min(100, g.hetta + 20); klar(); }, passa: klar })); }
+  function avbrott(klar) { const g = S.g, k = dra(PLOTSLIGT.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x)), x => x.x), t = fmt(k.x, g.tur); if (k.tyst) g.tyst = 1; const gjort = () => { plagg(k.x, g.tur); klar(); }; plotsligt('Plötsligt', () => k.t ? timer({ t: k.t }, t, gjort) : (visa(fyll(), h('h1', {}, t), fyll(), knapp('Klart', gjort), tomknapp('Nej', klar)))); }
 
   // Till det självgående läget: kort som inte kräver att någon trycker.
-  const dragExtra = () => { const g = S.g; return { ...dra(EXTRA.filter(x => x.h <= g.niva && x.h >= g.niva - 1), x => x.x), a: g.tur, rubrik: 'Extra hett', het: 1 }; };
-  const dragAvbrott = () => { const g = S.g, k = dra(PLOTSLIGT.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && !(x.kl && g.naken)), x => x.x); return { t: 25, ...k, a: g.tur, rubrik: 'Plötsligt' }; };
+  const dragExtra = () => { const g = S.g; return { ...dra(EXTRA.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x)), x => x.x), a: g.tur, rubrik: 'Extra hett', het: 1 }; };
+  const dragAvbrott = () => { const g = S.g, k = dra(PLOTSLIGT.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x)), x => x.x); return { t: 25, ...k, a: g.tur, rubrik: 'Plötsligt' }; };
   const ALLA = { extra: [1, 4, extra], bana: [1, 4, bana], hjul: [2, 3, hjul], stubin: [1, 3, stubin], reflex: [1, 2, reflex], stilla: [3, 3, stilla], avbrott: [1, 2, avbrott], uppdrag: [2, 2, uppdrag] };
   function hand(klar, vilken) {
     const g = S.g; g.forut ??= []; const kan = Object.keys(ALLA).filter(k => ALLA[k][0] <= g.niva && !g.forut.includes(k) && (k !== 'uppdrag' || !g.uppdrag?.pagar));
