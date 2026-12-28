@@ -135,7 +135,7 @@ export const LOCKELSE = [
     { x: '@b stannar på knä tills @as ben inte bär. Sedan tar @b hand om resten där @a landar.', t: 480, dold: 1 }] },
   { id: 'blind', h: 3, slut: 'Ögonbindel och tystnad igen. @a, ta @b över kanten utan förvarning.', namn: 'Utan sinnen', not: 'Två klapp med handen betyder stopp.', kort: [
     { x: '@b, blunda och håll för öronen. @a, andas varmt mot halsen. Vänta. Kyss sedan insidan av låret i stället, och stanna där.', t: 60 },
-    { x: 'Ögonbindel på @b och musik i hörlurar. @a, låt @b vänta. Börja när @b har slutat gissa.', t: 180 },
+    { x: 'Ögonbindel på @b och musik i hörlurar. @a, räkna tyst till trettio. Kyss sedan halsen, magen och insidan av låren, med en lång paus mellan varje.', t: 240 },
     { x: '@b ser inget och hör inget. @a, låt varje beröring komma från ingenstans, och bli djärvare för var och en.', t: 420, dold: 1 },
     { x: 'Inget ljus, inget ljud, ingen varning. @a tar @b hela vägen och @b vet aldrig hur långt det är kvar.', t: 480, dold: 1 }] },
   { id: 'uppvisad', h: 3, slut: 'Lampan tänd, @b överst. @a tittar ända till slutet och säger ”titta på mig” när det händer.', namn: 'Uppvisad', kort: [
