@@ -28,10 +28,6 @@ export const LOCKELSE = [
     { x: '@a, ta tag i @bs kläder och dra @b nära. Knäpp upp en enda sak. Knäpp igen den.', kl: 1 },
     { x: 'Tryck er mot varandra med alla kläder på. Inget får knäppas upp, hur gärna ni än vill.', t: 120, kl: 1 },
     { x: 'Ni har bråttom. Flytta bara undan det som absolut är i vägen.', t: 300 }] },
-  { id: 'hemligt', h: 2, slut: 'Viska ”regn”. Den här gången behöver ni inte vänta.', namn: 'Hemligt bland folk', kort: [
-    { x: 'Från och med nu betyder ”regn” att ni vill ha varandra. @a, viska i @bs öra: ”Jag tror att det blir regn.”' },
-    { x: 'Ni sitter på middag med andra. @a, låt handen gå uppför @bs lår under bordet. @b rör inte en min.', t: 90 },
-    { x: 'Middagen är slut och ni är äntligen ensamma. Ta igen varje minut ni fick hålla er.', t: 300 }] },
   { id: 'olja', h: 2, slut: 'Allt är halt, varmt och ert. @a, avsluta det händerna började.', namn: 'Varma händer', kort: [
     { x: '@a, visa med ett finger i @bs handflata hur du tänker röra resten.' },
     { x: '@a, värm händerna och massera @bs rygg. Gå lägre för varje varv, och vänd precis innan det blir för mycket.', t: 180 },
@@ -343,6 +339,9 @@ export const BREV = [
   { h: 1, x: 'En timme, varm olja, låst dörr. @a masserar hela @b och får inte gå över till något annat förrän @b vänder sig om.' },
   { h: 1, x: '@a skriver till @b mitt på dagen: ”Klockan nio. Du behöver inte göra någonting.” Klockan nio handlar allt om @b i en hel timme.' },
   { h: 1, x: 'Middag ute. @a har inget under kläderna och viskar det i @bs öra efter förrätten. Efterrätten äter ni hemma.' },
+  { h: 1, x: 'Middag med andra. @a lägger handen på @bs lår under bordet och låter den ligga genom hela huvudrätten. @b rör inte en min.' },
+  { h: 1, x: 'Ert hemliga ord är ”regn”. @a säger det till @b en kväll när ni är ute bland folk. Då tackar ni för er och går hem.' },
+  { h: 1, x: 'Bio eller konsert. @a viskar mitt i: ”Det här slutar hemma.” Sedan säger @a ingenting mer förrän dörren är stängd.' },
   { h: 2, x: 'Hotell, en natt. @a är där först, släcker allt utom en lampa och väntar på sängen i bara en skjorta.' },
   { h: 2, x: 'Främlingar i en bar. @a sitter där redan. @b kommer fram och presenterar sig med ett annat namn. Ni går hem tillsammans.' },
   { h: 2, x: '@a kliver in i duschen efter @b en morgon när ni egentligen inte hinner, och går ner på knä.' },
