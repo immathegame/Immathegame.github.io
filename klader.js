@@ -9,7 +9,7 @@ export const REGLER = [
   ['Bara underkläderna kvar.', 'a1 b1', 'a=1 b=1'], ['Inget emellan längre.', '', 'a=0 b=0'],
   ['@b, ta tag i @as krage', 'a3', ''], ['@b, dra upp tröjan bak', 'b3', ''], ['@b, dra upp @as tröja', 'a3', ''], ['@b, kyss insidan av @as lår, utanpå', 'a3', ''],
   ['@b, ta av @a tröjan', 'a3', 'a-1'], ['@b, knäpp upp @as byxor', 'a2', ''], ['@b, stick in händerna under @as kläder', 'a2', ''], ['@b, lägg handen mellan @as ben, utanpå', 'a1', ''],
-  ['@b, ta av @a ett plagg', 'a1', 'a-1'], ['@b, för handen innanför @as underkläder', 'a1', ''], ['@b, kyss från @as hals ner till underkläderna', 'a1', ''], ['@b, lägg dig ovanpå @a, hud mot hud', '', 'a=0 b=0'],
+  ['@b, ta av @a ett plagg', 'a1', 'a-1'], ['@b, för handen innanför @as underkläder', 'a1', ''], ['@b, kyss från @as hals hela vägen ner till underkläderna', 'a1', ''], ['@b, lägg dig ovanpå @a, hud mot hud', '', 'a=0 b=0'],
   ['@a, skicka ”Ta av dig något', 'b3', ''], ['@a, knäpp upp allt på @b', 'b3', ''], ['@a, ta av @b ett plagg', 'b1', 'b-1'], ['@a, låt händerna gå under kläderna', 'b1', ''],
   ['Klä av varandra till underkläderna', 'a2 b2', 'a=1 b=1'], ['@a, ta av det sista @b har', 'b1', 'b=0'], ['Hud mot hud, inget emellan', '', 'a=0 b=0'], ['En minut var att reta den andra under', 'a1 b1', ''],
   ['Stå framför mig. Klä av dig', 'b1', 'b=0'], ['@a, ta av dig tröjan', 'a3', 'a-1'], ['@a, ta av dig ett plagg', 'a1', 'a-1'],

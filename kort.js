@@ -16,10 +16,10 @@ export const LOCKELSE = [
     { x: '@a, lägg handen på @bs kind, hals och höft. Säg ”fin”, ”finare”, ”min”. Ett ord för varje ställe.' },
     { x: '@a, stryk från @bs axlar till höfterna, om och om igen. Viska ”så skön” varje gång du når höften.', t: 120 },
     { x: '@a, låt handen gå in mellan @bs ben och stanna där. Säg ”precis så” varje gång @b drar efter andan.', t: 240, dold: 1 }] },
-  { id: 'ord', h: 2, slut: '”Snabbare.” ”Djupare.” ”Sluta inte.” Säg dem högt, om och om igen, tills ingen av er kan.', namn: 'Råa ord', kort: [
+  { id: 'ord', h: 2, slut: '”Snabbare.” ”Djupare.” ”Sluta inte.” Säg dem högt, om och om igen, tills ingen av er håller ihop.', namn: 'Råa ord', kort: [
     { x: '@a, viska i @bs öra: ”Jag har inte tänkt på något annat i dag.” @b viskar tillbaka: ”Visa mig.”' },
     { x: '@a, viska: ”Först halsen. Sedan magen. Sedan stannar jag inte.” Kyss @b på varje ställe du nämner.', t: 90 },
-    { x: '@a rör @b mellan benen. @b säger ”mer” för varje gång det ska gå snabbare. Tyst betyder långsammare.', t: 240 }] },
+    { x: '@a rör @b mellan benen. @b säger ”mer” varje gång det ska gå snabbare. Tyst betyder långsammare. @a styr hur länge.', t: 240 }] },
   { id: 'framling', h: 2, slut: 'Främlingarna får fem minuter till innan taxin går. Använd dem.', namn: 'Främlingar', kort: [
     { x: 'Ni har aldrig träffats. @a, gå fram till @b, lägg handen på ryggslutet och säg: ”Är den här platsen ledig?”' },
     { x: 'Ni är främlingar i en hiss som har stannat. @a, ta ett steg närmare. Prata bara som främlingar.', t: 120 },
@@ -95,11 +95,11 @@ export const LOCKELSE = [
     { x: '@b, rör vid dig själv så som du gör när du är ensam. @a sitter en bit bort och får bara titta.', t: 150 },
     { x: '@b ligger ner och rör vid sig själv. @a sitter vid sängkanten, tittar och får inte röra förrän tiden är ute.', t: 300, dold: 1 },
     { x: 'Mittemot varandra, isär benen, ingen brådska. Den som först reser sig och går över golvet har förlorat.', t: 480, dold: 1 }] },
-  { id: 'grepp', h: 3, slut: 'Håll i varandra så hårt ni kan. Släpp inte förrän båda skakar.', namn: 'Fast grepp', kort: [
+  { id: 'grepp', h: 3, slut: 'Håll fast varandra så hårt ni vill. Släpp inte förrän båda skakar.', namn: 'Fast grepp', kort: [
     { x: '@a, dra @b intill dig med ett ryck. Stanna där. Säg ingenting.', t: 45 },
-    { x: '@a, pressa @b mot väggen och kyss @b som om ni blivit osams och just ångrat er.', t: 120 },
+    { x: '@a, pressa @b mot väggen och kyss @b som om du har väntat hela kvällen på just det här.', t: 120 },
     { x: '@a, en hand om @bs handleder, en om höften. Håll fast och ta för dig, hårdare än ni brukar.', t: 360 },
-    { x: '@a, nacken, höfterna, handlederna. Håll i @b som om någon tänkte ta @b ifrån dig.', t: 480, dold: 1 }] },
+    { x: '@a, nacken, höfterna, handlederna. Håll i @b som om du inte tänker släppa ut @b ur rummet.', t: 480, dold: 1 }] },
   { id: 'leksak', h: 3, slut: 'Leksaken på högsta. @b bestämmer inget, @a bestämmer allt, ända till slutet.', namn: 'Leksaker', kort: [
     { x: '@a, hämta något som passar i handen och göm det bakom ryggen. @b blundar och får känna det mot halsen.' },
     { x: 'Hämta en leksak, eller något len och oväntat som en fjäder eller sidenscarf. @a, dra den över @bs mage och lår. Undvik det känsligaste.', t: 150 },
@@ -219,14 +219,14 @@ export const SANNING = [null, [
   { q: 'Hur vill jag bli tagen i?', o: [['Lätt', '@b, dra fingertopparna längs @as armar och rygg.', 60], ['Stadigt', '@b, ta tag om @as höfter och dra @a intill dig.', 30], ['Nästan inte alls', '@b, låt händerna följa @as kropp en centimeter ovanför.', 60]] },
   { q: 'Vad ska bort först?', o: [['Tröjan', '@b, ta av @a tröjan. Kyss axlarna.', 0], ['Byxorna', '@b, knäpp upp @as byxor. Stanna där.', 0], ['Inget än', '@b, stick in händerna under @as kläder och håll dem stilla.', 40]] },
   { q: 'Vem ska styra nu?', o: [['Jag', '@a, tryck ner @b på rygg och sätt dig ovanpå. Kyss @b.', 60], ['Du', '@b, tryck ner @a på rygg och sätt dig ovanpå. Kyss @a.', 60], ['Ingen', 'Lägg er på sidan mot varandra och kyss tills ni glömmer tiden.', 75]] }], [
-  { q: 'Var ska din hand vara?', o: [['Bröstet', '@b, lägg handen på @as bröst och rör den i cirklar.', 60], ['Rumpan', '@b, ta tag om @as rumpa och dra @a intill dig.', 45], ['Mellan benen', '@b, lägg handen mellan @as ben, utanpå kläderna. Tryck lätt.', 60]] },
-  { q: 'Hur vågad är jag just nu?', o: [['Lite', '@b, kyss @a djupt och länge.', 60], ['Ganska', '@b, ta av @a ett plagg och kyss det som blir bart.', 0], ['Mycket', '@b, för handen innanför @as underkläder. Håll den stilla.', 40]] },
-  { q: 'Vad är jag mest nyfiken på?', o: [['Att bli hållen', '@b, håll fast @as handleder ovanför huvudet och kyss halsen.', 60], ['Att inte se', '@b, lägg handen över @as ögon och kyss tre ställen.', 0], ['Att få en smäll', '@b, ge @a en lätt smäll på rumpan. En till om @a ler.', 0]] },
-  { q: 'Mun eller händer?', o: [['Mun', '@b, kyss från @as hals ner till underkläderna.', 60], ['Händer', '@b, massera insidan av @as lår. Stanna precis före.', 60], ['Båda', '@b, kyss @a på munnen medan handen går nedåt.', 60]] }], [
-  { q: 'Vad vill jag ha nu?', o: [['Din mun', '@b, använd munnen på @a tills tiden är ute.', 120], ['Din hand', '@b, använd handen på @a tills tiden är ute.', 120], ['Din tyngd', '@b, lägg dig ovanpå @a, hud mot hud, och rör dig långsamt.', 120]] },
-  { q: 'Vilket tempo?', o: [['Långsamt', '@b, rör @a så långsamt att det nästan står still.', 120], ['Snabbt', '@b, snabba händer på @a. Sluta tvärt när tiden är ute.', 60], ['Upp och ner', '@b, tio sekunder snabbt, tio sekunder stilla. Om och om igen.', 100]] },
-  { q: 'Vad ska vi testa?', o: [['Ögonbindel', '@b, bind för @as ögon och kyss dig nedåt.', 120], ['Fasthållen', '@b, håll @as händer över huvudet och rör @a med den andra handen.', 120], ['Bakifrån', '@b, lägg dig bakom @a och låt handen gå fram och ner.', 120]] },
-  { q: 'Hur ligger jag?', o: [['På rygg', '@a på rygg. @b, kyss från halsen till låren.', 120], ['På mage', '@a på mage. @b, kyss från nacken till knävecken.', 120], ['Ovanpå dig', '@a ovanpå @b. Rör er mot varandra.', 120]] }]];
+  { q: 'Var ska din hand vara?', o: [['Bröstet', '@b, lägg handen på @as bröst och rör den i cirklar.', 60], ['Rumpan', '@b, ta ett fast tag om @as rumpa och pressa @a intill dig.', 45], ['Mellan benen', '@b, lägg handen mellan @as ben, utanpå kläderna. Håll ett stadigt tryck.', 60]] },
+  { q: 'Hur vågad är jag just nu?', o: [['Lite', '@b, kyss @a djupt och håll kvar nacken.', 60], ['Ganska', '@b, ta av @a ett plagg och kyss huden som dyker upp.', 0], ['Mycket', '@b, för handen innanför @as underkläder och stanna helt stilla.', 45]] },
+  { q: 'Vad är jag mest nyfiken på?', o: [['Att bli hållen', '@b, lås @as handleder ovanför huvudet och kyss halsen.', 60], ['Att inte se', '@b, täck @as ögon och kyss tre ställen @a inte väntar sig.', 0], ['Att få en smäll', '@b, ge @a en tydlig smäll på rumpan. En till om @a inte viker blicken.', 0]] },
+  { q: 'Mun eller händer?', o: [['Mun', '@b, kyss från @as hals hela vägen ner till underkläderna.', 60], ['Händer', '@b, arbeta över insidan av @as lår. Stanna precis före.', 60], ['Båda', '@b, håll @as mun upptagen medan handen glider nedåt.', 60]] }], [
+  { q: 'Vad vill jag ha nu?', o: [['Din mun', '@b, använd munnen på @a tills tiden är slut.', 120], ['Din hand', '@b, använd handen på @a. @a styr bara tempot med rösten.', 120], ['Din tyngd', '@b, lägg dig ovanpå @a, hud mot hud, och rör höfterna långsamt.', 120]] },
+  { q: 'Vilket tempo?', o: [['Långsamt', '@b, rör @a så långsamt att det nästan gör ont att vänta.', 120], ['Snabbt', '@b, snabba händer på @a. Släpp tvärt när tiden tar slut.', 75], ['Upp och ner', '@b, tio sekunder snabbt, tio sekunder helt stilla. Om och om igen.', 120]] },
+  { q: 'Vad ska vi testa?', o: [['Ögonbindel', '@b, bind för @as ögon och låt munnen vandra nedåt.', 120], ['Fasthållen', '@b, lås @as händer över huvudet och ta för dig med den fria handen.', 120], ['Bakifrån', '@b, pressa dig tätt bakom @a och låt handen gå fram och ner.', 120]] },
+  { q: 'Hur ligger jag?', o: [['På rygg', '@a på rygg, armarna upp. @b kysser från halsen till insidan av låren.', 120], ['På mage', '@a på mage. @b kysser och biter från nacken ner till knävecken.', 120], ['Ovanpå dig', '@a ovanpå @b. Ingen av er stannar förrän tiden är ute.', 120]] }]];
 
 // Sanning utan handling: hur man vill ha det. [svar, det partnern får läsa, ämne som kan väckas]. f = följdfråga att prata om.
 export const SAMTAL = [
@@ -257,95 +257,95 @@ export const OPPEN = [
   [3, 'att få händerna bundna', 'bunden'], [3, 'att bli bunden vid sängen', 'utstrackt'], [3, 'att hållas kvar på gränsen länge', 'vanta'], [3, 'att fortsätta efter att du har kommit', 'mycket'], [3, 'att röra dig själv medan den andra tittar', 'titta'], [3, 'att fantisera om en tredje person', 'fantasi'], [3, 'att någon sitter på den andras ansikte', 'tron'], [3, 'ett finger där bak', 'bakvag'], [3, 'en tunga där bak', 'kyssen'], [3, 'en plugg', 'smycke']];
 
 export const GOR = [null, [
-  { x: '@a, titta på @bs mun, sedan halsen, sedan nedåt. @b står still och låter det synas.', t: 45 },
-  { x: '@a, säg @bs namn tre gånger, närmare örat för varje gång. Den sista ska bara vara luft.' },
-  { x: '@a, viska i @bs öra: ”När du minst anar det ikväll tänker jag …” Säg inget mer.' },
-  { x: '@a, dra tummen genom luften längs @bs läppar utan att nudda. Säg: ”Den där behöver jag senare.”' },
-  { x: 'Sätt er så nära ni kan utan att nudda. Andas i samma takt.', t: 75 },
-  { x: '@a, skicka ”Ta av dig något under tröjan” till @bs mobil. @b läser det tyst och ler. Eller lyder.' },
-  { x: '@a, titta på @b från hår till fot. Långsamt. @b får inte prata.', t: 45 }], [
-  { x: 'Låt läpparna nästan nudda varandra. Håll ut så länge ni kan.', t: 60, dold: 1 },
-  { x: '@a, låt fingertopparna gå från @bs handled till nacken. Använd hela tiden du har.', t: 60 },
-  { x: '@a, kyss @bs hals på tre ställen. Pausa så länge före det tredje att @b hinner undra.' },
-  { x: '@a, knäpp upp allt på @b. Ta inte av något. Titta på det du inte får röra.' },
-  { x: '@a, sätt dig bakom @b och andas mot nacken. Händerna håller du för dig själv.', t: 60 },
-  { x: '@a, sätt dig i @bs knä. Eller låt @b sitta i ditt. Rör er så lite ni klarar.', t: 90 },
-  { x: '@a, bit försiktigt i @bs underläpp. Dra dig undan när @b vill ha mer.' },
-  { x: 'Höfterna mot varandra. Rör er inte. Den som börjar först har förlorat.', t: 90 }], [
-  { x: '@a, ta av @b ett plagg. Kyss huden som var under det, men ingen annanstans.' },
-  { x: '@a, kyss dig från @bs öra till höften. Vänd om precis där det blir spännande.', t: 90 },
-  { x: '@b, lägg @as hand högt upp på insidan av ditt lår. @a låter den ligga. Bara ligga.', t: 60 },
-  { x: '@a, låt händerna gå under kläderna. De får bara stanna där det är varmast.', t: 90 },
-  { x: 'Klä av varandra till underkläderna. Den som skyndar sig får börja om.' },
-  { x: '@a, utforska insidan av @bs lår. Bara med fingertoppar. Bara nästan.', t: 90, dold: 1 },
-  { x: 'Kyss varandra som om det är allt ni får göra ikväll.', t: 120 },
-  { x: '@a, ligg ovanpå @b helt stilla. Den som rör sig först har erkänt något.', t: 90, dold: 1 },
-  { x: '@a, hitta stället som får @b att svära. Stanna där.', t: 90 }], [
-  { x: '@b, ta @as hand och visa exakt var. Släpp när @a har förstått. Klaga om det går för fort.', t: 120 },
+  { x: '@a, titta på @bs mun, sedan halsen, sedan långsamt hela vägen ner. @b får inte titta bort.', t: 45 },
+  { x: '@a, säg @bs namn tre gånger, närmare örat för varje gång. Den sista ska bara vara luft mot huden.' },
+  { x: '@a, viska i @bs öra: ”Så fort den här rundan är över tänker jag …” Säg inget mer.' },
+  { x: '@a, dra tummen precis framför @bs läppar utan att nudda. Säg: ”Den där är min senare.”' },
+  { x: 'Sätt er så nära ni kan utan att nudda. Titta rakt in i varandras ögon och andas i samma takt.', t: 75 },
+  { x: '@a, skicka ”Ta av dig något under tröjan” till @bs mobil. @b läser det tyst — och lyder nu eller senare.' },
+  { x: '@a, syna @b från hår till fot. Säg en enda sak du vill göra ikväll.', t: 45 }], [
+  { x: 'Läpparna en millimeter från varandra. Den som ger vika först gör det nästa kort kräver.', t: 60, dold: 1 },
+  { x: '@a, låt fingertopparna gå från @bs handled till nacken. Dra ut på varenda sekund.', t: 60 },
+  { x: '@a, kyss @bs hals på tre ställen. Pausa så länge före det tredje att @b lutar sig efter dig.' },
+  { x: '@a, knäpp upp allt på @b. Ta inte av något. Titta bara på det du inte får röra än.' },
+  { x: '@a, ställ dig tätt bakom @b och andas mot nacken. Händerna håller du bakom din egen rygg.', t: 60 },
+  { x: '@a, sätt dig i @bs knä. Eller dra ner @b i ditt. Tryck er intill och rör er knappt.', t: 90 },
+  { x: '@a, bit i @bs underläpp och dra dig undan precis när @b svarar.' },
+  { x: 'Höfterna pressade mot varandra. Rör er inte. Den som börjar först förlorar.', t: 90 }], [
+  { x: '@a, ta av @b ett plagg. Kyss varenda centimeter hud som kommer fram.', t: 75 },
+  { x: '@a, kyss dig från @bs öra ner till höften. Vänd precis där det bränner till.', t: 90 },
+  { x: '@b, lägg @as hand högt upp på insidan av ditt lår. @a håller kvar trycket utan att flytta den.', t: 60 },
+  { x: '@a, låt händerna gå under kläderna. Stanna bara där @b blir varmast.', t: 90 },
+  { x: 'Klä av varandra till underkläderna. Den som skyndar sig tar på ett plagg igen.' },
+  { x: '@a, utforska insidan av @bs lår. Bara fingertoppar. Så nära du vågar utan att gå över gränsen.', t: 90, dold: 1 },
+  { x: 'Kyss varandra som om ni inte får röra varandra på en vecka efteråt.', t: 120 },
+  { x: '@a, lägg hela din tyngd över @b och håll er helt stilla. Den som vrider sig först har förlorat.', t: 90, dold: 1 },
+  { x: '@a, hitta stället som får @b att dra efter andan. Stanna exakt där.', t: 90 }], [
+  { x: '@b, ta @as hand och visa exakt var. Släpp när @a har förstått. Säg till direkt om det går för fort eller för löst.', t: 120 },
   { x: '@a, ta av det sista @b har på sig. Använd tänderna.' },
-  { x: '@a, kyss allt mellan @bs navel och knän utom det mest självklara. Tills tiden är ute.', t: 150, dold: 1 },
-  { x: 'Hud mot hud, inget emellan. Rör er som om ni redan gjorde det.', t: 150 },
-  { x: '@a, hitta takten som får @b att blunda. Byt den varje gång @b vänjer sig.', t: 150, dold: 1 },
-  { x: 'Händerna på varandra, samtidigt. Den som tittar bort får vänta på sin tur.', t: 150 },
-  { x: '@a, låt munnen gå samma väg som händerna nyss gick. Hela vägen den här gången.', t: 180 },
-  { x: '@b ligger på mage. @a börjar i nacken och slutar inte förrän @b vänder sig om av sig själv.', t: 180, dold: 1 },
-  { x: '@a, viska: ”Nu tänker jag använda munnen.” Räkna långsamt till fem. Gör det.', t: 120 }], [
-  { x: '@a, bara munnen. @b håller i ditt hår och bestämmer takten.', t: 240 },
-  { x: '@a, använd munnen på @b. Sluta tvärt efter en minut, kyss låret, börja om.', t: 180, dold: 1 },
-  { x: '@b, händerna under kudden. @a, få @b att ångra att @b gick med på det.', t: 210, dold: 1 },
-  { x: 'Samtidigt, med munnen. Den som slutar först är skyldig den andra allt.', t: 240 },
-  { x: '@a överst. @b får inte bestämma något, inte ens hur djupt.', t: 240 },
-  { x: '@a, för @b så nära det går. Backa. En gång till. @b får gärna vara arg.', t: 270 },
-  { x: '@a, håll fast @bs händer över huvudet och ta god tid på dig med resten.', t: 210, dold: 1 },
-  { x: '@b, på knä framför @a. @a lägger handen bakom @bs huvud och visar takten.', t: 240 },
-  { x: '@a, tryck ner @b i madrassen och viska: ”Ligg still.” Använd handen tills @b inte kan det längre.', t: 240 },
-  { x: 'Upp ur sängen. @b lutar sig mot väggen med ryggen mot @a. Fortsätt där.', t: 240 }], [
-  { x: '@a, så långsamt att @b börjar tigga. Bli ännu långsammare.', t: 300, dold: 1 },
-  { x: '@a överst. Halvvägs rullar ni runt så att @b hamnar överst.', t: 360 },
-  { x: 'Så djupt och nära det går. Helt stilla. Den som rör sig först får göra allt jobb.', t: 300, dold: 1 },
-  { x: '@b på mage med en kudde under höften. @a ovanpå, hud mot hud, hela vägen in till örat.', t: 360 },
-  { x: '@a får allt. @b ger tills @a inte kan prata i hela meningar.', t: 360, dold: 1 },
-  { x: '@a bakom @b, liggande på sidan, båda åt samma håll. En hand fri att röra @b framifrån.', t: 360 },
-  { x: '@b får inte tystna, inte blunda och inte vara blyg. @a, gör det omöjligt att lyda.', t: 420, dold: 1 },
-  { x: '@b räknar högt. @a följer takten. @b får fuska.', t: 300 },
-  { x: '@a, bakom @b. En hand i nacken, en där den behövs mest.', t: 360, dold: 1 },
-  { x: '@a, ta @b till kanten och stanna. Två gånger. Tredje gången är det @b som bestämmer hur det slutar.', t: 420 }]];
+  { x: '@a, kyss allt mellan @bs navel och insidan av knäna. Hoppa över mitten ända tills tiden tar slut.', t: 150, dold: 1 },
+  { x: 'Hud mot hud, inget emellan. Pressa er mot varandra och håll rytmen utan att sluta.', t: 150 },
+  { x: '@a, hitta takten som får @b att tappa andan. Byt tempo varje gång @b tror sig veta vad som kommer.', t: 150, dold: 1 },
+  { x: 'Händerna på varandra, samtidigt. Den som tittar bort först stannar händerna i tio sekunder.', t: 150 },
+  { x: '@a, låt munnen följa samma väg som händerna nyss gick. Stanna inte förrän @b drar i ditt hår.', t: 180 },
+  { x: '@b ligger på mage. @a börjar i nacken och arbetar sig neråt tills @b inte står ut längre.', t: 180, dold: 1 },
+  { x: '@a, viska: ”Nu använder jag munnen.” Räkna tyst till fem. Gör det.', t: 120 }], [
+  { x: '@a, bara munnen. @b håller i ditt hår och styr både tryck och takt.', t: 240 },
+  { x: '@a, använd munnen på @b. Sluta tvärt efter en minut, bit lätt i låret, börja om djupare.', t: 180, dold: 1 },
+  { x: '@b, händerna under kudden. Rör inte @a tillbaka, hur mycket du än vill.', t: 210, dold: 1 },
+  { x: 'Samtidigt, med munnen. Den som stannar först får ta över och göra allt jobb.', t: 240 },
+  { x: '@a överst. @b styr ingenting: varken tempo, vinkel eller djup.', t: 240 },
+  { x: '@a, för @b ända fram till kanten. Backa helt. Gör om det.', t: 270 },
+  { x: '@a, lås @bs händer över huvudet och ta god tid på dig med resten.', t: 210, dold: 1 },
+  { x: '@b på knä framför @a. @a lägger handen bakom @bs huvud och visar exakt hur.', t: 240 },
+  { x: '@a, håll @b nere mot madrassen och viska: ”Ligg still.” Sluta inte förrän @b inte klarar att lyda.', t: 240 },
+  { x: 'Upp ur sängen. @b händerna mot väggen, ryggen mot @a. Ta för dig bakifrån.', t: 240 }], [
+  { x: '@a, så långsamt att @b börjar tigga. Sänk tempot ett hack till.', t: 300, dold: 1 },
+  { x: '@a överst. Halvvägs rullar ni runt utan att pausa så att @b tar över.', t: 360 },
+  { x: 'Så djupt och nära det går. Helt stilla. Den som rör sig först får ta emot resten.', t: 300, dold: 1 },
+  { x: '@b på mage med en kudde under höften. @a ovanpå, hud mot hud, munnen mot örat.', t: 360 },
+  { x: '@a får allt. @b slutar inte förrän @a inte kan säga en hel mening.', t: 360, dold: 1 },
+  { x: '@a tätt bakom @b, på sidan. En hand håller om höften, den andra arbetar framifrån.', t: 360 },
+  { x: '@b får inte tystna, inte blunda och inte dra sig undan. @a, gör det omöjligt att lyda.', t: 420, dold: 1 },
+  { x: '@b räknar högt. @a följer takten. @b får ändra hur fort det ska gå när som helst.', t: 300 },
+  { x: '@a bakom @b. En hand stadigt i nacken, den andra i håret eller om höften.', t: 360, dold: 1 },
+  { x: '@a, ta @b till kanten och stanna. Två gånger. Tredje gången släpper du inte förrän det är över.', t: 420 }]];
 
 export const DUELL = [
-  { h: 1, x: 'Stirra varandra i ögonen. Den som tittar bort förlorar.' },
-  { h: 1, x: 'Näsa mot näsa, ögon mot ögon. Den som ler förlorar.' },
-  { h: 2, x: 'Läppar mot läppar, helt stilla. Den som kysser först förlorar.' },
-  { h: 2, x: 'Blås i varandras öron, en i taget. Den som drar sig undan förlorar.' },
-  { h: 3, x: 'Kyss varandras halsar samtidigt. Den som låter först förlorar.' },
+  { h: 1, x: 'Blick mot blick, knän mot knän. Den som tittar bort först förlorar.' },
+  { h: 1, x: 'Näsa mot näsa, en centimeter ifrån. Den som lutar sig fram eller viker bort förlorar.' },
+  { h: 2, x: 'Läppar pressade mot läppar, helt stilla. Den som öppnar munnen eller kysser först förlorar.' },
+  { h: 2, x: 'Andas varmt och bit lätt i varandras örsnibb, en i taget. Den som drar sig undan förlorar.' },
+  { h: 3, x: 'Kyss och sug på varandras halsar samtidigt. Den som låter först förlorar.' },
   { h: 3, x: 'En minut var att reta den andra under kläderna. Den som ber om mer förlorar.' },
-  { h: 4, x: 'Rör varandra samtidigt. Den som blundar först förlorar.' },
-  { h: 5, x: 'Handen på varandra, samtidigt. Den som först måste ta ett djupt andetag förlorar.' }];
+  { h: 4, x: 'Händerna på varandra, samtidigt. Den som blundar eller tappar takten först förlorar.' },
+  { h: 5, x: 'Händerna mellan varandras ben, samtidigt. Den som först drar efter andan förlorar.' }];
 
 // till = nivån där förbudet släpps. vem: a = den andra får det av a, bada = båda.
 export const FORBUD = [
-  { h: 1, till: 3, x: 'Inga kyssar på munnen' },
-  { h: 1, till: 2, x: 'Säg inte varandras namn' },
+  { h: 1, till: 3, x: 'Inga kyssar på munnen — allt annat är tillåtet' },
+  { h: 1, till: 3, x: 'Inga händer i knät eller ovanför knäna på varandra utan order' },
   { h: 2, till: 4, x: 'Inga händer under kläderna, om inte ett kort säger det' },
   { h: 2, till: 4, x: '@b får inte ta av sig något själv' },
-  { h: 3, till: 5, x: '@b måste fråga ”får jag?” före varje kyss' },
+  { h: 3, till: 5, x: '@b måste fråga ”får jag?” före varje beröring' },
   { h: 3, till: 5, x: 'Ingen får röra sig själv' },
-  { h: 4, till: 6, x: '@b får inte komma utan att @a säger ja' },
+  { h: 4, till: 6, x: '@b får inte komma utan att @a säger ja högt' },
   { h: 5, till: 7, x: 'Ingen får komma före finalen' }];
 
 // Repliker som den som bestämmer läser upp ordagrant.
 export const MAKT = { 4: [
-  'Stå framför mig. Klä av dig, ett plagg i taget.', 'Lägg dig på rygg. Rör dig inte medan jag kysser dig.', 'Kyss min mage. Lägre. Stanna där.', 'Händerna bakom ryggen. Nu rör jag dig.', 'Sätt dig i mitt knä. Rör höfterna.'], 5: [
-  'Ner på knä. Använd munnen.', 'Rör vid dig själv medan jag tittar.', 'Ligg still. Jag sätter mig ovanpå.', 'Upp på alla fyra. Vänta på mig.', 'Lägg dig på rygg och håll isär knäna.'], 6: [
-  'Du ligger på rygg. Jag är överst och bestämmer takten.', 'Fortsätt, men stanna helt varje gång jag säger ”vänta”.', 'Vänd dig om. Titta inte bakåt.', 'Håll fast mina händer och ta mig hårdare.', 'Lägg benen runt mig och släpp inte.'] };
+  'Stå framför mig. Klä av dig, ett plagg i taget. Titta inte ner.', 'Lägg dig på rygg. Rör dig inte medan jag bestämmer var munnen hamnar.', 'Kyss min mage. Lägre. Stanna precis där.', 'Händerna bakom ryggen. Nu rör jag dig.', 'Sätt dig i mitt knä. Rör höfterna tills jag säger stopp.'], 5: [
+  'Ner på knä. Titta upp på mig. Använd munnen.', 'Rör vid dig själv medan jag sitter kvar och tittar.', 'Ligg helt still. Jag tar över.', 'Upp på alla fyra. Rör dig inte förrän jag tar i dig.', 'Lägg dig på rygg och håll isär knäna. Släpp dem inte.'], 6: [
+  'Du ligger på rygg. Jag bestämmer takten, djupet och när det tar slut.', 'Fortsätt, men frys varje gång jag säger ”vänta”.', 'Vänd dig om. Håll i sängkanten och titta inte bakåt.', 'Håll fast mina händer och ta mig hårdare.', 'Lägg benen runt mig. Släpp inte taget förrän jag säger till.'] };
 
 // Det händer direkt när någon förlorar. @a är den som förlorade.
 export const FORLUST = [
   { h: 1, x: '@a, sätt dig på knä framför @b och titta upp.', t: 20 }, { h: 1, x: '@a, viska i @bs öra: ”Du får mig när du vill.”' }, { h: 1, x: '@a, håll händerna bakom ryggen medan @b andas mot din hals.', t: 25 },
   { h: 2, x: '@a, kyss @bs hals.', t: 30 }, { h: 2, x: '@a, ta av dig tröjan.' }, { h: 2, x: '@a, massera @bs axlar och nacke.', t: 60 }, { h: 2, x: '@a, stå still medan @b kysser dig var som helst ovanför midjan.', t: 40 },
   { h: 3, x: '@a, ta av dig ett plagg. @b pekar på vilket.' }, { h: 3, x: '@a, kyss @bs mage och höftben.', t: 45 }, { h: 3, x: '@a, lägg dig ner. @b rör dig överallt, du rör inte tillbaka.', t: 60 }, { h: 3, x: '@a, lägg dig över @bs knä. Tre smällar.' },
-  { h: 4, x: '@a, använd munnen på @bs lår och höfter.', t: 75 }, { h: 4, x: '@a, använd handen på @b. Långsamt.', t: 90 }, { h: 4, x: '@a, ligg på rygg med händerna över huvudet medan @b rör dig.', t: 90 },
-  { h: 5, x: '@a, ner på knä. Använd munnen på @b.', t: 120 }, { h: 5, x: '@a, upp på alla fyra. @b tar det därifrån.', t: 120 }, { h: 5, x: '@a, gör allt jobb medan @b ligger still.', t: 150 },
-  { h: 6, x: '@a, överst. @b håller om dina höfter och styr.', t: 180 }, { h: 6, x: '@a, på mage. @b ovanpå.', t: 180 }];
+  { h: 4, x: '@a, använd munnen på insidan av @bs lår och höfter. Ingen brådska.', t: 75 }, { h: 4, x: '@a, händerna på @b. @b säger bara ”hårdare” eller ”långsammare”.', t: 90 }, { h: 4, x: '@a, händerna över huvudet. @b tar för sig utan att fråga.', t: 90 },
+  { h: 5, x: '@a, ner på knä. Använd munnen på @b tills tiden tar slut.', t: 120 }, { h: 5, x: '@a, upp på alla fyra. @b bestämmer resten.', t: 120 }, { h: 5, x: '@a, @b ligger still och styr bara med rösten. Du gör allt jobb.', t: 150 },
+  { h: 6, x: '@a, överst. @b låser dina höfter och driver takten.', t: 180 }, { h: 6, x: '@a, på mage. @b ovanpå, djupt och nära.', t: 180 }];
 
 export const FINAL = [null,
   { x: 'Säg det sista ni inte har sagt. Lägg sedan bort mobilen och bestäm själva vad natten blir.' },
@@ -353,7 +353,7 @@ export const FINAL = [null,
   { x: 'Händer, läppar, hud. Ingen tid, inga regler, bara så långt ni båda vill.', t: 300, dold: 1 },
   { x: 'Inget mer nästan. Ta varandra dit ni har varit på väg hela kvällen, med händer och mun.', t: 420, dold: 1 },
   { x: 'Först den ena, sedan den andra. Ingen slutar förrän båda har fått allt.', t: 600, dold: 1 },
-  { x: 'Allt ni har hållit inne med. Allt på en gång. Lägg bort mobilen. Den säger inte till den här gången.' }];
+  { x: 'Släpp allt ni har hållit tillbaka. Lägg bort mobilen. Den säger inte till den här gången.' }];
 
 export const EFTERAT = [
   'Ligg kvar. Andas tills ni är i samma takt.',
@@ -368,8 +368,8 @@ export const BREV = [
   { h: 1, x: '@a skriver till @b mitt på dagen: ”Klockan nio. Du behöver inte göra någonting.” Klockan nio handlar allt om @b i en hel timme.' },
   { h: 1, x: 'Middag ute. @a har inget under kläderna och viskar det i @bs öra efter förrätten. Efterrätten äter ni hemma.' },
   { h: 1, x: 'Middag med andra. @a lägger handen på @bs lår under bordet och låter den ligga genom hela huvudrätten. @b rör inte en min.' },
-  { h: 1, x: 'Ert hemliga ord är ”regn”. @a säger det till @b en kväll när ni är ute bland folk. Då tackar ni för er och går hem.' },
-  { h: 1, x: 'Bio eller konsert. @a viskar mitt i: ”Det här slutar hemma.” Sedan säger @a ingenting mer förrän dörren är stängd.' },
+  { h: 1, x: 'Ert hemliga ord är ”regn”. @a säger det mitt i ett sällskap. Då reser ni er, tackar för er och tar det hela vägen hem.' },
+  { h: 1, x: 'Bio eller konsert. @a lägger handen högt upp på @bs lår i mörkret och viskar: ”Du får inte flytta dig.” Resten händer direkt när dörren stängs.' },
   { h: 2, x: 'Hotell, en natt. @a är där först, släcker allt utom en lampa och väntar på sängen i bara en skjorta.' },
   { h: 2, x: 'Främlingar i en bar. @a sitter där redan. @b kommer fram och presenterar sig med ett annat namn. Ni går hem tillsammans.' },
   { h: 2, x: '@a kliver in i duschen efter @b en morgon när ni egentligen inte hinner, och går ner på knä.' },

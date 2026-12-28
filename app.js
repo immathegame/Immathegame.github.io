@@ -101,7 +101,7 @@ function brutet(f) {
 /* Den som förlorar får veta exakt vad som händer, och det händer nu. */
 function forlorar(i, rad, klar) {
   const g = S.g; if (!sjalv() && g.niva > 1 && !g.brev && S.brev.length < 4 && Math.random() < .4) return brev(i, rad, klar);
-  const k = dra(FORLUST.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x, i)), x => x.x), text = fmt(k.x, i), gjort = () => { plagg(k.x, i); klar(); }; st.klang(); spara();
+  const k = dra(FORLUST.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x, i)), x => x.x) || dra(FORLUST.filter(x => x.h <= g.niva), x => x.x), text = fmt(k.x, i), gjort = () => { plagg(k.x, i); klar(); }; st.klang(); spara();
   if (sjalv()) return rull({ ...k, a: i, rubrik: rad }, { klar, passa: klar });
   visa(fyll(), h('p', {}, rad), h('h1', {}, text), fyll(), k.t ? knapp('Nu', () => timer(k, text, gjort)) : knapp('Klart', gjort), h('div.rad', {}, tomknapp('Nej', klar), tomknapp('Något annat', () => forlorar(i, rad, klar))));
 }
@@ -142,7 +142,7 @@ function sanning() {
   const g = S.g, a = g.tur, k = dra(SANNING[g.niva].filter(q => q.o.filter(o => ok(o[1])).length > 1), x => x.q);
   visa(h('p.svag', {}, `${S.namn[a]}, tryck på ditt svar. Du behöver inte säga något.`), fyll(), h('h1', {}, k.q), fyll(), h('div', {}, k.o.filter(o => ok(o[1])).map(([svar, x, t]) => h('button.val', { onclick: () => kort({ x, t, a, rubrik: svar }, { oppet: true }) }, h('b', {}, svar)))), lank('Nej, inte den här', () => { g.tur = 1 - a; tur(); }));
 }
-const gor = () => kort((Math.random() < .7 && lockKort()) || (Math.random() < .35 && eget('d')) || { ...dra(GOR[S.g.niva].filter(k => ok(k.x)), k => k.x), a: S.g.tur });
+const gor = () => kort((Math.random() < .7 && lockKort()) || (Math.random() < .35 && eget('d')) || { ...(dra(GOR[S.g.niva].filter(k => ok(k.x)), k => k.x) || dra(GOR[S.g.niva], k => k.x)), a: S.g.tur });
 function chansa() {
   const g = S.g, v = [['duell', 2], ['hand', 3]];
   if (g.forbud.length < 2 && FORBUD.some(f => f.h <= g.niva && f.till > g.niva && f.till <= g.max + 1 && !g.forbud.some(x => x.x === f.x))) v.push(['forbud', 3]);
@@ -150,7 +150,7 @@ function chansa() {
   const p = v.filter(x => x[0] !== g.forra), vad = slump(p.flatMap(([n, k]) => Array(k).fill(n))); g.forra = vad;
   if (vad === 'hand') H.hand(() => klarMedKort()); else if (vad === 'forbud') forbud(); else if (vad === 'makt') makt(); else if (vad === 'over') kort(over); else duell();
 }
-function klarMedKort(poang = 1) { const g = S.g; g.antal++; g.tyst = 0; g.lugnt = (g.lugnt || 0) + 1; g.hetta = Math.min(100, g.hetta + (sjalv() ? [0, 0, 0, 0, 25, 34, 34] : [0, 34, 25, 17, 17, 20, 25])[g.niva] * poang); g.tur = 1 - g.tur; tur(); }
+function klarMedKort(poang = 1) { const g = S.g; g.antal++; g.tyst = 0; g.lugnt = (g.lugnt || 0) + 1; g.hetta = Math.min(100, g.hetta + (sjalv() ? [0, 0, 0, 0, 20, 17, 15] : [0, 34, 25, 17, 17, 17, 15])[g.niva] * poang); g.tur = 1 - g.tur; tur(); }
 
 /* Ett kort: blottas på olika sätt, sedan text, eventuell timer, klart eller passa. */
 function kort(k, o = {}) {
@@ -174,9 +174,9 @@ function kort(k, o = {}) {
   under.append(lank('Visa kortet', bort));
 }
 let pausad = false;
-// Speltid i ms: högst tre minuter, vill man ha mer trycker man.
-const speltid = k => (k.dold ? Math.min(k.t || 75, 180) * (.55 + Math.random() * .45) : Math.min(k.t || 75, 180)) * 1000;
-const HEMLIG = 'Hemlig tid, högst tre minuter.', SNART = 25000;
+// Speltid i ms: låter sena kort ta plats i stället för att kapas vid tre minuter.
+const speltid = k => { const max = S.g?.niva >= 5 ? 360 : 270, bas = Math.min(k.t || 75, max); return (k.dold ? bas * (.7 + Math.random() * .3) : bas) * 1000; };
+const HEMLIG = 'Hemlig tid. Släpp inte taget.', SNART = 25000;
 function timer(k, text, klar, knappText = 'Vidare') {
   let kvar = speltid(k); const hel = kvar; let sist = performance.now(), slag = 0, las;
   const siffra = h('span', {}, ''), hj = h('div.hjarta', { role: 'timer' }, siffra), rad = k.dold ? h('p.svag', {}, HEMLIG) : null;
@@ -194,7 +194,7 @@ function timer(k, text, klar, knappText = 'Vidare') {
 
 /* ---------- Händerna fria: från Hett rullar kvällen av sig själv ---------- */
 const sjalv = () => S.val.auto && S.g.niva >= 4;
-function valjKort() { return (Math.random() < .75 && lockKort()) || (Math.random() < .5 && (eget('d') || eget('t'))) || { ...dra(GOR[S.g.niva].filter(k => ok(k.x)), k => k.x), a: S.g.tur }; }
+function valjKort() { return (Math.random() < .75 && lockKort()) || (Math.random() < .5 && (eget('d') || eget('t'))) || { ...(dra(GOR[S.g.niva].filter(k => ok(k.x)), k => k.x) || dra(GOR[S.g.niva], k => k.x)), a: S.g.tur }; }
 function rulla() {
   const g = S.g;
   if (g.oppnad !== g.niva) { g.oppnad = g.niva; const forst = !g.rullat; g.rullat = 1; const kor = () => kort(valjKort(), { klar: () => klarMedKort() }); // första kortet på varje nivå blottas för hand
@@ -225,7 +225,7 @@ function rull(k, o = {}) {
 
 /* ---------- Händelser ---------- */
 function duell() {
-  const g = S.g, k = dra(DUELL.filter(x => x.h <= g.niva && x.h >= g.niva - 2 && ok(x.x)), x => x.x);
+  const g = S.g, k = dra(DUELL.filter(x => x.h <= g.niva && x.h >= g.niva - 2 && ok(x.x)), x => x.x) || dra(DUELL.filter(x => x.h <= g.niva), x => x.x);
   kort({ x: k.x, a: g.tur, rubrik: 'Duell' }, { klar: () => visa(fyll(), h('h1', {}, 'Vem föll först?'), fyll(), ...[0, 1].map(i => knapp(S.namn[i], () => forlorar(i, `${S.namn[i]} förlorade duellen.`, () => klarMedKort()))), lank('Oavgjort', () => klarMedKort())) });
 }
 function forbud() {
@@ -233,15 +233,15 @@ function forbud() {
   kort({ x: k.x + '.', a, rubrik: 'Nytt förbud', not: `Gäller ${k.till <= g.max ? `tills ni når ”${NIVA[k.till].namn}”` : 'ända till finalen'}. Bryter någon det trycker ni på förbudet, och spelet säger vad det kostar.` }, { klar: () => { g.forbud.push({ x: k.x, till: k.till, a }); klarMedKort(); } });
 }
 function makt(varv = 0) {
-  const g = S.g, a = varv ? 1 - g.tur : g.tur, tre = blanda(MAKT[g.niva].filter(x => ok(x, a))).slice(0, 3), vidare = () => varv ? klarMedKort(1.4) : makt(1);
+  const g = S.g, a = varv ? 1 - g.tur : g.tur, pool = MAKT[g.niva].filter(x => ok(x, a)), tre = blanda(pool.length ? pool : MAKT[g.niva]).slice(0, 3), vidare = () => varv ? klarMedKort(1.4) : makt(1);
   visa(h('p.svag', {}, varv ? 'Rollerna är ombytta' : 'Maktkort'), h('h1', {}, `${S.namn[a]} bestämmer i två minuter.`), h('p.svag', {}, `Välj en order och säg den högt. ${S.namn[1 - a]} lyder, eller säger stopp.`), fyll(),
     h('div', {}, tre.map(x => h('button.val', { onclick: () => timer({ t: 120 }, x, () => { plagg(x, a); vidare(); }, 'Avsluta ordern') }, h('b', { style: 'font-size:27px' }, x)))), lank('Nej, inte det här', vidare));
 }
 /* Båda håller ett finger på skärmen samtidigt. */
 function troskel() {
   const g = S.g, sista = g.niva >= g.max, nere = [false, false]; let t = 0;
-  const ok = () => { st.klang(); if (sista) return byggFinal(); g.niva++; g.hetta = 0; const k = har(), tak = g.niva >= 5 ? 0 : g.niva === 4 ? 1 : 3, av = Math.max(...k) > tak; g.klad = k.map(x => Math.min(x, tak)); spara(); visa(fyll(), h('h1', { style: 'font-size:clamp(56px,17vw,84px)' }, NIVA[g.niva].namn), h('p', {}, NIVA[g.niva].rad), av && h('p.stor', { style: 'font-size:28px' }, tak ? 'Av med allt utom underkläderna.' : 'Av med det sista.'), fyll(), knapp('Kom', tur)); };
-  const satt = (i, v) => { if (nere[i] === v) return; nere[i] = v; b[i].classList.toggle('nere', v); b[i].setAttribute('aria-pressed', v); clearInterval(t); if (nere[0] && nere[1]) { let n = 0; st.slag(); t = setInterval(() => { st.slag(); if (++n >= 3) { clearInterval(t); ok(); } }, 700); } };
+  const vidare = () => { st.klang(); if (sista) return byggFinal(); g.niva++; g.hetta = 0; const k = har(), tak = g.niva >= 5 ? 0 : g.niva === 4 ? 1 : 3, av = Math.max(...k) > tak; g.klad = k.map(x => Math.min(x, tak)); spara(); visa(fyll(), h('h1', { style: 'font-size:clamp(56px,17vw,84px)' }, NIVA[g.niva].namn), h('p', {}, NIVA[g.niva].rad), av && h('p.stor', { style: 'font-size:28px' }, tak ? 'Av med allt utom underkläderna.' : 'Av med det sista.'), fyll(), knapp('Kom', tur)); };
+  const satt = (i, v) => { if (nere[i] === v) return; nere[i] = v; b[i].classList.toggle('nere', v); b[i].setAttribute('aria-pressed', v); clearInterval(t); if (nere[0] && nere[1]) { let n = 0; st.slag(); t = setInterval(() => { st.slag(); if (++n >= 3) { clearInterval(t); vidare(); } }, 700); } };
   const b = [0, 1].map(i => h('button', { 'aria-pressed': 'false', onpointerdown: e => { if (e.pointerType === 'mouse') return satt(i, !nere[i]); e.currentTarget.setPointerCapture(e.pointerId); satt(i, true); }, onpointerup: e => e.pointerType !== 'mouse' && satt(i, false), onpointercancel: () => satt(i, false), oncontextmenu: e => e.preventDefault(), onclick: e => { if (e.detail === 0) satt(i, !nere[i]); } }, S.namn[i]));
   visa(h('h1', {}, sista ? 'Redo för finalen?' : `Vill ni vidare till ”${NIVA[g.niva + 1].namn}”?`), h('p.svag', {}, 'Lägg varsitt finger här och håll kvar. Den som vill vänta släpper.'), h('div.tum', {}, b), tomknapp('Vi dröjer oss kvar', () => { g.hetta = 45; tur(); }), !sista && g.niva > 1 && lank('Ta finalen redan här', () => { g.max = g.niva; troskel(); }));
   stopp = () => clearInterval(t);
