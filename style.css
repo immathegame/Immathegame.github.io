@@ -119,3 +119,7 @@ h1.small { font-size: clamp(54px, 16.5vw, 82px); line-height: .98; }
 .yta.het .svag { color: #fff; }
 .puls { position: absolute; left: 50%; top: 50%; width: 124%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, var(--glod), transparent 62%); opacity: .5; pointer-events: none; }
 .svar { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font: italic 400 30px/1 Newsreader, serif; opacity: 0; pointer-events: none; }
+.sigill { touch-action: none; position: relative; overflow: hidden; }
+.sigill::before { content: ''; position: absolute; inset: 0; background: var(--glod); opacity: .55; transform: scaleX(0); transform-origin: left; transition: transform .25s; }
+.sigill.nere::before { transform: none; transition: transform 1.2s linear; }
+.skuld { border-top: 1px solid var(--kant); padding: 18px 0 6px; display: flex; flex-direction: column; gap: 12px; }
