@@ -1,29 +1,29 @@
 // Innehållet i Imma. @a är den som agerar, @b är partnern, @as och @bs är genitiv.
 // t = tid i sekunder. dold = tiden visas inte.
 export const NIVA = [null,
-  { namn: 'Laddat', rad: 'Bara ord. Ingen rör någon.' },
-  { namn: 'Retas', rad: 'Nära. Men inte ända fram.' },
-  { namn: 'Beröra', rad: 'Händerna får börja leta.' },
-  { namn: 'Hett', rad: 'Nu släpper vi på reglerna.' },
-  { namn: 'Kokande', rad: 'En styr. En ger sig.' },
-  { namn: 'Utan broms', rad: 'Allt ni har hållit inne med.' }];
+  { namn: 'Laddat', rad: 'Bara ord. Ingen rör någon. Ännu. Bygg upp spänningen.' },
+  { namn: 'Retas', rad: 'Nära. Men inte ända fram. Precis på gränsen.' },
+  { namn: 'Beröra', rad: 'Händerna får börja leta. Överallt. Långsamt.' },
+  { namn: 'Hett', rad: 'Nu släpper vi på reglerna. Allt är tillåtet.' },
+  { namn: 'Kokande', rad: 'En styr. En ger sig helt. Inga bromsar.' },
+  { namn: 'Utan broms', rad: 'Allt ni har hållit inne med. Inget är för mycket.' }];
 
 // Utmaningar som trappas upp i tre eller fyra steg. Vad kortet kräver för kläder står i klader.js. slut = i finalen.
 // stegvis = hoppar aldrig över ett steg. tung = kommer oftare.
 // h = nivån där det första steget kan komma.
 export const LOCKELSE = [
-  { id: 'berom', h: 2, slut: '@a, ta @b hela vägen dit och säg ”så vacker” när det händer.', namn: 'Beröm', kort: [
+  { id: 'berom', h: 2, slut: '@a, ta @b hela vägen dit och säg ”så jävla vacker när du kommer” när det händer.', namn: 'Beröm', kort: [
     { x: '@a, lägg handen på @bs kind, hals och höft. Säg ”fin”, ”finare”, ”min”. Ett ord för varje ställe.' },
-    { x: '@a, stryk från @bs axlar till höfterna, om och om igen. Viska ”så skön” varje gång du når höften.', t: 120 },
-    { x: '@a, låt handen gå in mellan @bs ben och stanna där. Säg ”precis så” varje gång @b drar efter andan.', t: 240, dold: 1 }] },
-  { id: 'ord', h: 2, slut: '”Snabbare.” ”Djupare.” ”Sluta inte.” Säg dem högt, om och om igen, tills ingen av er håller ihop.', namn: 'Råa ord', kort: [
-    { x: '@a, viska i @bs öra: ”Jag har inte tänkt på något annat i dag.” @b viskar tillbaka: ”Visa mig.”' },
-    { x: '@a, viska: ”Först halsen. Sedan magen. Sedan stannar jag inte.” Kyss @b på varje ställe du nämner.', t: 90 },
-    { x: '@a rör @b mellan benen. @b säger ”mer” varje gång det ska gå snabbare. Tyst betyder långsammare. @a styr hur länge.', t: 240 }] },
-  { id: 'framling', h: 2, slut: 'Främlingarna får fem minuter till innan taxin går. Använd dem.', namn: 'Främlingar', kort: [
-    { x: 'Ni har aldrig träffats. @a, gå fram till @b, lägg handen på ryggslutet och säg: ”Är den här platsen ledig?”' },
-    { x: 'Ni är främlingar i en hiss som har stannat. @a, ta ett steg närmare. Prata bara som främlingar.', t: 120 },
-    { x: 'Dörren till hotellrummet stängs. @a, tryck @b mot den och börja innan ni hinner till sängen.', t: 360, dold: 1 }] },
+    { x: '@a, stryk från @bs axlar till höfterna, om och om igen. Viska ”så skön, så våt” varje gång du når höften.', t: 120 },
+    { x: '@a, låt handen gå in mellan @bs ben och stanna där. Säg ”precis så, låt mig känna hur blöt du blir” varje gång @b drar efter andan.', t: 240, dold: 1 }] },
+  { id: 'ord', h: 2, slut: '”Snabbare.” ”Djupare.” ”Sluta inte. Spruta i mig.” Säg dem högt, om och om igen, tills ingen av er håller ihop.', namn: 'Råa ord', kort: [
+    { x: '@a, viska i @bs öra: ”Jag har tänkt på hur du smakar hela dagen.” @b viskar tillbaka: ”Visa mig. Slicka mig.”' },
+    { x: '@a, viska: ”Först halsen. Sedan magen. Sedan stannar jag inte förrän du skakar.” Kyss @b på varje ställe du nämner.', t: 90 },
+    { x: '@a rör @b mellan benen. @b säger ”mer, hårdare, fingra mig” varje gång det ska gå snabbare. Tyst betyder långsammare. @a styr hur länge.', t: 240 }] },
+  { id: 'framling', h: 2, slut: 'Främlingarna får fem minuter till innan taxin går. Använd dem. Knulla som om ni aldrig ses igen.', namn: 'Främlingar', kort: [
+    { x: 'Ni har aldrig träffats. @a, gå fram till @b, lägg handen på ryggslutet och säg: ”Är den här platsen ledig? För jag tänker inte kunna hålla händerna borta.”' },
+    { x: 'Ni är främlingar i en hiss som har stannat. @a, ta ett steg närmare. Prata bara som främlingar. Låt handen glida ner.', t: 120 },
+    { x: 'Dörren till hotellrummet stängs. @a, tryck @b mot den och börja knulla innan ni hinner till sängen. Inga namn.', t: 360, dold: 1 }] },
   { id: 'klader', h: 2, slut: 'Dra på er något igen. Gör det en gång till, som om ni redan var sena.', namn: 'Kläderna på', kort: [
     { x: '@a, ta tag i @bs kläder och dra @b nära. Knäpp upp en enda sak. Knäpp igen den.' },
     { x: 'Tryck er mot varandra med alla kläder på. Inget får knäppas upp, hur gärna ni än vill.', t: 120 },
@@ -32,14 +32,14 @@ export const LOCKELSE = [
     { x: '@a, visa med ett finger i @bs handflata hur du tänker röra resten.' },
     { x: '@a, värm händerna och massera @bs rygg. Gå lägre för varje varv, och vänd precis innan det blir för mycket.', t: 180 },
     { x: '@a, hela @b är din. Lämna inte en enda bit orörd. Spara det bästa till allra sist.', t: 420, dold: 1 }] },
-  { id: 'uppassad', h: 2, slut: '@b ligger tillbakalutad. @a använder munnen och slutar inte förrän @b är helt färdig.', namn: 'Uppassning', kort: [
-    { x: '@b, luta dig tillbaka och peka. @a kysser precis där du pekar, tre gånger.' },
-    { x: '@a, massera @bs fötter, sedan vaderna, sedan låren. @b ligger tillbakalutad och gör ingenting.', t: 180 },
-    { x: 'Nu handlar allt om @b. @a, din enda uppgift är att det ska bli för mycket att stå emot.', t: 420, dold: 1 }] },
+  { id: 'uppassad', h: 2, slut: '@b ligger tillbakalutad. @a använder munnen och slutar inte förrän @b är helt färdig och skakar. Slicka upp det som kommer.', namn: 'Uppassning', kort: [
+    { x: '@b, luta dig tillbaka och peka. @a kysser precis där du pekar, tre gånger. Sista gången längre och med tungan.' },
+    { x: '@a, massera @bs fötter, sedan vaderna, sedan låren. @b ligger tillbakalutad och gör ingenting. Sprid benen när du kommer dit och låt @a fortsätta.' },
+    { x: 'Nu handlar allt om @b. @a, din enda uppgift är att det ska bli för mycket. Använd munnen tills @b ber dig stanna – och fortsätt ändå en stund till.', t: 420, dold: 1 }] },
   { id: 'order', h: 2, slut: '@a säger: ”Kom nu.” @b lyder.', namn: 'Order', kort: [
     { x: '@a, säg lugnt till @b: ”Res dig. Kom hit. Händerna på ryggen.” När det är gjort säger du: ”Bra.”' },
-    { x: '@a säger: ”Stå still.” Gå ett varv runt @b med fingret mot huden. @b får inte följa med blicken.', t: 150 },
-    { x: '@a säger: ”Knä.” Sedan: ”Närmare.” Sedan: ”Munnen.” @b gör en sak i taget.', t: 360 },
+    { x: '@a säger: ”Stå still.” Gå ett varv runt @b. @b får inte följa med blicken.' },
+    { x: '@a säger: ”Knä.” Sedan: ”Närmare.” Sedan: ”Öppna munnen.” @b gör en sak i taget.' },
     { x: '@a säger: ”Lägg dig. Sära på benen. Titta på mig.” @b lyder, och @a tar för sig.', t: 480, dold: 1 }] },
   { id: 'bindel', h: 2, slut: 'Bind för ögonen en gång till. @b får inte veta att det här är slutet.', namn: 'Ögonbindel', kort: [
     { x: '@b, blunda. @a, håll munnen en centimeter från @bs hals, axel och mage. Nudda inte.', t: 60 },
@@ -70,26 +70,25 @@ export const LOCKELSE = [
     { x: '@a, blöt fingrarna och låt en droppe rinna från @bs hals och neråt. Stoppa den i sista stund med läpparna.' },
     { x: 'Gå till duschen. Tvätta varandra väldigt långsamt. Det här räknas inte som något annat. Ännu.', t: 300 },
     { x: 'Stanna under det varma vattnet tills ingen av er kommer ihåg varför ni gick dit.', t: 480, dold: 1 }] },
-  { id: 'vanta', h: 3, slut: '@b har fått vänta hela kvällen. @a, säg ”nu får du” och stanna inte.', namn: 'På gränsen', kort: [
-    { x: '@a, rör @b tills andningen ändras. Ta bort handen direkt. Vänta. Titta.' },
+  { id: 'vanta', h: 3, slut: '@b har fått vänta. @a, säg ”nu får du” och stanna inte.', namn: 'På gränsen', kort: [
+    { x: '@a, rör @b tills andningen ändras. Ta bort handen. Vänta. Titta.' },
     { x: '@a, för @b mot gränsen och stanna. Vänta tills andningen lugnat sig. Gör om det.', t: 240 },
-    { x: '@a, för @b nästan ända fram tre gånger och stanna. Den fjärde gången stannar du inte.', t: 480, dold: 1 },
-    { x: 'Ingen gräns den här gången. @a, håll @b där tills rösten spricker, och släpp sedan allt på en gång.', t: 480, dold: 1 }] },
+    { x: '@a, för @b nästan ända fram tre gånger och stanna. Den fjärde gången stannar du inte.', t: 480, dold: 1 }] },
   { id: 'be', h: 3, slut: '@b, be en sista gång. @a, svara med hela kroppen.', namn: 'Säg det', kort: [
     { x: '@a, håll handen stilla på insidan av @bs lår. Flytta den uppåt först när @b säger ”snälla”.' },
     { x: '@a, rör @b och stanna efter tio sekunder. Fortsätt när @b säger ”fortsätt”. Gör om det.', t: 180 },
     { x: '@a använder munnen. Säger @b ”långsammare” går det långsammare. Säger @b ”snälla” går det snabbare.', t: 420 },
     { x: '@a stannar strax före slutet varje gång. @b kommer inte vidare förrän det låter som ett riktigt ”snälla”.', t: 480, dold: 1 }] },
-  { id: 'bunden', h: 3, slut: 'Lossa knuten. @b har händerna fria nu, och en hel kväll att ge igen för.', namn: 'Bundna händer', not: 'Bind löst med något mjukt som går att öppna direkt. Aldrig runt halsen, och lämna aldrig den som är bunden ensam.', kort: [
-    { x: '@a, håll @bs handleder i ett lätt grepp. Kyss @b så länge du håller kvar.' },
-    { x: '@a, bind @bs händer med något mjukt. Kyss dig sedan nedåt, och ta god tid på dig.', t: 180 },
-    { x: '@bs händer är bundna. @a, ta för dig av allt som @b inte längre kan skynda på.', t: 420, dold: 1 },
-    { x: '@b är bunden, kan inte skynda på och vill inte bli lossad. @a, dra ut på det tills @b ber om slutet.', t: 480, dold: 1 }] },
-  { id: 'smisk', h: 3, slut: 'Handen en sista gång. Räkna ner från tio. På noll finns inga regler.', namn: 'Smisk', not: 'Bara på rumpan. Börja löst och gå uppåt först när partnern vill.', kort: [
-    { x: '@a, lägg handen på @bs rumpa och låt den ligga kvar. Ge en lätt smäll. Låt handen ligga kvar igen.' },
-    { x: '@a, fem smällar. Stryk med handen efter varje. @b räknar högt och säger ”hårdare” eller ”mjukare”.' },
-    { x: '@b över @as knä. Blanda smällar och smekningar tills @b inte vet vilket som är vilket.', t: 240 },
-    { x: '@b på alla fyra. @a varvar handen med allt annat. Säger @b ”hårdare” blir det hårdare.', t: 480, dold: 1 }] },
+  { id: 'bunden', h: 3, slut: 'Lossa knuten. @b har händerna fria nu, och en hel kväll att ge igen för. Eller behåll dem bundna om ni båda vill.', namn: 'Bundna händer', not: 'Använd något mjukt. Stopp gäller alltid.', kort: [
+    { x: '@a, håll @bs handleder i ett lätt grepp. Kyss @b så länge du håller kvar. Dra dem ovanför huvudet.' },
+    { x: '@a, bind @bs händer med något mjukt. Kyss dig sedan nedåt, och ta god tid på dig. @b kan inte skynda på dig.', t: 180 },
+    { x: '@bs händer är bundna. @a, ta för dig av allt som @b inte längre kan styra. Använd munnen och händerna hur du vill.', t: 420, dold: 1 },
+    { x: '@b är bunden och kan inte skynda på. @a, dra ut på det tills @b ber om slutet – eller fortsätt lite till.', t: 480, dold: 1 }] },
+  { id: 'smisk', h: 3, slut: 'Handen en sista gång. Räkna ner från tio. På noll tar du @b hårdare än vanligt och stannar inte.', namn: 'Smisk', not: 'På rumpan. ”Mjukare” gäller direkt om det behövs.', kort: [
+    { x: '@a, lägg handen på @bs rumpa och låt den ligga kvar. Ge en lätt smäll. Låt handen ligga kvar och känn hur det känns.' },
+    { x: '@a, fem smällar. Stryk med handen efter varje. @b räknar högt och säger ”hårdare” eller ”mjukare”. Sista smällen får sitta kvar.' },
+    { x: '@b över @as knä. Blanda smällar och smekningar tills @b inte vet vilket som är vilket. Låt handen glida in mellan benen mellan smällarna.', t: 240 },
+    { x: '@b på alla fyra. @a varvar handen med allt annat. Säger @b ”hårdare” blir det hårdare. Säger @b ”mer” fortsätter du.', t: 480, dold: 1 }] },
   { id: 'titta', h: 3, slut: 'Slut på att titta. Ta det ni har suttit och stirrat på.', namn: 'Betraktad', kort: [
     { x: '@b, låt händerna gå över din egen kropp, utanpå kläderna. @a får bara titta.' },
     { x: '@b, rör vid dig själv så som du gör när du är ensam. @a sitter en bit bort och får bara titta.', t: 150 },
@@ -100,39 +99,40 @@ export const LOCKELSE = [
     { x: '@a, pressa @b mot väggen och kyss @b som om du har väntat hela kvällen på just det här.', t: 120 },
     { x: '@a, en hand om @bs handleder, en om höften. Håll fast och ta för dig, hårdare än ni brukar.', t: 360 },
     { x: '@a, nacken, höfterna, handlederna. Håll i @b som om du inte tänker släppa ut @b ur rummet.', t: 480, dold: 1 }] },
-  { id: 'leksak', h: 3, slut: 'Leksaken på högsta. @b bestämmer inget, @a bestämmer allt, ända till slutet.', namn: 'Leksaker', kort: [
-    { x: '@a, hämta något som passar i handen och göm det bakom ryggen. @b blundar och får känna det mot halsen.' },
-    { x: 'Hämta en leksak, eller något len och oväntat som en fjäder eller sidenscarf. @a, dra den över @bs mage och lår. Undvik det känsligaste.', t: 150 },
-    { x: '@a håller leksaken mot det känsligaste på @b. Ta bort den varje gång @b spänner sig.', t: 420, dold: 1 }] },
-  { id: 'fantasi', h: 3, slut: 'Blunda båda två. Någon står i dörren och tittar. Låt dem se hur det slutar.', namn: 'Någon mer', not: 'Det här stannar i fantasin. Att ni säger det betyder inte att ni ska göra det.', kort: [
-    { x: 'Låtsas att någon ser er just nu. @a, kyss @b så att det är värt att titta på.' },
-    { x: '@a, viska: ”Tänk dig att någon står i dörren och tittar. Vi slutar inte.” Rör @b mellan benen medan du säger det.', t: 180 },
-    { x: '@b blundar och tänker sig ett par händer till. @a använder båda händerna och munnen, så att det nästan stämmer.', t: 420, dold: 1 }] },
-  { id: 'agd', h: 2, slut: '@b är @as hela vägen till slutet. Säg ”din” när det händer.', namn: 'Ägd', not: 'Bind aldrig något runt halsen.', kort: [
+  { id: 'leksak', h: 3, slut: 'Leksaken på högsta. @b bestämmer inget, @a bestämmer allt, ända till slutet. Låt den sitta kvar tills @b skakar.', namn: 'Leksaker', kort: [
+    { x: '@a, hämta något som passar i handen och göm det bakom ryggen. @b blundar och får känna det mot halsen, magen och sedan mellan benen.' },
+    { x: 'Hämta en leksak. @a, dra den över @bs mage och lår. Sedan tryck den försiktigt mot det känsligaste. Stanna där.', t: 150 },
+    { x: '@a håller leksaken mot det känsligaste på @b. Ta bort den varje gång @b spänner sig. Sätt tillbaka den direkt. Gör om tills @b ber om mer.', t: 420, dold: 1 }] },
+  { id: 'fantasi', h: 3, slut: 'Blunda båda två. Någon står i dörren och tittar. Låt dem se hur det slutar. Säg högt vad de ser.', namn: 'Någon mer', kort: [
+    { x: 'Låtsas att någon ser er just nu. @a, kyss @b så att det är värt att titta på. Viska ”titta på oss”.' },
+    { x: '@a, viska: ”Tänk dig att någon står i dörren och tittar. Vi slutar inte. De ser när jag tar dig.” Rör @b mellan benen medan du säger det.', t: 180 },
+    { x: '@b blundar och tänker sig ett par händer till. @a använder båda händerna och munnen, så att det nästan stämmer. Säg ”fler händer på dig”.' },
+    { x: 'Fortsätt fantasin. Någon tittar medan ni kommer. @a, säg det högt när det händer.', t: 420, dold: 1 }] },
+  { id: 'agd', h: 2, slut: '@b är @as hela vägen till slutet. Säg ”din” när det händer. Högt.', namn: 'Ägd', kort: [
     { x: '@a, knyt något runt @bs handled. Säg: ”Så länge den sitter där är du min.”' },
-    { x: '@b står still med händerna bakom nacken. @a går runt och drar handen över ryggen, magen och låren.', t: 150 },
-    { x: '@b ligger på rygg med armarna över huvudet. @a använder först munnen, sedan händerna, sedan allt.', t: 420, dold: 1 },
+    { x: '@b står still med händerna bakom nacken. @a går runt och drar handen över ryggen, magen och låren. Säg ”min” när du rör det känsligaste.' },
+    { x: '@b ligger på rygg med armarna över huvudet. @a använder först munnen, sedan händerna, sedan allt. @b säger ”din”.' },
     { x: '@a tar @b bakifrån med ett grepp om handleden med bandet. @b säger ”din” varje gång @a drar i det.', t: 480, dold: 1 }] },
-  { id: 'titel', h: 2, slut: '@b, säg ”tack, chefen” när det händer. Så högt det går.', namn: 'Titlar', kort: [
+  { id: 'titel', h: 2, slut: '@b, säg ”tack, chefen” när det händer. Så högt det går. Eller ”snälla, mer”.', namn: 'Titlar', kort: [
     { x: '@b, säg ”ja, chefen” till @a. En gång till, närmare örat. Så låter det resten av kvällen.' },
-    { x: '@a, låt handen gå under @bs kläder. Den stannar tills @b säger ”tack, chefen”. Börja sedan om.', t: 180 },
-    { x: '@b på knä. @a håller i håret. @b säger ”ja, chefen” varje gång munnen är ledig.', t: 360 },
-    { x: '@a tar @b och stannar strax före slutet. ”Snälla, chefen” är orden som får @a att fortsätta.', t: 480, dold: 1 }] },
+    { x: '@a, låt handen gå under @bs kläder. Den stannar tills @b säger ”tack, chefen”. Börja sedan om. Hårdare.' },
+    { x: '@b på knä. @a håller i håret. @b säger ”ja, chefen” varje gång munnen är ledig. Slicka eller suga.' },
+    { x: '@a tar @b och stannar strax före slutet. ”Snälla, chefen” är orden som får @a att fortsätta. Och sedan komma.', t: 480, dold: 1 }] },
   { id: 'jakt', h: 2, slut: 'Bytet vänder sig om. @b, nu är det du som tar @a.', namn: 'Jakten', not: 'Plocka undan det man kan snubbla på.', kort: [
     { x: '@b får tio sekunders försprång. @a får behålla det första plagget @a får tag i.' },
     { x: '@a har fångat @b. Håll fast @b mot närmaste vägg. Kyss hals, nacke och mun, och släpp först när tiden är ute.', t: 120 },
     { x: '@a, fäll ner @b på golvet eller sängen och ta för dig där ni landar.', t: 360, dold: 1 },
     { x: 'Fångad för sista gången. @b spjärnar emot bara så mycket att det är värt det. @a släpper bara vid ett ”stopp”.', t: 480, dold: 1 }] },
-  { id: 'straff', h: 3, slut: 'Straffet är över. @a, använd munnen på @b tills det är helt klart.', namn: 'Straff', not: 'Bara på rumpan. Säg ”mjukare” när som helst.', kort: [
+  { id: 'straff', h: 3, slut: 'Straffet är över. @a, använd munnen på @b tills det är helt klart. Eller ta @b hårt.', namn: 'Straff', not: 'På rumpan. ”Mjukare” om det behövs.', kort: [
     { x: '@b, säg: ”Jag har tänkt på dig när jag borde ha jobbat.” @a, svara: ”Då vet du vad som händer.” Dra @b över knät.' },
-    { x: '@b över @as knä. Tio smällar. @b säger ”tack” efter varje, och @a smeker emellan.', t: 180 },
-    { x: 'Fem smällar till, hårdare om @b vill. Sedan för @a in handen mellan @bs ben och stannar där.', t: 420, dold: 1 },
-    { x: '@a tar @b bakifrån. En smäll för varje gång @b stönar. Blir det tyst stannar @a.', t: 480, dold: 1 }] },
-  { id: 'dyrka', h: 3, slut: '@b, ner på knä en sista gång. Res dig inte förrän @a inte kan stå.', namn: 'Dyrkan', kort: [
-    { x: '@b, ner på knä framför @a. Kyss händerna. Titta upp först när du får lov.' },
-    { x: '@b, börja vid @as fötter och arbeta dig uppåt med munnen. @a bestämmer hur länge du stannar på varje ställe.', t: 210 },
-    { x: '@a sitter. @b ligger på knä och har bara ett mål. Resa sig får @b göra när @a inte klarar mer.', t: 420, dold: 1 },
-    { x: '@b stannar på knä tills @as ben inte bär. Sedan tar @b hand om resten där @a landar.', t: 480, dold: 1 }] },
+    { x: '@b över @as knä. Tio smällar. @b säger ”tack” efter varje, och @a smeker emellan. Låt det sitta.' },
+    { x: 'Fem smällar till, hårdare om @b vill. Sedan för @a in handen mellan @bs ben och stannar där. Rör långsamt.' },
+    { x: '@a tar @b bakifrån. En smäll för varje gång @b stönar. Blir det tyst stannar @a. Eller fortsätter hårdare.', t: 480, dold: 1 }] },
+  { id: 'dyrka', h: 3, slut: '@b, ner på knä en sista gång. Res dig inte förrän @a inte kan stå. Slicka eller suga tills det är över.', namn: 'Dyrkan', kort: [
+    { x: '@b, ner på knä framför @a. Kyss händerna. Titta upp först när du får lov. Säg ”jag vill ha dig”.' },
+    { x: '@b, börja vid @as fötter och arbeta dig uppåt med munnen. @a bestämmer hur länge du stannar på varje ställe. Stanna länge mellan benen.' },
+    { x: '@a sitter. @b ligger på knä och har bara ett mål. Resa sig får @b göra när @a inte klarar mer. Använd munnen helt.' },
+    { x: '@b stannar på knä tills @as ben inte bär. Sedan tar @b hand om resten där @a landar. Slicka upp det.', t: 480, dold: 1 }] },
   { id: 'blind', h: 3, slut: 'Ögonbindel och tystnad igen. @a, ta @b över kanten utan förvarning.', namn: 'Utan sinnen', not: 'Två klapp med handen betyder stopp.', kort: [
     { x: '@b, blunda och håll för öronen. @a, andas varmt mot halsen. Vänta. Kyss sedan insidan av låret i stället, och stanna där.', t: 60 },
     { x: 'Ögonbindel på @b och musik i hörlurar. @a, räkna tyst till trettio. Kyss sedan halsen, magen och insidan av låren, med en lång paus mellan varje.', t: 240 },
@@ -143,11 +143,11 @@ export const LOCKELSE = [
     { x: '@b ligger på rygg med armarna över huvudet. @a sitter på sängkanten och tittar, hela tiden ut.', t: 150 },
     { x: '@a, lägg @b på kanten av sängen och sära på knäna. Titta länge. Använd sedan munnen.', t: 360, dold: 1 },
     { x: 'Lampan tänd. @b överst, händerna bakom nacken. @a tittar på hela vägen till slutet.', t: 480, dold: 1 }] },
-  { id: 'avund', h: 3, slut: '@a, stanna inte förrän @b har sagt ditt namn högt. Tre gånger.', namn: 'Svartsjuka', not: 'Det här stannar i leken.', kort: [
-    { x: 'Någon flirtade med @b ikväll, i fantasin. @a, visa med en enda kyss vem @b går hem med.' },
-    { x: '”Främlingen ville kyssa mig här.” @b, peka på halsen, magen och låret. @a, kyss varje ställe längre än främlingen hade vågat.', t: 180 },
-    { x: '@a, ta @b mot väggen och säg ”min” i @bs öra tills tiden är ute.', t: 420, dold: 1 },
-    { x: '@a, ta @b så att det syns på @b i morgon vem det var.', t: 480, dold: 1 }] },
+  { id: 'avund', h: 3, slut: '@a, stanna inte förrän @b har sagt ditt namn högt. Tre gånger. Ta @b så det syns.', namn: 'Svartsjuka', kort: [
+    { x: 'Någon flirtade med @b ikväll, i fantasin. @a, visa med en enda kyss och en hand mellan benen vem @b går hem med.' },
+    { x: '”Främlingen ville kyssa mig här.” @b, peka på halsen, magen och låret. @a, kyss varje ställe längre och hårdare än främlingen hade vågat.', t: 180 },
+    { x: '@a, ta @b mot väggen och säg ”min” i @bs öra tills tiden är ute. Håll hårt.' },
+    { x: '@a, ta @b så att det syns på @b i morgon vem det var. Lämna märken om ni vill.', t: 480, dold: 1 }] },
   { id: 'ombytt', h: 3, slut: 'Ombytta till sista sekunden. Den som brukar styra kommer när den får lov.', namn: 'Ombytta roller', kort: [
     { x: 'Den som oftast tar initiativet får inte göra det mer. Den andra tar ett steg fram och tar över. Nu.' },
     { x: 'Fortsätt ombytta. Den som brukar styra ligger på rygg, stilla, medan den andra använder händer och mun.', t: 180 },
@@ -163,50 +163,108 @@ export const LOCKELSE = [
     { x: '@a, hitta @bs känsligaste punkt med en fingertopp. Stanna där, lätt som en fjäder, även när @b vrider sig.', t: 150 },
     { x: '@a, ta @b hela vägen. Ta inte bort handen när det har hänt. Rör knappt, och räkna tyst till tjugo.', t: 420, dold: 1 },
     { x: '@a, ta @b hela vägen. Vänta tio andetag. Börja om, mjukt, medan det fortfarande skälver.', t: 540, dold: 1 }] },
-  { id: 'anvand', h: 4, slut: '@a först, hela vägen. Sedan byter ni, och @b får lika mycket.', namn: 'Till för mig', kort: [
+  { id: 'anvand', h: 4, slut: '@a först, hela vägen. Sedan byter ni, och @b får lika mycket. Eller stanna där @a vill.', namn: 'Till för mig', kort: [
     { x: '@a, säg: ”Ikväll är du till för mig.” Ta @b i handen, led @b till sängen och putta ner @b på rygg.' },
-    { x: '@a, använd @b för din egen njutning. Låtsas att du inte bryr dig om @b. @b får gärna avslöja hur bra det är.', t: 210 },
-    { x: '@a tänker bara på sig själv. @b tar emot, håller ut och älskar varje sekund.', t: 420, dold: 1 },
-    { x: '@b är till för @as njutning och inget annat. Att @b också njuter är en ren olyckshändelse.', t: 480, dold: 1 }] },
-  { id: 'mun', h: 3, tung: 1, slut: '@a, använd munnen tills @b är helt färdig. Stanna kvar tills andningen har lugnat sig.', namn: 'Med munnen', kort: [
-    { x: '@a, kyss från @bs knä och uppåt längs insidan av låret. Vänd precis innan. Byt ben.', t: 75 },
-    { x: '@a, lägg dig mellan @bs knän. Börja med bara andedräkten. Sedan läpparna. Sedan tungan.', t: 180 },
-    { x: '@b sitter på sängkanten, @a på knä på golvet. Håll samma takt tills @bs händer hittar ditt hår.', t: 300 },
-    { x: 'Lägg er på sidan, åt var sitt håll, så att båda når. Den som tappar takten börjar om från låren.', t: 420, dold: 1 }] },
+    { x: '@a, använd @b för din egen njutning. Låtsas att du inte bryr dig om @b. @b får gärna avslöja hur bra det är. Håll i håret.' },
+    { x: '@a tänker bara på sig själv. @b tar emot, håller ut och älskar varje sekund. Säg ”min” när du tar i.' },
+    { x: '@b är till för @as njutning och inget annat. Att @b också njuter är en ren olyckshändelse. Spruta när du vill.', t: 480, dold: 1 }] },
+  { id: 'mun', h: 3, tung: 1, slut: '@a, använd munnen tills @b är helt färdig och skakar. Slicka upp det som kommer. Stanna kvar tills andningen har lugnat sig.', namn: 'Med munnen', kort: [
+    { x: '@a, kyss från @bs knä och uppåt längs insidan av låret. Vänd precis innan. Byt ben. Viska ”jag vill smaka dig”.' },
+    { x: '@a, lägg dig mellan @bs knän. Börja med bara andedräkten. Sedan läpparna. Sedan tungan. Slicka långsamt tills @b drar efter andan.' },
+    { x: '@b sitter på sängkanten, @a på knä på golvet. Håll samma takt tills @bs händer hittar ditt hår och drar dig närmare. Slicka hårdare.' },
+    { x: 'Lägg er på sidan, åt var sitt håll, så att båda når. Den som tappar takten börjar om från låren. Slicka varandra tills en av er kommer.', t: 420, dold: 1 }] },
   { id: 'utanpa', h: 2, tung: 1, slut: 'Glid mot varandra, hud mot hud, utan att gå in. Låt det räcka hela vägen.', namn: 'Nästan', kort: [
     { x: '@a, sätt dig gränsle över @b med kläderna på. Rulla höfterna, en gång för varje andetag.', t: 75 },
     { x: 'Bara underkläderna kvar. Tryck er mot varandra och hitta vinkeln där det känns rakt genom tyget.', t: 150 },
     { x: 'Inget emellan längre. Glid mot varandra, men gå inte in, hur nära det än är.', t: 270, dold: 1 }] },
-  { id: 'utstrackt', h: 3, tung: 1, slut: 'Lossa allt utom ena handleden. @a överst, hela vägen till slutet.', namn: 'Utsträckt', not: 'Bind mjukt och löst, med en knut som går att öppna direkt. Aldrig runt halsen. Lämna aldrig den som är bunden ensam.', kort: [
-    { x: '@b, lägg dig på rygg som ett X. @a, håll fast en handled i taget och kyss insidan av den.', t: 60 },
-    { x: '@a, bind @bs handleder vid sänggaveln. Dra sedan en fingertopp från handen ner till höften, på båda sidor.', t: 150 },
-    { x: 'Händer och fötter bundna. @a, rör @b överallt i två varv. Hoppa över det mest självklara i det första.', t: 300 },
-    { x: 'Bunden och med ögonbindel. @a, använd munnen, händerna och tystnaden. Lossa @b först när allt är över.', t: 480, dold: 1 }] },
+  { id: 'utstrackt', h: 3, tung: 1, slut: 'Lossa allt utom ena handleden. @a överst, hela vägen till slutet. Ta för dig.', namn: 'Utsträckt', not: 'Använd något mjukt. Stopp gäller.', kort: [
+    { x: '@b, lägg dig på rygg som ett X. @a, håll fast en handled i taget och kyss insidan av den. Dra dem uppåt.' },
+    { x: '@a, bind @bs handleder vid sänggaveln. Dra sedan en fingertopp från handen ner till höften, på båda sidor. Stanna mellan benen.' },
+    { x: 'Händer och fötter bundna. @a, rör @b överallt i två varv. Hoppa över det mest självklara i det första. Använd munnen på det andra.' },
+    { x: 'Bunden och med ögonbindel. @a, använd munnen, händerna och tystnaden. Lossa @b först när allt är över. Eller lämna en hand bunden.', t: 480, dold: 1 }] },
   { id: 'kontrast', h: 3, tung: 1, slut: '@a, en hand som håller hårt och en som smeker mjukt. Släpp ingen av dem förrän det är över.', namn: 'Len och hård', kort: [
     { x: '@a, dra naglarna lätt nerför @bs rygg. Följ efter med läpparna i samma spår.', t: 60 },
     { x: '@a, nyp lätt om @bs bröstvårtor. Släpp och kyss. Lite hårdare för varje ”mer”.', t: 120 },
     { x: '@b på mage. @a, varva en smäll, en smekning och en kyss. Aldrig två gånger i samma ordning.', t: 210 },
     { x: '@a, ta ett stadigt tag i @bs hår och ta @b bakifrån. Den andra handen är bara snäll.', t: 420, dold: 1 }] },
-  { id: 'tron', h: 4, tung: 1, stegvis: 1, slut: '@a, ta plats på tronen en sista gång och låt @b få dig hela vägen.', namn: 'Tronen', not: '@a bär sin egen vikt på knäna. Två klapp på låret betyder upp direkt.', kort: [
-    { x: '@b ligger på rygg. @a, sätt dig gränsle över bröstet och håll kvar blicken uppifrån.', t: 60 },
-    { x: '@a, flytta dig uppåt tills knäna är på var sida om @bs ansikte. Håll i sänggaveln och sänk dig långsamt.', t: 180 },
-    { x: '@a på tronen. @b har bara munnen. @a rör höfterna i sin egen takt.', t: 300, dold: 1 },
-    { x: '@a, vänd dig om på tronen, luta dig fram och ge tillbaka med munnen.', t: 420, dold: 1 }] },
-  { id: 'kyssen', h: 4, tung: 1, stegvis: 1, slut: '@a, den förbjudna kyssen en gång till, med handen framifrån, tills @b inte kan hålla tyst.', namn: 'Den förbjudna kyssen', not: 'Duscha först. Gå inte direkt därifrån till framsidan med mun eller fingrar.', kort: [
-    { x: '@b på mage. @a, kyss längs hela ryggraden, från nacken ner till svanskotan. Stanna där lite för länge.', t: 90 },
-    { x: '@a, fortsätt förbi svanskotan. Kyss den rundaste delen av @b och låt tungan snudda där emellan.', t: 150 },
-    { x: '@a, sära varsamt med händerna och låt tungan cirkla, mjukt och brett. @b får gömma ansiktet i kudden.', t: 240, dold: 1 },
-    { x: '@b på knä med kinden mot madrassen. @a, tungan där bak och handen där fram, i samma takt.', t: 360, dold: 1 }] },
-  { id: 'bakvag', h: 4, tung: 1, stegvis: 1, slut: '@a tätt bakom @b, samma väg som nyss. @b bestämmer djupet, och @a rör @b framifrån hela vägen.', namn: 'Bakvägen', not: 'Mycket glidmedel och ingen brådska. Gör det ont stannar ni. Gå aldrig direkt därifrån till framsidan.', kort: [
-    { x: '@b på mage. @a, varm olja över ländryggen, skinkorna och vägen däremellan. Inget mer än så.', t: 120 },
-    { x: '@a, glidmedel på ett finger. Cirkla runt, runt, tills @b andas ut och lutar sig mot dig.', t: 210 },
-    { x: '@a, ett finger, helt stilla. @b tar in det i sin egen takt. Den andra handen är upptagen framifrån.', t: 300, dold: 1 },
-    { x: 'Ligg på sidan, @a tätt bakom, med kropp eller leksak. @b styr hela vägen in. @a rör sig först vid ”nu”.', t: 540, dold: 1 }] },
-  { id: 'smycke', h: 4, tung: 1, stegvis: 1, slut: 'Smycket sitter kvar till sista stund. @a, dra ut det långsamt precis när det händer för @b.', namn: 'Smycket', not: 'Smycket är en plugg med bred bas. Mycket glidmedel, och ut direkt om det gör ont. Har ni ingen trycker ni på Nej.', kort: [
-    { x: '@a, hämta smycket. Värm det i handen och dra det långsamt längs insidan av @bs lår.', t: 60 },
+  { id: 'tron', h: 4, tung: 1, stegvis: 1, slut: '@a, ta plats på tronen en sista gång och låt @b få dig hela vägen. Sitt kvar tills du kommer.', namn: 'Tronen', not: 'Två klapp på låret betyder upp om det behövs.', kort: [
+    { x: '@b ligger på rygg. @a, sätt dig gränsle över bröstet och håll kvar blicken uppifrån. Låt @b se allt.' },
+    { x: '@a, flytta dig uppåt tills knäna är på var sida om @bs ansikte. Håll i sänggaveln och sänk dig långsamt mot munnen.', t: 180 },
+    { x: '@a på tronen. @b har bara munnen. @a rör höfterna i sin egen takt och trycker ner när det känns bra.', t: 300, dold: 1 },
+    { x: '@a, vänd dig om på tronen, luta dig fram och ge tillbaka med munnen. Eller stanna där tills du kommer.', t: 420, dold: 1 }] },
+  { id: 'kyssen', h: 4, tung: 1, stegvis: 1, slut: '@a, den förbjudna kyssen en gång till, med handen framifrån, tills @b inte kan hålla tyst.', namn: 'Den förbjudna kyssen', not: 'Mycket glidmedel. Stanna om det gör ont.', kort: [
+    { x: '@b på mage. @a, kyss längs hela ryggraden, från nacken ner till svanskotan. Stanna där lite för länge.' },
+    { x: '@a, fortsätt förbi svanskotan. Kyss den rundaste delen av @b och låt tungan snudda där emellan. Långsamt.', t: 150 },
+    { x: '@a, sära varsamt med händerna och låt tungan cirkla, mjukt och brett. @b får gömma ansiktet i kudden och stöna.', t: 240, dold: 1 },
+    { x: '@b på knä med kinden mot madrassen. @a, tungan där bak och handen där fram, i samma takt. Slicka tills @b skakar.', t: 360, dold: 1 }] },
+  { id: 'bakvag', h: 4, tung: 1, stegvis: 1, slut: '@a tätt bakom @b, samma väg som nyss. @b bestämmer djupet, och @a rör @b framifrån hela vägen. Ta det långsamt.', namn: 'Bakvägen', not: 'Mycket glidmedel. Gör det ont stannar ni.', kort: [
+    { x: '@b på mage. @a, varm olja över ländryggen, skinkorna och vägen däremellan. Massera långsamt.' },
+    { x: '@a, glidmedel på ett finger. Cirkla runt, runt, tills @b andas ut och lutar sig mot dig. Tryck in lite.', t: 210 },
+    { x: '@a, ett finger, helt stilla. @b tar in det i sin egen takt. Den andra handen är upptagen framifrån och rör där det känns bäst.', t: 300, dold: 1 },
+    { x: 'Ligg på sidan, @a tätt bakom, med kropp eller leksak. @b styr hela vägen in. @a rör sig först vid ”nu”. Ta det så djupt ni vill.', t: 540, dold: 1 }] },
+  { id: 'smycke', h: 4, tung: 1, stegvis: 1, slut: 'Smycket sitter kvar till sista stund. @a, dra ut det långsamt precis när det händer för @b.', namn: 'Smycket', not: 'Plugg med bred bas. Mycket glidmedel. Ut direkt om det gör ont.', kort: [
+    { x: '@a, hämta smycket. Värm det i handen och dra det långsamt längs insidan av @bs lår och mellan skinkorna.' },
     { x: '@b på mage. @a, glidmedel, och låt smycket vila mot rätt ställe utan att trycka. @b lutar sig mot det när det är dags.', t: 210 },
-    { x: 'Smycket är på plats. @b, gå ett varv genom rummet. @a sitter kvar och tittar.', t: 90 },
-    { x: 'Låt smycket sitta kvar medan ni tar varandra. Allt känns trängre nu.', t: 480, dold: 1 }] },
+    { x: 'Smycket är på plats. @b, gå ett varv genom rummet. @a sitter kvar och tittar. Känn hur det sitter.', t: 90 },
+    { x: 'Låt smycket sitta kvar medan ni tar varandra. Allt känns trängre och mer intensivt nu. Dra ut det när @b kommer.', t: 480, dold: 1 }] },
+  { id: 'freeuse', h: 3, tung: 1, slut: '@b är tillgänglig. @a tar när @a vill.', namn: 'Tillgänglig', kort: [
+    { x: '@a, säg till @b: ”Ikväll tar jag dig när jag vill. Du säger inte nej.”' },
+    { x: '@a, ta @b när som helst. @b håller stilla och tar emot.', t: 180 },
+    { x: '@b ligger stilla. @a använder @b precis som @a vill. @b får stöna.', t: 360, dold: 1 }] },
+  { id: 'creampie', h: 3, tung: 1, slut: '@a, spruta in i @b om ni båda vill.', namn: 'Inuti', kort: [
+    { x: '@a, viska: ”Jag vill komma in i dig.” @b svarar med kroppen.' },
+    { x: '@a tar @b och säger högt när det närmar sig. @b får be om det.', t: 240 },
+    { x: '@a, stanna inuti när det händer. Håll kvar en stund.', t: 360, dold: 1 }] },
+  { id: 'choke', h: 3, tung: 1, slut: '@a, handen om @bs hals. Lätt.', namn: 'Halsen', not: 'Lätt tryck. Släpp direkt om det känns fel.', kort: [
+    { x: '@a, lägg handen löst om @bs hals. Kyss @b. Känn pulsen.' },
+    { x: '@a, håll handen om @bs hals medan du tar @b. Lätt tryck.', t: 180 },
+    { x: 'Håll kvar när det närmar sig. Släpp när @b kommer.', t: 360, dold: 1 }] },
+  { id: 'breeding', h: 3, tung: 1, slut: '@a, säg det när du kommer in i @b.', namn: 'Fyll mig', kort: [
+    { x: '@a, viska: ”Jag vill fylla dig.” @b svarar med kroppen.' },
+    { x: '@a tar @b och säger ”jag ska spruta i dig”.', t: 240 },
+    { x: 'Stanna inuti. Säg det när det händer.', t: 360, dold: 1 }] },
+  { id: 'public', h: 2, slut: 'Ni är nästan på väg att bli påkomna.', namn: 'Nästan påkomna', kort: [
+    { x: 'Gå till ett fönster. Stå tätt. Kyss och låt händerna vandra.' },
+    { x: '@b lutar sig mot väggen. @a tar @b snabbt.', t: 180 },
+    { x: 'Ta @b så att det är uppenbart. Stön tyst.', t: 300, dold: 1 }] },
+  { id: 'hair', h: 2, slut: '@a, dra i @bs hår.', namn: 'Håret', kort: [
+    { x: '@a, ta tag i @bs hår. Dra lätt bakåt. Kyss halsen.' },
+    { x: '@a, håll i håret medan du tar @b. Dra när @b stönar.', t: 180 },
+    { x: 'Håll i håret när @b kommer.', t: 300, dold: 1 }] },
+  { id: 'peg', h: 3, tung: 1, stegvis: 1, slut: '@a tar @b med leksaken.', namn: 'Leksaken in', not: 'Mycket glidmedel. Stanna om det gör ont.', kort: [
+    { x: '@a, hämta leksaken. Låt @b känna den. Glidmedel.' },
+    { x: '@a, tryck in långsamt. @b styr hur djupt.', t: 240 },
+    { x: '@a tar @b med leksaken. Stanna inuti när det händer.', t: 360, dold: 1 }] },
+  { id: 'degrade', h: 2, slut: 'Säg det ni inte brukar säga.', namn: 'Råa ord 2', kort: [
+    { x: '@a, viska något rått i @bs öra.' },
+    { x: '@a, säg det medan du tar @b.', t: 180 },
+    { x: 'Säg det när @b kommer. Sedan kyss mjukt.', t: 300, dold: 1 }] },
+];
+
+// Korta frågekort som kan dyka upp lite när som helst.
+export const FRAGOR = [
+  { h: 1, x: '@a, fråga @b: ”Finns det något du har tänkt på men inte sagt högt?” Lyssna utan att avbryta.' },
+  { h: 1, x: '@a, fråga: ”Vad får dig att känna dig mest önskad?”' },
+  { h: 1, x: '@a, fråga: ”När känner du dig som mest sårbar med mig?”' },
+  { h: 2, x: '@a, fråga: ”Skulle det hetsa dig om jag tog mer kontroll ikväll?”' },
+  { h: 2, x: '@a, fråga: ”Vad händer i dig när du ger dig helt?”' },
+  { h: 2, x: '@a, fråga: ”Finns det något du är nyfiken på men inte vågat säga för att det känns för mycket?”' },
+  { h: 2, x: '@a, fråga: ”Vill du att jag ska vara hårdare eller mjukare just nu – och varför?”' },
+  { h: 3, x: '@a, fråga: ”Hur känns det när jag styr?”' },
+  { h: 3, x: '@a, fråga: ”Skulle det hetsa dig om jag sa att du är min just nu?”' },
+  { h: 1, x: 'Båda: säg en sak ni tycker är skönt just nu, och en sak ni är lite rädda för.' },
+  { h: 2, x: '@a, viska något ni inte brukar säga. Bara en gång. Titta på reaktionen.' },
+  { h: 3, x: '@a, fråga: ”Vad skulle få dig att känna dig helt trygg att släppa taget?”' },
+];
+
+// Eftervård – mjuka kort efter finalen eller när man vill.
+export const EFTERVARD = [
+  { x: 'Lägg er tätt ihop. Andas i samma takt en stund. Säg något snällt i varandras öron.' },
+  { x: 'Kyss varandra långsamt. Ingen brådska. Bara det.' },
+  { x: 'Säg vad ni tyckte var skönast i kväll. En sak var.' },
+  { x: 'Håll om varandra. Den som vill får säga om det är något ni vill prova mer nästa gång.' },
+  { x: 'En av er masserar den andras axlar eller rygg en minut. Byt.' },
+  { x: 'Titta på varandra och säg ”jag gillar dig” eller något liknande. Långsamt.' },
 ];
 
 // Man trycker på ett svar och slipper säga något. @a svarar, handlingen händer direkt.

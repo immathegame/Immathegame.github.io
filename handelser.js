@@ -1,28 +1,37 @@
 // Det som plötsligt händer mellan korten. @a är den vars tur det är.
 const HJUL = {
-  gor: { 1: ['Viska mot', 'Blås på'], 2: ['Kyss', 'Smek', 'Andas mot', 'Bit i'], 4: ['Slicka', 'Sug på', 'Håll fast', 'Pressa läpparna mot'], 5: ['Använd munnen på', 'Släpp inte taget om', 'Krama och kyss'] },
-  var: { 1: ['örat', 'nacken', 'handleden'], 2: ['halsen', 'nyckelbenet', 'underläppen'], 3: ['magen', 'ryggslutet', 'insidan av låret'], 4: ['bröstet', 'rumpan', 'höften'], 5: ['mellangården', 'innerlåren ända upp', 'hela framsidan'] },
-  hur: { 1: ['alldeles för långsamt', 'med slutna ögon', 'som om det är förbjudet'], 2: ['utan händer', 'från fel håll först', 'tills det hörs'], 4: ['tills det inte går att ligga still', 'och stanna precis innan', 'medan du säger vad som kommer sen'], 5: ['tills rösten bryts', 'utan att be om lov', 'så hårt ni båda vill'] } };
+  gor: { 1: ['Viska mot', 'Blås på'], 2: ['Kyss', 'Smek', 'Andas mot', 'Bit i'], 4: ['Slicka', 'Sug på', 'Håll fast', 'Pressa läpparna mot'], 5: ['Använd munnen på', 'Släpp inte taget om', 'Krama och kyss', 'Fingra', 'Knulla'] },
+  var: { 1: ['örat', 'nacken', 'handleden'], 2: ['halsen', 'nyckelbenet', 'underläppen'], 3: ['magen', 'ryggslutet', 'insidan av låret'], 4: ['bröstet', 'rumpan', 'höften'], 5: ['mellangården', 'innerlåren ända upp', 'hela framsidan', 'fitta', 'kuk', 'röv'] },
+  hur: { 1: ['alldeles för långsamt', 'med slutna ögon', 'som om det är förbjudet'], 2: ['utan händer', 'från fel håll först', 'tills det hörs'], 4: ['tills det inte går att ligga still', 'och stanna precis innan', 'medan du säger vad som kommer sen'], 5: ['tills rösten bryts', 'utan att be om lov', 'så hårt ni båda vill', 'tills du kommer', 'djupare'] } };
 const STUBIN = [null, 'Blås på den andras hals. Skicka vidare.', 'Kyss den andras hals, axel eller hand. Skicka vidare.', 'Av med något, eller en hand under kläderna. Skicka vidare.', 'En hand mellan den andras ben, fem sekunder. Skicka vidare.', 'Munnen på den andras insida av låret eller mage, fem sekunder. Skicka vidare.', 'Ner med munnen mellan den andras ben. Fem långa sekunder. Skicka vidare.'];
 const PLOTSLIGT = [
-  { h: 1, x: 'Släck alla lampor utom en.' }, { h: 1, x: 'Flytta er så nära att ni delar luft.' }, { h: 1, x: 'Sätt på en låt ni borde ha legat med varandra till.' },
-  { h: 2, x: 'Frys. Stanna exakt där ni är.', t: 20 }, { h: 2, x: '@b väljer ett plagg. @a tar av sig det.' }, { h: 2, x: 'Inga ord förrän nästa kort är klart. Bara andning och ljud.', tyst: 1 },
+  { h: 1, x: 'Släck alla lampor utom en.' }, { h: 1, x: 'Flytta er så nära att ni delar luft.' }, { h: 1, x: 'Sätt på en låt ni borde ha knullat till.' },
+  { h: 2, x: 'Frys. Stanna exakt där ni är.', t: 20 }, { h: 2, x: '@b väljer ett plagg. @a tar av sig det.' }, { h: 2, x: 'Inga ord förrän nästa kort är klart. Bara andning och stön.', tyst: 1 },
   { h: 3, x: 'Av med ett plagg. Båda. Nu.' }, { h: 3, x: 'Byt rum. Lämna kvar något av det ni har på er.' }, { h: 3, x: '@b blundar tills nästa kort är klart.' },
-  { h: 4, x: 'Allt som är kvar av kläder ska av. Trettio sekunder.', t: 30 }, { h: 4, x: '@as händer lämnar inte @bs kropp förrän nästa kort är klart.' },
-  { h: 5, x: 'Byt plats. Den som var underst tar över.' }, { h: 5, x: 'Sluta. Rör er inte. Titta bara.', t: 25 }, { h: 6, x: 'Stanna exakt där ni är. Tjugo sekunder. Sedan djupare och hårdare.' }];
-const UPPDRAG = ['Lägg handen på @bs lår och låt den ligga kvar.', 'Kyss @bs nacke. En enda gång.', 'Håll kvar @bs blick tre sekunder för länge.', 'Dra fingrarna genom @bs hår.', 'Flytta dig så nära att era ben rör vid varandra.', 'Bit @b i örat.', 'Stryk med tummen över @bs läppar.'];
+  { h: 4, x: 'Allt som är kvar av kläder ska av. Trettio sekunder.' }, { h: 4, x: '@as händer lämnar inte @bs kropp förrän nästa kort är klart.' },
+  { h: 5, x: 'Byt plats. Den som var underst tar över och styr.' }, { h: 5, x: 'Sluta. Rör er inte. Titta bara. Sära på benen.' }, { h: 6, x: 'Stanna exakt där ni är. Tjugo sekunder. Sedan djupare och hårdare. Ingen broms.' }];
 const EXTRA = [
-  { h: 1, x: '@a, viska i @bs öra: ”Om en timme har du inget på dig, och då tar jag god tid på mig.”' },
-  { h: 2, x: '@b mot väggen, händerna över huvudet. @a, låt händerna gå över hela framsidan, utanpå kläderna.', t: 90 },
-  { h: 2, x: '@a, ställ dig bakom @b och låt händerna gå från magen och nedåt. Stanna en centimeter ovanför byxkanten.', t: 75 },
-  { h: 3, x: 'Gå till fönstret, bakom fördragna gardiner. @b lutar händerna mot fönsterbrädan. @a står tätt bakom, kysser nacken och låter handen gå fram och ner.', t: 150 },
-  { h: 3, x: '@b får inte använda händerna. @a använder bara händerna och munnen.', t: 150 },
-  { h: 4, x: '@b lutar sig över bordskanten. @a står på knä bakom och använder munnen.', t: 180 },
-  { h: 4, x: '@a, rör @b mellan benen och stanna var tionde sekund. ”Snälla” är ordet som får dig att fortsätta.', t: 180 },
-  { h: 5, x: 'Upp på kanten av sängen. @a står framför och drar @b ända ut mot sig.', t: 240 },
-  { h: 5, x: '@b lägger armarna på ryggen. @a använder munnen tills @bs ben skakar.', t: 270 },
-  { h: 6, x: 'Tre ställningar på fem minuter: @a överst, @b överst, sedan bakifrån. Ingen paus mellan bytena.', t: 300 },
-  { h: 6, x: '@a, håll fast @b i höfterna och ta @b hårdare än ni brukar. ”Mjukare” gäller direkt.', t: 300 }];
+  { h: 1, x: '@a, viska i @bs öra: ”Om en timme har du inget på dig, och då tar jag god tid på mig. Jag ska slicka dig tills du skakar.”' },
+  { h: 2, x: '@b mot väggen, händerna över huvudet. @a, låt händerna gå över hela framsidan, utanpå kläderna. Tryck till mellan benen.', t: 90 },
+  { h: 2, x: '@a, ställ dig bakom @b och låt händerna gå från magen och nedåt. Stanna en centimeter ovanför byxkanten. Viska vad du vill göra sen.', t: 75 },
+  { h: 3, x: 'Gå till fönstret, bakom fördragna gardiner. @b lutar händerna mot fönsterbrädan. @a står tätt bakom, kysser nacken och låter handen gå fram och ner mellan benen.', t: 150 },
+  { h: 3, x: '@b får inte använda händerna. @a använder bara händerna och munnen. @b får bara be om mer.', t: 150 },
+  { h: 4, x: '@b lutar sig över bordskanten. @a står på knä bakom och använder munnen. Sprid benen.', t: 180 },
+  { h: 4, x: '@a, rör @b mellan benen och stanna var tionde sekund. ”Snälla, mer” är ordet som får dig att fortsätta.', t: 180 },
+  { h: 5, x: 'Upp på kanten av sängen. @a står framför och drar @b ända ut mot sig. Håll i höfterna.', t: 240 },
+  { h: 5, x: '@b lägger armarna på ryggen. @a använder munnen tills @bs ben skakar. Slicka inte upp dig förrän det är över.', t: 270 },
+  { h: 6, x: 'Tre ställningar på fem minuter: @a överst, @b överst, sedan bakifrån. Ingen paus mellan bytena. Stön högt.', t: 300 },
+  { h: 6, x: '@a, håll fast @b i höfterna och ta @b hårdare än ni brukar. ”Mjukare” gäller direkt. Säg ”min” när du tar i.', t: 300 },
+  { h: 5, x: '@a, håll i @bs hår och dra @b närmare. Säg något rått i örat.', t: 120 },
+  { h: 6, x: '@a, spruta in i @b eller på @b. Säg det högt när det händer.', t: 180 },
+  { h: 4, x: 'Byt vem som styr. Den som inte styrde tar över helt nästa kort.' },
+  { h: 3, x: 'En av er får inte använda händerna nästa kort. Bara munnen och kroppen.' },
+  { h: 5, x: 'Stanna helt. Titta på varandra i 30 sekunder. Ingen rör någon.' },
+  { h: 4, x: 'Ni får bara använda munnen i två minuter. Sedan fortsätter ni som vanligt.' },
+  { h: 2, x: 'Viska något ni inte brukar säga. Bara en gång.' },
+  { h: 3, x: 'Gör om det senaste kortet, men långsammare.' },
+  { h: 4, x: 'Den som styr får bestämma ställning nästa kort.' }];
+const UPPDRAG = ['Lägg handen på @bs lår och låt den ligga kvar.', 'Kyss @bs nacke. En enda gång.', 'Håll kvar @bs blick tre sekunder för länge.', 'Dra fingrarna genom @bs hår.', 'Flytta dig så nära att era ben rör vid varandra.', 'Bit @b i örat.', 'Stryk med tummen över @bs läppar.', 'Viska ”jag vill känna dig spruta” i @bs öra.', 'Lägg handen mellan @bs ben och stanna där.'];
 // Banor: stegen byts av sig själva så att händerna är fria.
 const BANA = [null,
   { namn: 'Utan att röra', steg: [['Titta på varandras läppar.', 15], ['Luta er närmare.', 15], ['Närmare. Nudda inte.', 20], ['En enda kyss. Kort.', 15]] },

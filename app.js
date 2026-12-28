@@ -1,4 +1,4 @@
-import { NIVA, LOCKELSE, SANNING, SAMTAL, OPPEN, GOR, DUELL, FORBUD, MAKT, FORLUST, BREV, FINAL, EFTERAT } from './kort.js';
+import { NIVA, LOCKELSE, SANNING, SAMTAL, OPPEN, GOR, DUELL, FORBUD, MAKT, FORLUST, BREV, FINAL, EFTERAT, FRAGOR } from './kort.js';
 import * as st from './stamning.js';
 import { PLAGG, passar, efter } from './klader.js';
 import { blotta } from './blotta.js';
@@ -36,8 +36,39 @@ function start() {
   if (S.g) return visa(fyll(), h('h1', {}, 'Ni är inte klara med varandra.'), h('p.svag', {}, S.g.slut ? 'Finalen väntar.' : `Senast var ni på ”${NIVA[S.g.niva].namn}”.`), fyll(),
     knapp('Fortsätt', () => { st.vackLjud(); fortsatt(); }), tomknapp('Avsluta den kvällen', () => { minns(); S.g = null; spara(); start(); }));
   if (S.namn.length === 2) return visa(fyll(), h('h1.titel', {}, 'Imma'), h('p', {}, `Välkomna tillbaka, ${S.namn[0]} och ${S.namn[1]}.`), fyll(), skuldrad(),
-    knapp('Kom närmare', () => { st.vackLjud(); nyKvall(); }), tomknapp('Byt namn', namn), h('div.rad', {}, lank('Egna kort', egna), lank('Inställningar', () => meny())));
+    knapp('Kom närmare', () => { st.vackLjud(); setup(); }), tomknapp('Byt namn', namn), h('div.rad', {}, lank('Egna kort', egna), lank('Inställningar', () => meny()), lank('Favoriter', favoriter)));
   namn();
+}
+function setup() {
+  S.intensitet = S.intensitet || 'vanligt';
+  S.lage = S.lage || 'lang';
+  S.kinks = S.kinks || {};
+  const intens = ['mjukt', 'vanligt', 'utan broms'].map(i => h('button.val', { onclick: () => { S.intensitet = i; spara(); setup(); } }, h('b', {}, i.charAt(0).toUpperCase() + i.slice(1)), h('span', {}, i === 'mjukt' ? 'Långsammare och mjukare' : i === 'vanligt' ? 'Som vanligt' : 'Fullt ut från början')));
+  const lage = ['snabb', 'lang', 'overraska', 'en styr', 'fragor forst'].map(l => h('button.val', { onclick: () => { S.lage = l; spara(); setup(); } }, h('b', {}, l === 'snabb' ? 'Snabb' : l === 'lang' ? 'Lång kväll' : l === 'overraska' ? 'Överraska oss' : l === 'en styr' ? 'En styr' : 'Frågor först'), h('span', {}, l === 'snabb' ? '20–30 min' : l === 'lang' ? 'En hel kväll' : l === 'overraska' ? 'Helt slumpmässigt' : l === 'en styr' ? 'En person styr hela kvällen' : 'Bara frågor i början, sedan handling')));
+  const kinkLista = [
+    { id: 'dominance', namn: 'En styr' },
+    { id: 'submission', namn: 'En ger sig' },
+    { id: 'femdom', namn: 'Hon styr' },
+    { id: 'bondage', namn: 'Bundna händer' },
+    { id: 'bdsm', namn: 'Hårdare lek' },
+    { id: 'oral', namn: 'Med munnen' },
+    { id: 'anal', namn: 'Bakvägen' },
+    { id: 'leksaker', namn: 'Leksaker' },
+    { id: 'smisk', namn: 'Smisk' },
+    { id: 'edging', namn: 'På gränsen' },
+    { id: 'public', namn: 'Nästan påkomna' },
+    { id: 'freeuse', namn: 'Tillgänglig' },
+    { id: 'breeding', namn: 'Inuti' },
+    { id: 'hair', namn: 'Håret' },
+    { id: 'choke', namn: 'Halsen' },
+    { id: 'peg', namn: 'Leksaken in' }
+  ];
+  const kinks = kinkLista.map(k => h('label', {}, h('input', { type: 'checkbox', checked: S.kinks[k.id] !== false, onchange: e => { S.kinks[k.id] = e.target.checked; spara(); } }), ' ' + k.namn));
+  visa(h('h1', {}, 'Hur vill ni ha det ikväll?'), h('h2', {}, 'Intensitet'), ...intens, h('h2', {}, 'Läge'), ...lage, h('h2', {}, 'Kinks (avmarkera det ni vill undvika)'), ...kinks, fyll(), knapp('Börja', () => { st.vackLjud(); nyKvall(); }));
+}
+function favoriter() {
+  const fav = Object.entries(S.minne || {}).filter(([id, namn]) => S.favoriter?.[id]);
+  visa(h('h1', {}, 'Favoriter'), fav.length ? null : h('p.svag', {}, 'Inga sparade än. Markera kort ni gillar under spelet.'), ...fav.map(([id, namn]) => h('p', {}, namn)), fyll(), knapp('Stäng', start));
 }
 function namn() {
   const f = [0, 1].map(i => h('input.falt', { value: S.namn[i] || '', maxLength: 14, autocomplete: 'off', placeholder: i ? 'Den andra' : 'Den ena', 'aria-label': i ? 'Den andras namn' : 'Den enas namn', oninput: () => { k.disabled = !ok(); } }));
@@ -48,9 +79,19 @@ function namn() {
 
 /* ---------- Kvällen ---------- */
 function nyKvall() {
-  const g = S.g = { niva: 1, max: 6, hetta: 0, tur: Math.random() * 2 | 0, forbud: [], mott: {}, fas: {}, mer: {}, trad: null, antal: 0, slut: null, forra: '', klad: [3, 3], start: Date.now() }, l = amne(S.sist?.id);
+  const g = S.g = { niva: 1, max: 6, hetta: 0, tur: Math.random() * 2 | 0, forbud: [], mott: {}, fas: {}, mer: {}, trad: null, antal: 0, slut: null, forra: '', klad: [3, 3], start: Date.now(), lage: S.lage || 'lang', styr: null }, l = amne(S.sist?.id);
+  if (S.lage === 'en styr') {
+    visa(fyll(), h('h1', {}, 'Vem styr ikväll?'), fyll(), ...[0, 1].map(i => knapp(S.namn[i], () => { g.styr = i; g.tur = i; spara(); fortsattNy(); })), lank('Ingen, vanligt', () => { g.lage = 'lang'; fortsattNy(); }));
+    return;
+  }
+  if (S.lage === 'fragor forst') {
+    g.fragorKvar = 4;
+  }
+  fortsattNy();
+}
+function fortsattNy() {
+  const g = S.g, l = amne(S.sist?.id);
   if (!l) { spara(); return tur(); }
-  // Förra kvällens starkaste ämne tar vid där det slutade, och kvällen börjar varmare.
   g.niva = 2; g.trad = l.id; g.fas[l.id] = Math.max(0, Math.min(S.sist.steg, l.kort.length - 1) - (l.stegvis ? 2 : 0)); spara();
   visa(fyll(), h('p.svag', {}, 'Sist stannade ni vid'), h('h1.small', {}, l.namn), h('p.stor', {}, 'Inte ikväll.'), fyll(), knapp('Kom', tur), lank('Börja om från början', () => { S.sist = null; nyKvall(); }));
 }
@@ -68,8 +109,22 @@ const golv = l => l.stegvis ? 0 : Math.min(l.kort.length - 1, [0, 0, 0, 0, l.h <
 function stegFor(l, a = S.g.tur) { const g = S.g; let f = Math.max(g.fas[l.id] || 0, golv(l)); while (l.kort[f] && !ok(l.kort[f].x, a)) f++; return f; }
 const kan = (l, extra = 0, a = S.g.tur) => { const g = S.g, f = stegFor(l, a); return g.mott[l.id] !== 'sen' && f < l.kort.length && (f <= golv(l) || Math.min(6, l.h + f) <= Math.min(6, g.niva + extra)) && !(l.stegvis && g.niva > 5 && !g.fas[l.id]); };
 function lockKort(extra = 0) {
-  const g = S.g, t = amne(g.trad); if (t && Math.random() < .45 && kan(t, 1)) return { ...lockSteg(t, g.tur), rubrik: `${t.namn}, igen` };
-  const k = dra(LOCKELSE.filter(l => kan(l, extra)).flatMap(l => l.tung ? [l, l, l] : [l]), l => 'l' + l.id + stegFor(l)); return k && lockSteg(k, g.tur);
+  const g = S.g, t = amne(g.trad); if (t && Math.random() < .45 && kan(t, 1) && kinkOk(t)) return { ...lockSteg(t, g.tur), rubrik: `${t.namn}, igen` };
+  const k = dra(LOCKELSE.filter(l => kan(l, extra) && kinkOk(l)).flatMap(l => l.tung ? [l, l, l] : [l]), l => 'l' + l.id + stegFor(l)); return k && lockSteg(k, g.tur);
+}
+function kinkOk(l) {
+  if (!S.kinks) return true;
+  const map = {
+    freeuse: 'freeuse', creampie: 'breeding', choke: 'choke', breeding: 'breeding',
+    public: 'public', hair: 'hair', peg: 'peg', degrade: 'bdsm',
+    bunden: 'bondage', utstrackt: 'bondage', smisk: 'smisk', straff: 'smisk',
+    mun: 'oral', uppassad: 'oral', dyrka: 'oral',
+    bakvag: 'anal', kyssen: 'anal', smycke: 'anal',
+    leksak: 'leksaker', tron: 'femdom', order: 'dominance', titel: 'dominance', agd: 'dominance',
+    vanta: 'edging', be: 'edging'
+  };
+  const kink = map[l.id];
+  return !kink || S.kinks[kink] !== false;
 }
 function lockSteg(l, a) { const f = stegFor(l, a); return { ...l.kort[f], a, lock: l, rubrik: l.namn, not: l.not }; }
 function tagit(k) { const g = S.g; plagg(k.x, k.a); if (!k.lock) return; const id = k.lock.id, f = k.lock.kort.findIndex(x => x.x === k.x); g.mott[id] = 'ja'; if (f >= 0) g.fas[id] = Math.max(g.fas[id] || 0, f + 1); S.minne[id] = k.lock.namn; }
@@ -77,6 +132,12 @@ function villMer(k) { const g = S.g; g.mer ??= {}; g.mer[k.lock.id] = (g.mer[k.l
 function eget(typ) { const k = dra(S.egna.filter(e => e.typ === typ && e.niva <= S.g.niva && e.niva >= S.g.niva - 1), e => e.id); return k && { x: k.x, a: S.g.tur, t: k.t || 0, rubrik: 'Ert eget kort' }; }
 function tur() {
   const g = S.g; spara();
+  if (g.lage === 'en styr' && g.styr !== null) g.tur = g.styr;
+  if (g.lage === 'fragor forst' && g.fragorKvar > 0) {
+    g.fragorKvar--;
+    const f = dra(FRAGOR.filter(q => q.h <= g.niva), q => q.x);
+    if (f) return kort({ x: f.x, a: g.tur, rubrik: 'Fråga' }, { klar: () => { if (g.fragorKvar <= 0) visa(fyll(), h('h1', {}, 'Nu handling.'), fyll(), knapp('Kom', tur)); else tur(); } });
+  }
   const slapp = g.forbud.filter(f => f.till <= g.niva); if (slapp.length) { g.forbud = g.forbud.filter(f => f.till > g.niva); return visa(fyll(), h('p.svag', {}, 'Förbudet är hävt'), h('h1', {}, slapp.map(f => fmt(f.x, f.a)).join('. ') + '.'), h('p', {}, 'Ta igen allt ni inte fick.'), fyll(), knapp('Äntligen', tur)); }
   if (g.uppdrag?.pagar && g.antal > (g.uppdrag.antal ?? -1)) return H.uppdragKlart(tur);
   if (g.hetta >= 100) return troskel();
@@ -142,7 +203,13 @@ function sanning() {
   const g = S.g, a = g.tur, k = dra(SANNING[g.niva].filter(q => q.o.filter(o => ok(o[1])).length > 1), x => x.q);
   visa(h('p.svag', {}, `${S.namn[a]}, tryck på ditt svar. Du behöver inte säga något.`), fyll(), h('h1', {}, k.q), fyll(), h('div', {}, k.o.filter(o => ok(o[1])).map(([svar, x, t]) => h('button.val', { onclick: () => kort({ x, t, a, rubrik: svar }, { oppet: true }) }, h('b', {}, svar)))), lank('Nej, inte den här', () => { g.tur = 1 - a; tur(); }));
 }
-const gor = () => kort((Math.random() < .7 && lockKort()) || (Math.random() < .35 && eget('d')) || { ...(dra(GOR[S.g.niva].filter(k => ok(k.x)), k => k.x) || dra(GOR[S.g.niva], k => k.x)), a: S.g.tur });
+const gor = () => {
+  if (Math.random() < .25 && S.g.niva <= 3) {
+    const f = dra(FRAGOR.filter(q => q.h <= S.g.niva), q => q.x);
+    if (f) return kort({ x: f.x, a: S.g.tur, rubrik: 'Fråga' });
+  }
+  kort((Math.random() < .7 && lockKort()) || (Math.random() < .35 && eget('d')) || { ...(dra(GOR[S.g.niva].filter(k => ok(k.x)), k => k.x) || dra(GOR[S.g.niva], k => k.x)), a: S.g.tur });
+};
 function chansa() {
   const g = S.g, v = [['duell', 2], ['hand', 3]];
   if (g.forbud.length < 2 && FORBUD.some(f => f.h <= g.niva && f.till > g.niva && f.till <= g.max + 1 && !g.forbud.some(x => x.x === f.x))) v.push(['forbud', 3]);
