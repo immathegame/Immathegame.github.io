@@ -64,7 +64,7 @@ function lockKort(extra = 0) {
   const g = S.g, t = amne(g.trad); if (t && Math.random() < .45 && kan(t, 1)) return { ...lockSteg(t, g.tur), rubrik: `${t.namn}, igen` };
   const k = dra(LOCKELSE.filter(l => kan(l, extra)).flatMap(l => l.tung ? [l, l, l] : [l]), l => 'l' + l.id + stegFor(l)); return k && lockSteg(k, g.tur);
 }
-function lockSteg(l, a) { const f = stegFor(l); return { ...l.kort[f], a, lock: l, rubrik: l.namn, not: f ? l.not : '' }; }
+function lockSteg(l, a) { const f = stegFor(l); return { ...l.kort[f], a, lock: l, rubrik: l.namn, not: l.not }; }
 function tagit(k) { const g = S.g; if (k.av) g.naken = 1; if (!k.lock) return; const id = k.lock.id, f = k.lock.kort.findIndex(x => x.x === k.x); g.mott[id] = 'ja'; if (f >= 0) g.fas[id] = Math.max(g.fas[id] || 0, f + 1); S.minne[id] = k.lock.namn; }
 function villMer(k) { const g = S.g; g.mer ??= {}; g.mer[k.lock.id] = (g.mer[k.lock.id] || 0) + 1; g.trad = k.lock.id; }
 function eget(typ) { const k = dra(S.egna.filter(e => e.typ === typ && e.niva <= S.g.niva && e.niva >= S.g.niva - 1), e => e.id); return k && { x: k.x, a: S.g.tur, t: k.t || 0, rubrik: 'Ert eget kort' }; }
