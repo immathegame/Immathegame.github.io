@@ -48,9 +48,9 @@ export const LOCKELSE = [
     { x: '@a, häll mer olja. Massera in den överallt, inklusive mellan benen. Inget får vara torrt.', mf: '@han häller mer olja. Masserar in den överallt, inklusive mellan benen.', fm: '@hon häller mer olja. Masserar in den överallt, inklusive mellan benen.', t: 150 },
     { x: '@a, använd den oljade handen på @bs @genitalB i en stadig rytm. Säg ”så halt, så skön”.', mf: '@han använder den oljade handen på @hennes fitta i stadig rytm. Säger ”så halt, så skön”.', fm: '@hon använder den oljade handen på @hans kuk i stadig rytm. Säger ”så halt, så skön”.', t: 240 }] },
   { id: 'uppassad', h: 2, slut: '@b ligger tillbakalutad. @a ger @b oralsex och slutar inte förrän @b skakar.', namn: 'Uppassning', kort: [
-    { x: '@b, luta dig tillbaka. @a, @oralB långsamt.' },
-    { x: '@b ligger still. @a ger @b oralsex och stannar varje gång @b rör höfterna. @b måste ligga kvar.', t: 180 },
-    { x: '@a, @oralB tills @b kommer. Stanna kvar med munnen tills @b skakar.', t: 240 }] },
+    { min: 4, x: '@b, luta dig tillbaka. @a, ge @b oralsex långsamt.', mf: '@hon lutar sig tillbaka. @han ger henne oralsex långsamt.', fm: '@han lutar sig tillbaka. @hon ger honom oralsex långsamt.' },
+    { min: 4, x: '@b ligger still. @a ger @b oralsex och stannar varje gång @b rör höfterna. @b måste ligga kvar.', t: 180 },
+    { min: 4, x: '@a, @oralB tills @b kommer. Stanna kvar med munnen tills @b skakar.', t: 240 }] },
   { id: 'order', h: 2, slut: '@a säger: ”Kom nu.” @b lyder.', namn: 'Order', kort: [
     { x: '@a, säg lugnt: ”Res dig. Kom hit. Händerna på ryggen.” När det är gjort: ”Bra.”' },
     { x: '@a säger: ”Knä.” Sedan: ”Närmare.” Sedan: ”Öppna munnen.” @b gör en sak i taget.' },
