@@ -482,7 +482,10 @@ function kort(k, o = {}) {
     const vand = !k.lock.scen && ok(k.x, 1 - k.a) && textAv(k, k.a) !== textAv(k, 1 - k.a);
     const mer = a => { villMer(k); if (kan(k.lock, 1, a)) { g.hetta = Math.min(100, g.hetta + 12); g.antal++; spara(); return kort(lockSteg(k.lock, a)); }
       const till = { ...k, a, t: MER / 1000, dold: 0 }, slut = () => { plagg(k.x, a); klarMedKort(); }; timer(till, textAv(till, a), slut); };
-    visa(fyll(), h('h1', {}, slump(['Räckte det?', 'Vill ni ha mer?', 'Inte nöjda än?'])), fyll(), knapp('Mer', () => mer(k.a)), vand && tomknapp('Mer, men tvärtom', () => mer(1 - k.a)), tomknapp('Bara det här, ända till slutet', () => { g.spar = { id: k.lock.id, a: k.a }; klarMedKort(); }), tomknapp('Vidare', () => klarMedKort()));
+    const mera = kan(k.lock, 1, k.a);
+    visa(fyll(), h('p.svag', {}, k.lock.namn), h('h1', {}, 'Vill ni ha mer?'), h('p', {}, mera ? 'Mer tar er ett steg längre. Något annat blandar alla kort igen.' : 'Mer ger er tre minuter till. Något annat blandar alla kort igen.'), fyll(),
+      knapp('Mer', () => mer(k.a)), tomknapp('Något annat', () => klarMedKort()),
+      h('div.lankar', {}, vand && lank('Mer, men byt roller', () => mer(1 - k.a)), lank('Bara det här ikväll', () => { g.spar = { id: k.lock.id, a: k.a }; klarMedKort(); })));
   };
   const passa = () => { g.nyss = null; g.spar = null; if (k.lock) g.mott[k.lock.id] = 'sen'; if (o.passa) return o.passa(); g.tur = 1 - g.tur; tur(); };
   const ruta = h('div.kort.dolt' + (text.length > 125 ? '.lang' : '') + (o.glod ? '.het' : ''), {}, k.rubrik && h('p.svag', {}, k.rubrik), h('p.text', { tabIndex: -1 }, text), k.not && h('p.svag.liten', {}, fmt(k.not, k.a)));
