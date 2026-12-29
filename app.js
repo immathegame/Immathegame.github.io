@@ -235,7 +235,7 @@ function tandningKort() {
 function fortsattNy() {
   const g = S.g, l = amne(S.sist?.id);
   if (!l || !kinkOk(l)) { spara(); return tur(); }
-  g.niva = Math.max(g.niva, 2); g.trad = l.id; g.fas[l.id] = Math.max(0, Math.min(S.sist.steg, l.kort.length - 1) - (l.stegvis ? 2 : 0)); spara();
+  g.niva = Math.max(g.niva, 2); gilla(l.id); g.fas[l.id] = Math.max(0, Math.min(S.sist.steg, l.kort.length - 1) - (l.stegvis ? 2 : 0)); spara();
   visa(fyll(), h('p.svag', {}, 'Sist stannade ni vid'), h('h1.small', {}, l.namn), h('p.stor', {}, 'Inte ikväll.'), fyll(), knapp('Kom', tur), lank('Börja om från början', () => { S.sist = null; nyKvall(); }));
 }
 const amne = id => LOCKELSE.find(l => l.id === id);
@@ -264,14 +264,16 @@ const kan = (l, extra = 0, a = S.g.tur) => {
   if (!k || k.min > g.niva + extra || k.max < g.niva) return false;
   return kinkOk(l) && g.mott[l.id] !== 'sen' && ((f > 0 && f <= golv(l)) || Math.min(6, l.h + f) <= Math.min(6, g.niva + extra)) && !(l.stegvis && g.niva > 5 && !g.fas[l.id]);
 };
+// Allt ni gillat delar på var tredje kort, aldrig samma ämne två gånger i rad. Resten lottas fritt, så att nya saker får plats.
+const gilla = id => { const g = S.g; g.trad = id; g.gillar = [...new Set([...(g.gillar || []), id])]; };
 function lockKort(extra = 0) {
-  const g = S.g, t = amne(g.trad); if (t && Math.random() < .45 && kan(t, 1) && kinkOk(t)) return { ...lockSteg(t, g.tur), rubrik: `${t.namn}, igen` };
-  const k = dra(LOCKELSE.filter(l => kan(l, extra) && kinkOk(l)).flatMap(l => l.tung ? [l, l, l] : [l]), l => 'l' + l.id + stegFor(l)); return k && lockSteg(k, g.tur);
+  const g = S.g, t = Math.random() < .35 && slump((g.gillar || [g.trad]).map(amne).filter(l => l && l.id !== g.senast && kinkOk(l) && kan(l, 1))); if (t) return { ...lockSteg(t, g.tur), rubrik: `${t.namn}, igen` };
+  const k = dra(LOCKELSE.filter(l => kan(l, extra) && kinkOk(l) && l.id !== g.senast).flatMap(l => l.tung ? [l, l, l] : [l]), l => 'l' + l.id + stegFor(l)); return k && lockSteg(k, g.tur);
 }
 const kinkOk = l => amneOk(l.id, S.kinks);
 function lockSteg(l, a) { const f = stegFor(l, a); return { ...l.kort[f], a, lock: l, rubrik: l.namn, not: l.not }; }
-function tagit(k) { const g = S.g; plagg(k.x, k.a); if (!k.lock) return; const id = k.lock.id, f = k.lock.kort.findIndex(x => x.x === k.x); g.mott[id] = 'ja'; if (f >= 0) g.fas[id] = Math.max(g.fas[id] || 0, f + 1); S.minne[id] = k.lock.namn; }
-function villMer(k) { const g = S.g; g.mer ??= {}; g.mer[k.lock.id] = (g.mer[k.lock.id] || 0) + 1; g.trad = k.lock.id; }
+function tagit(k) { const g = S.g; plagg(k.x, k.a); if (!k.lock) return; const id = k.lock.id, f = k.lock.kort.findIndex(x => x.x === k.x); g.mott[id] = 'ja'; g.senast = id; if (f >= 0) g.fas[id] = Math.max(g.fas[id] || 0, f + 1); S.minne[id] = k.lock.namn; }
+function villMer(k) { const g = S.g; g.mer ??= {}; g.mer[k.lock.id] = (g.mer[k.lock.id] || 0) + 1; gilla(k.lock.id); }
 function eget(typ) { const k = dra(S.egna.filter(e => e.typ === typ && e.niva <= S.g.niva && e.niva >= S.g.niva - 1), e => e.id); return k && { x: k.x, a: S.g.tur, t: k.t || 0, rubrik: 'Ert eget kort' }; }
 function tur() {
   const g = S.g; spara();
@@ -329,7 +331,7 @@ const skuldrad = () => S.brev.length ? h('button.bricka', { onclick: skulder }, 
 function samtal() {
   const g = S.g, a = g.tur, b = 1 - a, k = dra(SAMTAL.map(x => ({ ...x, o: x.o.filter(o => textOk(o[1], S.kinks) && (!o[2] || amneOk(o[2], S.kinks))) })).filter(x => x.o.length > 1 && x.h <= g.niva && x.h >= g.niva - 1), x => x.q);
   visa(h('p.svag', {}, `${S.namn[a]}, tryck på ditt svar.`), fyll(), h('h1', {}, k.q), fyll(), h('div', {}, k.o.map(([svar, rad, id]) => h('button.val', { onclick: () => {
-    const l = amne(id), med = () => { if (l && g.mott[id] !== 'sen') g.trad = id; klarMedKort(); };
+    const l = amne(id), med = () => { if (l && g.mott[id] !== 'sen') gilla(id); klarMedKort(); };
     visa(fyll(), h('p.svag', {}, `${k.q} ${svar}.`), h('h1', {}, fmt(rad, a)), h('p', {}, k.f), fyll(), h('p.svag', {}, `${S.namn[b]}, hur låter det?`), knapp('Det vill jag med', med), h('div.rad', {}, tomknapp('Bra att veta', () => klarMedKort()), tomknapp('Inte min grej', () => klarMedKort())));
   } }, h('b', {}, svar)))), lank('Nej, inte den här', () => { g.tur = b; tur(); }));
 }
@@ -338,7 +340,7 @@ function oppen() {
   const g = S.g, a = g.tur, b = 1 - a, pool = OPPEN.filter(([n, , id]) => n <= g.niva && amneOk(id, S.kinks) && g.mott[id] !== 'sen' && !(id === 'klader' && Math.min(...har()) < 2)); if (!pool.length) return samtal();
   const [, vad, id] = dra(pool, x => 'o' + x[2]), fraga = `Är du öppen för ${vad}?`, SVAR = [['Ja', 2], ['Nyfiken', 1], ['Nej', 0]];
   const stall = (vem, forst) => visa(h('p.svag', {}, forst === undefined ? `${S.namn[vem]}, vad säger du?` : `${S.namn[1 - vem]} sa ${forst === 2 ? 'ja' : 'nyfiken'}. ${S.namn[vem]}, och du?`), fyll(), h('h1', {}, fraga), fyll(), h('div', {}, SVAR.map(([t, v]) => h('button.val', { onclick: () => forst === undefined && v ? stall(b, v) : klar(forst ?? 0, v) }, h('b', {}, t)))), lank('Hoppa över', () => { g.tur = b; tur(); }));
-  const klar = (x, y) => { const ja = x && y; if (ja) { g.trad = id; if (g.mott[id] !== 'sen') g.mott[id] = 'ja'; } else g.mott[id] = 'sen'; spara(); if (ja) st.klang();
+  const klar = (x, y) => { const ja = x && y; if (ja) { gilla(id); if (g.mott[id] !== 'sen') g.mott[id] = 'ja'; } else g.mott[id] = 'sen'; spara(); if (ja) st.klang();
     visa(fyll(), h('p.svag', {}, vad[0].toUpperCase() + vad.slice(1)), h('h1', {}, ja ? x + y === 4 ? 'Ni vill båda.' : 'Ni är nyfikna.' : 'Inte ikväll.'), h('p', {}, ja ? 'Det kan dyka upp när ni är varma nog.' : 'Då vet ni det. Det kommer inte upp mer ikväll.'), fyll(), knapp('Fortsätt', () => klarMedKort())); };
   stall(a);
 }
