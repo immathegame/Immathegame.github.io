@@ -369,7 +369,9 @@ function brutet(f) {
 /* Den som förlorar får veta exakt vad som händer, och det händer nu. */
 function forlorar(i, rad, klar) {
   const g = S.g; if (!sjalv() && g.niva > 1 && !g.brev && S.brev.length < 8 && Math.random() < .4) return brev(i, rad, klar);
-  const k = dra(FORLUST.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x, i)), x => x.x) || dra(FORLUST.filter(x => x.h <= g.niva && ok(x.x, i)), x => x.x) || RESERV, text = fmt(k.x, i), gjort = () => { plagg(k.x, i); klar(); }; st.klang(); spara();
+  // Straffet ska gälla den som förlorade: hoppa över kort där texten för paret låter den andra göra det.
+  const gar = x => ok(x.x, i) && (!variant(x, i) || utforare({ ...x, a: i }) !== 1 - i);
+  const k = dra(FORLUST.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && gar(x)), x => x.x) || dra(FORLUST.filter(x => x.h <= g.niva && gar(x)), x => x.x) || RESERV, text = textAv(k, i), gjort = () => { plagg(k.x, i); klar(); }; st.klang(); spara();
   if (sjalv()) return rull({ ...k, a: i, rubrik: rad }, { klar, passa: klar });
   visa(fyll(), h('p', {}, rad), h('h1', {}, text), fyll(), k.t ? knapp('Nu', () => timer(k, text, gjort)) : knapp('Klart', gjort), h('div.rad', {}, tomknapp('Nej', klar), tomknapp('Något annat', () => forlorar(i, rad, klar))));
 }
