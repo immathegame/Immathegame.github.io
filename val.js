@@ -2,7 +2,7 @@
 const AMNE = {
   freeuse: 'freeuse', creampie: 'breeding', breeding: 'breeding', public: 'public', hair: 'hair', peg: 'peg',
   degrade: 'bdsm', kontrast: 'bdsm', grepp: 'bdsm', anvand: 'bdsm', bunden: 'bondage', utstrackt: 'bondage', smisk: 'smisk', straff: 'smisk',
-  mun: 'oral', uppassad: 'oral', dyrka: 'oral', bakvag: 'anal', kyssen: 'anal', smycke: 'anal', anal: 'anal', leksak: 'leksaker', tron: 'femdom', facesit: 'femdom', halsband: 'dominance', overstim: 'edging', mycket: 'edging',
+  mun: 'oral', uppassad: 'oral', dyrka: 'oral', bakvag: 'anal', kyssen: 'anal', smycke: 'anal', leksak: 'leksaker', tron: 'femdom', halsband: 'dominance', mycket: 'edging',
   order: 'dominance', titel: 'dominance', agd: 'dominance', dom: 'dominance', switch: 'dominance', sub: 'submission', service: 'submission',
   vanta: 'edging', be: 'edging', nekad: 'edging', tease: 'edging', nastan: 'penetration' };
 // Känns igen i texten, för kort som inte hör till ett ämne.

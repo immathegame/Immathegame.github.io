@@ -12,8 +12,8 @@ let S = tom();
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* börja om */ }
 for (const k of Object.keys(S)) if (!(k in tom())) delete S[k]; // rensa sådant som äldre versioner sparat
 const spara = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* privat läge */ } };
-for (const [gammal, ny] of [['edging2', 'vanta'], ['edging3', 'vanta'], ['anal2', 'bakvag'], ['rim', 'kyssen']]) { // sammanslagna ämnen
-  if (S.favoriter?.[gammal]) { S.favoriter[ny] = true; delete S.favoriter[gammal]; } if (S.sist?.id === gammal) S.sist = null;
+for (const [gammal, ny] of [['edging2', 'vanta'], ['edging3', 'vanta'], ['anal2', 'bakvag'], ['rim', 'kyssen'], ['anal', 'bakvag'], ['facesit', 'tron'], ['overstim', 'mycket']]) { // sammanslagna ämnen
+  if (S.favoriter?.[gammal]) { S.favoriter[ny] = true; delete S.favoriter[gammal]; } if (S.sist?.id === gammal) S.sist = null; if (S.inteNytt?.[gammal]) { S.inteNytt[ny] = 1; delete S.inteNytt[gammal]; }
 }
 S.val = { ...tom().val, ...S.val }; Object.assign(st.val, S.val);
 
@@ -188,7 +188,7 @@ function startaNytt(l, a, gammal) {
   spara(); tur();
 }
 const nyttRubrik = () => { const n = S.g.nytt, p = n.plan[n.i]; return p?.niva === 2 ? 'Förspel' : p?.niva === 3 ? 'Uppvärmning' : amne(n.id)?.namn || ''; };
-const LUGNA = ['bunden', 'utstrackt', 'bindel', 'blind', 'titta', 'smisk', 'straff', 'uppvisad', 'freeuse', 'facesit', 'halsband'];
+const LUGNA = ['bunden', 'utstrackt', 'bindel', 'blind', 'titta', 'smisk', 'straff', 'uppvisad', 'freeuse', 'tron', 'mycket', 'halsband'];
 const tipsFor = l => blanda(l.stegvis || LUGNA.includes(l.id) ? TIPS.lugna : TIPS.rorliga).slice(0, 2);
 function nyttSteg() {
   const g = S.g, n = g.nytt, l = amne(n.id), p = n.plan[n.i], nasta = () => { n.i++; g.antal++; spara(); nyttSteg(); };
