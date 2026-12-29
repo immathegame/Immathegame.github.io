@@ -1,4 +1,4 @@
-import { NIVA, LOCKELSE, SANNING, SAMTAL, OPPEN, GOR, DUELL, FORBUD, MAKT, FORLUST, BREV, FINAL, EFTERAT, FRAGOR, EFTERVARD, TIPS } from './kort.js';
+import { NIVA, LOCKELSE, SANNING, SAMTAL, OPPEN, GOR, DUELL, FORBUD, MAKT, FORLUST, BREV, FINAL, EFTERAT, FRAGOR, EFTERVARD, TIPS, ANDRUM } from './kort.js';
 import * as st from './stamning.js';
 import { PLAGG, passar, efter } from './klader.js';
 import { amneOk, textOk } from './val.js';
@@ -191,7 +191,7 @@ const nyttRubrik = () => { const n = S.g.nytt, p = n.plan[n.i]; return p?.niva =
 const LUGNA = ['bunden', 'utstrackt', 'bindel', 'blind', 'titta', 'smisk', 'straff', 'uppvisad', 'freeuse', 'tron', 'mycket', 'halsband'];
 const tipsFor = l => blanda(l.stegvis || LUGNA.includes(l.id) ? TIPS.lugna : TIPS.rorliga).slice(0, 2);
 function nyttSteg() {
-  const g = S.g, n = g.nytt, l = amne(n.id), p = n.plan[n.i], nasta = () => { n.i++; g.antal++; spara(); nyttSteg(); };
+  const g = S.g, n = g.nytt, l = amne(n.id), p = n.plan[n.i], nasta = () => { n.i++; g.antal++; spara(); if (S.val.auto && p.f && p.f % 2 === 0 && n.plan[n.i]) { g.tur = n.i % 4 > 1 ? 1 - n.a : n.a; return andrum(nyttSteg, true); } nyttSteg(); }; // andrum efter vartannat steg
   if (!l) { g.nytt = null; return tur(); }
   if (!p) { // avslutet
     const slut = () => { g.niva = 6; g.slut = { steg: [{ x: l.slut, mf: l.mf, a: n.a, t: 300, dold: 1, rubrik: l.namn, not: l.not, lock: l, tips: tipsFor(l) }], i: 0 }; spara(); final(); };
@@ -287,6 +287,7 @@ function tur() {
   const slapp = g.forbud.filter(f => f.till <= g.niva); if (slapp.length) { g.forbud = g.forbud.filter(f => f.till > g.niva); return visa(fyll(), h('p.svag', {}, 'Förbudet är hävt'), h('h1', {}, slapp.map(f => fmt(f.x, f.a)).join('. ') + '.'), h('p', {}, 'Ta igen allt ni inte fick.'), fyll(), knapp('Äntligen', tur)); }
   if (g.uppdrag?.pagar && g.antal > (g.uppdrag.antal ?? -1)) return H.uppdragKlart(tur);
   if (g.hetta >= 100) return troskel();
+  if (g.niva > 1 && (g.andrum || 0) >= 4 && !g.tandning) return andrum(tur);
   if (sjalv()) return rulla();
   g.lugnt ??= 0; if (g.lugnt >= 2 && (g.lugnt > 2 || Math.random() < .6)) { g.lugnt = 0; return H.hand(tur); }
   const val = (t, s, f) => h('button.val', { onclick: f }, h('b', {}, t), h('span', {}, s));
@@ -363,8 +364,13 @@ function chansa() {
   const p = v.filter(x => x[0] !== g.forra), vad = slump(p.flatMap(([n, k]) => Array(k).fill(n))); g.forra = vad;
   if (vad === 'hand') H.hand(() => klarMedKort()); else if (vad === 'forbud') forbud(); else if (vad === 'makt') makt(); else if (vad === 'over') kort(over); else duell();
 }
+/* Andrum: en kort paus med uppskattning, ungefär vart fjärde kort. Går vidare av sig själv när korten rullar. */
+function andrum(sen, sjalvt = sjalv()) {
+  const g = S.g, k = { ...dra(ANDRUM.filter(x => x.h <= g.niva), x => x.x), a: g.tur, t: 22, rubrik: 'Andrum' }, o = { klar: sen, passa: sen };
+  g.andrum = 0; if (sjalvt) return rull(k, o); delete k.t; kort(k, { ...o, oppet: true });
+}
 function klarMedKort(poang = 1) {
-  const g = S.g; g.antal++; g.tyst = 0; g.lugnt = (g.lugnt || 0) + 1;
+  const g = S.g; g.andrum = (g.andrum || 0) + 1; g.antal++; g.tyst = 0; g.lugnt = (g.lugnt || 0) + 1;
   const intFaktor = g.intensitet === 'mjukt' ? .7 : g.intensitet === 'utan broms' ? 1.4 : 1;
   const lageFaktor = g.lage === 'snabb' ? 1.5 : 1;
   g.hetta = Math.min(100, g.hetta + (sjalv() ? [0, 0, 0, 0, 20, 17, 15] : [0, 34, 25, 17, 17, 17, 15])[g.niva] * poang * intFaktor * lageFaktor);
@@ -539,7 +545,7 @@ function efterat(i = 0, lista = [...EFTERAT, ...EFTERVARD.map(e => e.x)]) {
 const stang = () => { ark.hidden = true; ark.replaceChildren(); };
 const oppna = (...b) => { ark.replaceChildren(h('div', {}, ...b)); ark.hidden = false; ark.scrollTop = 0; ark.querySelector('button')?.focus({ preventScroll: true }); };
 function regler() {
-  oppna(h('h1', {}, 'Reglerna'), h('ul.lista', {}, ['Skärmen är öppen för er båda. Bara hemliga uppdrag läser ni en i taget.', 'Gör, Chansa eller Sanning. Ni turas om. Sanning kan leda till något direkt, eller bara berätta hur du vill ha det.', 'Varje kort gör er varmare. När det inte går att hålla emot längre väljer ni tillsammans om ni går vidare.', 'Ibland händer det något mellan korten. Häng med.', 'Från ”Hett” byter korten av sig själva. Tryck var som helst för mer.', 'Bryter någon ett förbud trycker ni på det. Spelet säger direkt vad den som föll ska göra.', 'Säg nej när du vill. Ingen frågar varför, och det kommer inte tillbaka ikväll.', 'Ett skuldebrev ska betalas inom en månad. Det går alltid att säga nej, både när det skrivs och när det drivs in.', `Säger någon ${S.ord ? `”${S.ord}”` : '”stopp”'} så stannar ni direkt. Två klapp betyder samma sak.`, 'Pausknappen uppe till höger släcker skärmen.'].map(x => h('li', {}, x))), fyll(), knapp('Stäng', stang));
+  oppna(h('h1', {}, 'Reglerna'), h('ul.lista', {}, ['Skärmen är öppen för er båda. Bara hemliga uppdrag läser ni en i taget.', 'Gör, Chansa eller Sanning. Ni turas om. Sanning kan leda till något direkt, eller bara berätta hur du vill ha det.', 'Varje kort gör er varmare. När det inte går att hålla emot längre väljer ni tillsammans om ni går vidare.', 'Ibland händer det något mellan korten. Häng med.', 'Från ”Hett” byter korten av sig själva. Tryck var som helst för mer.', 'Bryter någon ett förbud trycker ni på det. Spelet säger direkt vad den som föll ska göra.', 'Säg nej när du vill. Ingen frågar varför, och det kommer inte tillbaka ikväll.', 'Ibland kommer ett andrum. Stanna upp och säg det som står där.', 'Ett skuldebrev ska betalas inom en månad. Det går alltid att säga nej, både när det skrivs och när det drivs in.', `Säger någon ${S.ord ? `”${S.ord}”` : '”stopp”'} så stannar ni direkt. Två klapp betyder samma sak.`, 'Pausknappen uppe till höger släcker skärmen.'].map(x => h('li', {}, x))), fyll(), knapp('Stäng', stang));
 }
 function meny() {
   const g = S.g, vx = (n, t) => { const b = h('button.kryss', { role: 'switch', 'aria-checked': String(S.val[n]), onclick: () => { S.val[n] = st.val[n] = !S.val[n]; b.setAttribute('aria-checked', S.val[n]); st.vackLjud(); spara(); } }, h('i'), h('span', {}, t)); return b; };
