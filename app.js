@@ -266,8 +266,8 @@ const kan = (l, extra = 0, a = S.g.tur) => {
 // Allt ni gillat delar på var tredje kort, aldrig samma ämne två gånger i rad. Resten lottas fritt, så att nya saker får plats.
 const gilla = id => { const g = S.g; g.trad = id; g.gillar = [...new Set([...(g.gillar || []), id])]; };
 function lockKort(extra = 0) {
-  const g = S.g, t = Math.random() < .35 && slump((g.gillar || [g.trad]).map(amne).filter(l => l && l.id !== g.senast && kinkOk(l) && kan(l, 1))); if (t) return { ...lockSteg(t, g.tur), rubrik: `${t.namn}, igen` };
-  const k = dra(LOCKELSE.filter(l => kan(l, extra) && kinkOk(l) && l.id !== g.senast).flatMap(l => l.tung ? [l, l, l] : [l]), l => 'l' + l.id + stegFor(l)); return k && lockSteg(k, g.tur);
+  const g = S.g, t = Math.random() < .35 && slump((g.gillar || [g.trad]).map(amne).filter(l => l && !l.baraNytt && l.id !== g.senast && kinkOk(l) && kan(l, 1))); if (t) return { ...lockSteg(t, g.tur), rubrik: `${t.namn}, igen` };
+  const k = dra(LOCKELSE.filter(l => !l.baraNytt && kan(l, extra) && kinkOk(l) && l.id !== g.senast).flatMap(l => l.tung ? [l, l, l] : [l]), l => 'l' + l.id + stegFor(l)); return k && lockSteg(k, g.tur);
 }
 const kinkOk = l => amneOk(l.id, S.kinks);
 function lockSteg(l, a) { const f = stegFor(l, a); return { ...l.kort[f], a, lock: l, rubrik: l.namn, not: l.not }; }
