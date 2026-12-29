@@ -350,14 +350,14 @@ export const LOCKELSE = [
     { x: '@b på knä framför tronen. @a sitter. @b ger @a oralsex. Res dig inte.', t: 180 },
     { x: '@a tar plats på tronen en sista gång. @b får dig tills du kommer. Sitt kvar.', t: 240 },
     { min: 5, x: 'Vill ni byta? Om ja: nu sitter @b på @as ansikte. @a använder munnen. Om nej: stanna.', t: 180 }] },
-  { id: 'kyssen', baraNytt: 1, h: 4, tung: 1, stegvis: 1, slut: '@a, den förbjudna kyssen en gång till, med handen framifrån, tills @b inte kan hålla tyst.', namn: 'Den förbjudna kyssen', not: 'Duscha först. Gå inte direkt därifrån till framsidan med mun eller fingrar.', kort: [
+  { id: 'kyssen', h: 4, tung: 1, stegvis: 1, slut: '@a, den förbjudna kyssen en gång till, med handen framifrån, tills @b inte kan hålla tyst.', namn: 'Den förbjudna kyssen', not: 'Duscha först. Gå inte direkt därifrån till framsidan med mun eller fingrar.', kort: [
     { x: '@b på mage. @a, kyss längs hela ryggraden, från nacken ner till svanskotan. Stanna där lite för länge.' },
     { x: '@a, fortsätt förbi svanskotan. Kyss den rundaste delen av @b och låt tungan snudda där emellan. Långsamt.', t: 150 },
     { x: '@a, sära varsamt med händerna och låt tungan cirkla, mjukt och brett. @b får gömma ansiktet i kudden och stöna.', t: 240, dold: 1 },
     { x: '@b på knä med kinden mot madrassen. @a, tungan där bak och handen där fram, i samma takt. Slicka tills @b skakar.', t: 360, dold: 1 },
     { x: 'Den förbjudna kyssen. @a, munnen där bak, handen framme på @bs @genitalB. Långsamt.', t: 180 },
     { x: 'Kyssen igen. Handen framifrån. Tills @b inte kan hålla tyst.', t: 240 }] },
-  { id: 'bakvag', baraNytt: 1, h: 4, tung: 1, stegvis: 1, slut: '@a tätt bakom @b, samma väg som nyss. @b bestämmer djupet, och @a rör @bs @genitalB framifrån hela tiden. Ta det långsamt.', mf: '@han tätt bakom @hon, inne där bak. Hon bestämmer hur djupt. Han rör @hennes fitta framifrån.', namn: 'Bakvägen', not: 'Mycket glidmedel. Gör det ont stannar ni. Gå aldrig direkt därifrån till framsidan.', kort: [
+  { id: 'bakvag', h: 4, tung: 1, stegvis: 1, slut: '@a tätt bakom @b, samma väg som nyss. @b bestämmer djupet, och @a rör @bs @genitalB framifrån hela tiden. Ta det långsamt.', mf: '@han tätt bakom @hon, inne där bak. Hon bestämmer hur djupt. Han rör @hennes fitta framifrån.', namn: 'Bakvägen', not: 'Mycket glidmedel. Gör det ont stannar ni. Gå aldrig direkt därifrån till framsidan.', kort: [
     { min: 5, x: '@b på mage, benen isär. @a, varm olja på ländryggen, skinkorna och runt hålet. Massera där. Inget finger in än.' },
     { min: 5, x: '@a, glidmedel på ett finger. Cirkla runt, runt, tills @b andas ut och lutar sig mot dig. Tryck in lite.', t: 210 },
     { min: 5, x: '@a, ett finger, helt stilla. @b tar in det i sin egen takt. Den andra handen är framme och rör @bs @genitalB.', t: 300, dold: 1 },
@@ -366,7 +366,7 @@ export const LOCKELSE = [
     { min: 5, x: 'Ligg på sidan, @a tätt bakom. Om ni använder kropp: värm upp med finger eller leksak först. @b styr hur djupt. @a rör sig först vid ”nu”.', mf: 'Om @han ligger bakom: ligg på sidan, värm upp med finger eller leksak först, sedan kuken. Om @hon ligger bakom: @han på alla fyra eller på rygg med benen upp. Använd leksak. @b styr hur djupt. Rör er först vid ”nu”.', t: 540, dold: 1 },
     { min: 5, x: '@a är inne där bak och stöter långsamt. Handen rör @bs @genitalB. Säg om det känns bra.', mf: '@han är inne i @hon där bak och stöter långsamt. Handen rör hennes fitta. Säg om det känns bra.', t: 300 },
     { min: 5, x: 'Vill ni byta? Om ja: börja om med uppvärmning för den andra. Massage runt hålet, finger långsamt, sedan mer. Gå inte in med kroppen förrän den andra är redo. Om nej: stanna.', mf: 'Vill ni byta? Om ja: börja om med uppvärmning för @han. Massage, finger långsamt, sedan leksak om ni vill. Handen på hans kuk. Om nej: stanna.', t: 180 }] },
-  { id: 'smycke', baraNytt: 1, h: 4, tung: 1, stegvis: 1, slut: 'Butt pluggen sitter kvar till sista stund. @a, dra ut den långsamt precis när @b kommer.', namn: 'Butt plug', not: 'Butt plug med bred bas. Mycket glidmedel. Ut direkt om det gör ont.', kort: [
+  { id: 'smycke', h: 4, tung: 1, stegvis: 1, slut: 'Butt pluggen sitter kvar till sista stund. @a, dra ut den långsamt precis när @b kommer.', namn: 'Butt plug', not: 'Butt plug med bred bas. Mycket glidmedel. Ut direkt om det gör ont.', kort: [
     { min: 5, x: '@a, hämta butt pluggen. Värm den i handen och dra den långsamt längs insidan av @bs lår och mellan skinkorna.' },
     { min: 5, x: '@b på mage. @a, glidmedel, och låt butt pluggen vila mot hålet utan att trycka. @b lutar sig mot den när det är dags.', t: 210 },
     { min: 5, x: 'Butt pluggen är inne. @b, gå ett varv genom rummet. @a sitter kvar och tittar.', t: 90 },
@@ -396,7 +396,7 @@ export const LOCKELSE = [
     { min: 5, x: '@a är inne i @b, håller i håret och stöter tills @b kommer. Dra till precis då.', mf: '@han är inne i @hon, håller i håret och stöter tills hon kommer. Han drar till precis då.', t: 300, dold: 1 },
     { x: '@a tar tag i håret och drar @b närmare. Kyss halsen. Dra igen när @b svarar.', t: 150 },
     { x: '@a håller i håret hela tiden. Styr takten med det, mjukt eller hårdare. Släpp inte förrän det är över.', t: 240 }] },
-  { id: 'peg', baraNytt: 1, h: 4, tung: 1, stegvis: 1, slut: '@a för strap-onen in och ut i @b där bak, i den takt @a vill. Handen rör @bs @genitalB.', mf: '@hon har strap-on. Hon för den in och ut i @han där bak, i den takt hon vill. Handen på hans kuk.', namn: 'Leksaken in', not: 'Mycket glidmedel. Stanna om det gör ont.', kort: [
+  { id: 'peg', h: 4, tung: 1, stegvis: 1, slut: '@a för strap-onen in och ut i @b där bak, i den takt @a vill. Handen rör @bs @genitalB.', mf: '@hon har strap-on. Hon för den in och ut i @han där bak, i den takt hon vill. Handen på hans kuk.', namn: 'Leksaken in', not: 'Mycket glidmedel. Stanna om det gör ont.', kort: [
     { min: 5, x: '@a, hämta strap-onen. Låt @b känna den. Glidmedel.', mf: '@hon, hämta strap-onen. Låt @han känna den. Glidmedel.' },
     { min: 5, x: '@a trycker in strap-onen i @b där bak, långsamt. @b styr hur djupt.', mf: '@hon trycker in strap-onen i @han där bak, långsamt. Han styr hur djupt.', t: 240 },
     { min: 5, x: '@a för strap-onen in och ut i @b där bak. Den andra handen rör @bs @genitalB. Stanna kvar inne när @b kommer.', mf: '@hon för strap-onen in och ut i @han där bak. Handen på hans kuk. Stanna kvar inne när han kommer.', t: 360, dold: 1 },
