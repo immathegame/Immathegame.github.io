@@ -296,8 +296,8 @@ function kort(k, o = {}) {
   under.append(lank('Visa kortet', bort));
 }
 let pausad = false;
-// Speltid i ms: låter sena kort ta plats i stället för att kapas vid tre minuter.
-const speltid = k => { const max = S.g?.niva >= 5 ? 360 : 270, bas = Math.min(k.t || 75, max); return (k.dold ? bas * (.7 + Math.random() * .3) : bas) * 1000; };
+// Speltid i ms. Hemlig tid tar aldrig mer än tre minuter.
+const speltid = k => { const max = k.dold ? 180 : (S.g?.niva >= 5 ? 360 : 270), bas = Math.min(k.t || 75, max); return (k.dold ? bas * (.75 + Math.random() * .25) : bas) * 1000; };
 const HEMLIG = 'Hemlig tid. Släpp inte taget.', SNART = 25000;
 function timer(k, text, klar, knappText = 'Vidare') {
   let kvar = speltid(k); const hel = kvar; let sist = performance.now(), slag = 0, las;
