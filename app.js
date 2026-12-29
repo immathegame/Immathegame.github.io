@@ -402,7 +402,13 @@ function forbud() {
   kort({ x: k.x + '.', a, rubrik: 'Nytt förbud', not: `Gäller ${k.till <= g.max ? `tills ni når ”${NIVA[k.till].namn}”` : 'ända till finalen'}. Bryter någon det trycker ni på förbudet, och spelet säger vad det kostar.` }, { klar: () => { g.forbud.push({ x: k.x, till: k.till, a }); klarMedKort(); } });
 }
 function makt(varv = 0) {
-  const g = S.g, a = varv ? 1 - g.tur : g.tur, pool = MAKT[g.niva].filter(x => ok(x, a)), tre = blanda(pool).slice(0, 3), vidare = () => varv ? klarMedKort(1.4) : makt(1);
+  const g = S.g, a = varv ? 1 - g.tur : g.tur;
+  let pool = MAKT[g.niva].filter(x => ok(x, a));
+  // För raka par: om kvinnan bestämmer och pegging inte är valt, hoppa över order där hon går in i honom
+  if (raktPar() && S.kon[a] === 'kvinna' && S.kinks?.peg === false) {
+    pool = pool.filter(x => !/går in i dig|är inne i dig|jag är inne|jag går in/i.test(x));
+  }
+  const tre = blanda(pool).slice(0, 3), vidare = () => varv ? klarMedKort(1.4) : makt(1);
   visa(h('p.svag', {}, varv ? 'Rollerna är ombytta' : 'Maktkort'), h('h1', {}, `${S.namn[a]} bestämmer i två minuter.`), h('p.svag', {}, `Välj en order och säg den högt. ${S.namn[1 - a]} lyder, eller säger stopp.`), fyll(),
     h('div', {}, tre.map(x => h('button.val', { onclick: () => timer({ t: 120 }, x, () => { plagg(x, a); vidare(); }, 'Avsluta ordern') }, h('b', { style: 'font-size:27px' }, x)))), lank('Nej, inte det här', vidare));
 }
