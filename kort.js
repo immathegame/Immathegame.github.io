@@ -406,7 +406,7 @@ export const LOCKELSE = [
   { id: 'overstim', h: 4, tung: 1, baraNytt: 1, slut: '@a fortsätter att röra @bs @genitalB efter att @b har kommit. Sluta inte förrän @b skakar.', namn: 'Överstimulering', not: 'Allt är känsligare efter orgasm. ”Stopp” gäller direkt.', kort: [
     { min: 4, x: '@a rör @bs @genitalB tills @b kommer. Ta inte bort handen.' },
     { min: 5, x: '@a fortsätter att röra @bs @genitalB direkt efter orgasmen. Mjukt först. @b får vrida sig men inte flytta bort handen.', t: 180 },
-    { min: 5, x: '@a rör @bs @genitalB genom orgasmen och fortsätter. Hårdare när @b ber om det, mjukare om @b säger stopp.', t: 240 },
+    { min: 5, x: '@a rör @bs @genitalB genom orgasmen och fortsätter. Hårdare när @b ber om det, stanna direkt om @b säger stopp.', t: 240 },
     { min: 5, x: '@a får @b att komma en gång till medan @b fortfarande skälver. Eller stanna om det blir för mycket.', t: 300 },
     { min: 5, x: 'Vill ni byta? Om ja: nu är det @b som fortsätter på @a efter att @a har kommit. Om nej: stanna.', t: 180 }] },
   { id: 'anal', h: 4, tung: 1, stegvis: 1, slut: '@a är inne i @b där bak. Handen rör @bs @genitalB.', namn: 'Där bak', not: 'Mycket glidmedel. Stanna om det gör ont. Gå långsamt.', kort: [

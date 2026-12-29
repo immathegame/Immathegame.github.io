@@ -188,7 +188,7 @@ function startaNytt(l, a, gammal) {
   spara(); tur();
 }
 const nyttRubrik = () => { const n = S.g.nytt, p = n.plan[n.i]; return p?.niva === 2 ? 'Förspel' : p?.niva === 3 ? 'Uppvärmning' : amne(n.id)?.namn || ''; };
-const LUGNA = ['bunden', 'utstrackt', 'bindel', 'blind', 'titta', 'smisk', 'straff', 'uppvisad', 'freeuse'];
+const LUGNA = ['bunden', 'utstrackt', 'bindel', 'blind', 'titta', 'smisk', 'straff', 'uppvisad', 'freeuse', 'facesit', 'halsband'];
 const tipsFor = l => blanda(l.stegvis || LUGNA.includes(l.id) ? TIPS.lugna : TIPS.rorliga).slice(0, 2);
 function nyttSteg() {
   const g = S.g, n = g.nytt, l = amne(n.id), p = n.plan[n.i], nasta = () => { n.i++; g.antal++; spara(); nyttSteg(); };
@@ -498,7 +498,7 @@ function byggFinal() {
   if (val.length + extra < 2) return startaFinal(val[0] || (sex ? 'fram' : null));
   const valKnapp = (t, v) => h('button.val', { onclick: () => startaFinal(v) }, h('b', {}, t));
   // Överraska oss: allt ni gillat, och sådant som inte hunnit komma. Aldrig bortvalt eller nekat.
-  const nytt = LOCKELSE.filter(l => g.mott[l.id] !== 'sen' && !val.includes(l) && kinkOk(l) && textOk(l.slut, S.kinks) && ok(l.slut));
+  const nytt = LOCKELSE.filter(l => !l.baraNytt && g.mott[l.id] !== 'sen' && !val.includes(l) && kinkOk(l) && textOk(l.slut, S.kinks) && ok(l.slut));
   const alla = [...val, ...nytt, ...(sex ? ['fram', 'bak', ...(g.max >= 6 ? ['rider'] : [])] : [])];
   visa(h('p.svag', {}, 'Finalen'), fyll(), h('h1', {}, 'Hur vill ni avsluta?'), h('p.svag', {}, 'Ett val. Det är det som händer nu.'), fyll(),
     h('div', {}, ...val.slice(0, 3).map(l => valKnapp(l.namn, l)), sex && valKnapp('Han går in framifrån', 'fram'), sex && valKnapp('Han tar henne bakifrån', 'bak'), sex && g.max >= 6 && valKnapp('Hon rider', 'rider')),
