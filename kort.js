@@ -57,7 +57,7 @@ export const LOCKELSE = [
     { x: '@a säger: ”Händerna bakom nacken. Stå still.” Gå ett varv. Rör @bs @genitalB bara när du vill.', t: 120 },
     { x: '@a säger: ”Lägg dig. Sära på benen. Titta på mig.” Gå in. @b får bara säga ”ja”.', mf: '@han säger: ”Lägg dig. Sära på benen. Titta på mig.” Han går in i henne. Hon får bara säga ”ja”.', t: 240 },
     { x: '@a tittar @b i ögonen och bestämmer takten. @b får komma bara när @a säger ”nu”.', mf: '@han är inne i @hon och bestämmer takten. Hon får komma bara när han säger ”nu”.', t: 300 },
-    { x: '@a säger: ”Kom nu.” @b lyder. @a rör @bs @genitalB tills @b kommer.', t: 180 }] },
+    { min: 5, x: '@a säger: ”Kom nu.” @b lyder. @a rör @bs @genitalB tills @b kommer.', t: 180 }] },
   { id: 'bindel', h: 2, slut: 'Bind för ögonen en gång till. @b får inte veta att det här är slutet.', namn: 'Ögonbindel', kort: [
     { x: '@b, blunda. @a, håll munnen en centimeter från @bs hals, axel och mage. Nudda inte.', t: 60 },
     { x: '@a, bind för @bs ögon. Rör vid @b på fem ställen: läppar, hals, mage, höft och insidan av låret. Pausa tio sekunder mellan varje.', t: 150 },
@@ -158,9 +158,9 @@ export const LOCKELSE = [
     { x: '@a, låt en isbit smälta längs @bs hals. Följ med tungan.' },
     { x: '@a, isbiten mot @bs bröstvårtor. Sedan mot @bs @genitalB.', t: 120 },
     { x: '@a, @oralB medan isbiten smälter. Stanna inte.', t: 180 },
-    { x: '@a lägger undan isbiten och rör @bs @genitalB med fingrarna tills @b kommer.', t: 360, dold: 1 },
+    { min: 5, x: '@a lägger undan isbiten och rör @bs @genitalB med fingrarna tills @b kommer.', t: 360, dold: 1 },
     { x: '@a, isbiten mot @bs @genitalB. Låt den smälta där. Följ med tungan.', t: 150 },
-    { x: 'Isbiten är borta. @a rör @bs @genitalB med kalla fingrar tills @b kommer.', t: 240 }] },
+    { min: 5, x: 'Isbiten är borta. @a rör @bs @genitalB med kalla fingrar tills @b kommer.', t: 240 }] },
   { id: 'marken', h: 3, slut: '@a, lämna kvällens sista märke i precis det ögonblick @b släpper taget.', namn: 'Märken', kort: [
     { x: '@a, kyss insidan av @bs lår så lätt du kan. Här kommer märket att hamna.' },
     { x: '@a, använd tänderna försiktigt längs @bs axel. @b, säg ”mer” tills det är precis lagom.', t: 90 },
@@ -417,7 +417,7 @@ export const LOCKELSE = [
   { id: 'service', h: 2, slut: '@b tjänar @a. Fokus på den andres njutning.', namn: 'Tjänande', kort: [
     { x: '@b, fråga: ”Vad vill du att jag gör för dig?”' },
     { x: '@b på knä och ger @a oralsex. Munnen stannar kvar tills @a säger att det räcker.', t: 180 },
-    { x: '@b har munnen på @as @genitalA tills @a kommer. Sedan kysser @b @a mjukt.', t: 240 },
+    { min: 5, x: '@b har munnen på @as @genitalA tills @a kommer. Sedan kysser @b @a mjukt.', t: 240 },
     { x: '@b ligger still. @a är inne i @b och stöter. @b tar emot och rör sig inte.', mf: '@hon ligger still. @han är inne i henne och stöter. Hon tar emot och rör sig inte.', t: 240 },
     { x: '@b säger: ”Använd mig.” @a gör det. @b ger sig helt.', t: 180 },
     { x: '@b ger @a oralsex och rör @as @genitalA med handen. @a behöver inte ge tillbaka.', t: 180 }] },
