@@ -264,13 +264,13 @@ export const LOCKELSE = [
     { x: 'Inget ljus, inget ljud, ingen varning. @a går in i @b och stöter. @b vet inte hur långt det är kvar.', mf: 'Inget ljus, inget ljud, ingen varning. @han går in i @hon och stöter. Hon vet inte hur långt det är kvar.', t: 480, dold: 1 },
     { x: 'Ögonbindeln på. @a, använd bara händer och mun. @b får inte veta vad som kommer.', t: 150 },
     { x: '@a, få @b att komma med munnen på @bs @genitalB. Säg inget förrän det är över.', t: 240 }] },
-  { id: 'uppvisad', h: 3, slut: 'Lampan tänd. @b sitter överst och rider eller gnider kön mot kön. @a säger ”titta på mig” när @b kommer.', namn: 'Uppvisad', kort: [
+  { id: 'uppvisad', h: 3, slut: 'Lampan tänd. @b sitter överst och rider eller gnider kön mot kön. @a säger ”titta på mig” när @b kommer.', mf: 'Lampan tänd. @hon sitter överst på @han och rider eller gnider. Han säger ”titta på mig” när hon kommer.', namn: 'Uppvisad', kort: [
     { x: '@a sitter ner. @b, vänd dig om, långsamt. En gång till. @a säger ”mm” när det är som bäst.' },
     { x: '@b ligger på rygg med armarna över huvudet. @a sitter på sängkanten och tittar, hela tiden ut.', t: 150 },
     { x: '@a lägger @b på sängkanten och särar på knäna. Titta på @bs @genitalB. Sedan @oralB.', t: 360, dold: 1 },
-    { x: 'Lampan tänd. @b sitter överst och rider @a, eller gnider kön mot kön. Händerna bakom nacken. @a tittar tills @b kommer.', t: 480, dold: 1 },
-    { x: '@b sitter överst. Rider eller gnider. @a säger ”titta på mig” när @b är nära.', t: 180 },
-    { x: 'Lampan på. @b överst. @a håller i höfterna och styr. Båda tittar på varandra.', t: 240 }] },
+    { x: 'Lampan tänd. @b sitter överst och rider @a, eller gnider kön mot kön. Händerna bakom nacken. @a tittar tills @b kommer.', mf: 'Lampan tänd. @hon sätter sig på @han och rider, eller de gnider kön mot kön. Händerna bakom nacken. Han tittar tills hon kommer.', t: 480, dold: 1 },
+    { x: '@b sitter överst. Rider eller gnider. @a säger ”titta på mig” när @b är nära.', mf: '@hon sitter överst på @han. Rider eller gnider. Han säger ”titta på mig” när hon är nära.', t: 180 },
+    { x: 'Lampan på. @b överst. @a håller i höfterna och styr. Båda tittar på varandra.', mf: 'Lampan på. @hon överst på @han. Han håller i hennes höfter och styr. Båda tittar på varandra.', t: 240 }] },
   { id: 'avund', h: 3, slut: '@a, stanna inte förrän @b har sagt ditt namn högt. Tre gånger. Ta @b så det syns.', namn: 'Svartsjuka', kort: [
     { x: 'Någon flirtade med @b ikväll, i fantasin. @a, visa med en enda kyss och en hand mellan benen vem @b går hem med.' },
     { x: '”Främlingen ville kyssa mig här.” @b, peka på halsen, magen och låret. @a, kyss varje ställe längre och hårdare än främlingen hade vågat.', t: 180 },
@@ -387,13 +387,13 @@ export const LOCKELSE = [
     { min: 5, x: '@a är inne i @b, håller i håret och stöter tills @b kommer. Dra till precis då.', mf: '@han är inne i @hon, håller i håret och stöter tills hon kommer. Han drar till precis då.', t: 300, dold: 1 },
     { x: '@a tar tag i håret och drar @b närmare. Kyss halsen. Dra igen när @b svarar.', t: 150 },
     { x: '@a håller i håret hela tiden. Styr takten med det, mjukt eller hårdare. Släpp inte förrän det är över.', t: 240 }] },
-  { id: 'peg', h: 4, tung: 1, stegvis: 1, slut: '@a för leksaken in och ut i @b där bak, i den takt @a vill. Handen rör @bs @genitalB.', namn: 'Leksaken in', not: 'Mycket glidmedel. Stanna om det gör ont.', kort: [
-    { min: 5, x: '@a, hämta leksaken. Låt @b känna den. Glidmedel.' },
-    { min: 5, x: '@a trycker in leksaken i @b där bak, långsamt. @b styr hur djupt.', t: 240 },
-    { min: 5, x: '@a för leksaken in och ut i @b där bak. Den andra handen rör @bs @genitalB. Stanna kvar inne när @b kommer.', t: 360, dold: 1 },
-    { x: '@a, leksaken in långsamt. Handen på @bs @genitalB. @b bestämmer djupet.', t: 180 },
-    { x: '@a för leksaken in och ut i den takt @a vill. Handen rör @bs @genitalB.', t: 240 },
-    { x: 'Vill ni byta? Om ja: nu är det @b som för leksaken in i @a. Handen på @as @genitalA. Långsamt. Om nej: fortsätt.', mf: 'Vill ni byta? Om ja: nu är det @hon som för leksaken in i @han där bak. Handen på hans kuk. Långsamt. Om nej: fortsätt.', t: 240 }] },
+  { id: 'peg', h: 4, tung: 1, stegvis: 1, slut: '@a för strap-onen in och ut i @b där bak, i den takt @a vill. Handen rör @bs @genitalB.', mf: '@hon har strap-on. Hon för den in och ut i @han där bak, i den takt hon vill. Handen på hans kuk.', namn: 'Leksaken in', not: 'Mycket glidmedel. Stanna om det gör ont.', kort: [
+    { min: 5, x: '@a, hämta strap-onen. Låt @b känna den. Glidmedel.', mf: '@hon, hämta strap-onen. Låt @han känna den. Glidmedel.' },
+    { min: 5, x: '@a trycker in strap-onen i @b där bak, långsamt. @b styr hur djupt.', mf: '@hon trycker in strap-onen i @han där bak, långsamt. Han styr hur djupt.', t: 240 },
+    { min: 5, x: '@a för strap-onen in och ut i @b där bak. Den andra handen rör @bs @genitalB. Stanna kvar inne när @b kommer.', mf: '@hon för strap-onen in och ut i @han där bak. Handen på hans kuk. Stanna kvar inne när han kommer.', t: 360, dold: 1 },
+    { x: '@a, strap-onen in långsamt. Handen på @bs @genitalB. @b bestämmer djupet.', mf: '@hon, strap-onen in långsamt i @han. Handen på hans kuk. Han bestämmer djupet.', t: 180 },
+    { x: '@a för strap-onen in och ut i den takt @a vill. Handen rör @bs @genitalB.', mf: '@hon för strap-onen in och ut i @han i den takt hon vill. Handen på hans kuk.', t: 240 },
+    { x: 'Vill ni byta? Om ja: nu är det @b som har strap-onen och för den in i @a där bak. Handen på @as @genitalA. Långsamt. Om nej: fortsätt.', t: 240 }] },
   { id: 'degrade', h: 2, slut: 'Säg det ni inte brukar säga.', namn: 'Nedvärdera', kort: [
     { x: '@a viskar i @bs öra: ”Du är så jävla skön när du gör som jag säger.”' },
     { min: 5, x: '@a är inne i @b och stöter. Säg vid örat: ”Ta emot det. Du är min.”', mf: '@han är inne i @hon och stöter. Han säger vid örat: ”Ta emot det. Du är min.”', t: 180 },
