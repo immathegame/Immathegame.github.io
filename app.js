@@ -424,8 +424,8 @@ function byggFinal() {
   const extra = sex ? (g.max >= 6 ? 3 : 2) : 0;
   if (val.length + extra < 2) return startaFinal(val[0] || (sex ? 'fram' : null));
   const valKnapp = (t, v) => h('button.val', { onclick: () => startaFinal(v) }, h('b', {}, t));
-  // Överraska oss: allt ni gillat, och sådant som inte hunnit komma. Aldrig bortvalt, nekat eller oförberett.
-  const nytt = LOCKELSE.filter(l => !g.mott[l.id] && l.id !== 'choke' && !l.stegvis && kinkOk(l) && textOk(l.slut, S.kinks) && ok(l.slut));
+  // Överraska oss: allt ni gillat, och sådant som inte hunnit komma. Aldrig bortvalt eller nekat.
+  const nytt = LOCKELSE.filter(l => g.mott[l.id] !== 'sen' && !val.includes(l) && kinkOk(l) && textOk(l.slut, S.kinks) && ok(l.slut));
   const alla = [...val, ...nytt, ...(sex ? ['fram', 'bak', ...(g.max >= 6 ? ['rider'] : [])] : [])];
   visa(h('p.svag', {}, 'Finalen'), fyll(), h('h1', {}, 'Hur vill ni avsluta?'), h('p.svag', {}, 'Ett val. Det är det som händer nu.'), fyll(),
     h('div', {}, ...val.slice(0, 3).map(l => valKnapp(l.namn, l)), sex && valKnapp('Han går in framifrån', 'fram'), sex && valKnapp('Han tar henne bakifrån', 'bak'), sex && g.max >= 6 && valKnapp('Hon rider', 'rider')),
@@ -440,6 +440,8 @@ function startaFinal(val) {
   if (g.forbud.length) s.push({ x: 'Alla förbud är hävda. Gör genast det ni inte fick.', a, t: 90 });
   if (val && sex[val]) s.push({ ...sex[val], a });
   else if (val && val.id) {
+    // Kräver ämnet förberedelse följer stegen ni inte har gjort med in i finalen.
+    if (val.stegvis) for (const k of val.kort.slice(g.fas[val.id] || 0)) if (ok(k.x)) s.push({ ...k, a, rubrik: val.namn, not: val.not, lock: val });
     if (g.max >= 5) s.push({ x: val.slut, mf: val.mf, a, t: 300, dold: 1, rubrik: g.mer?.[val.id] ? `${val.namn}. Det ni inte kunde låta bli.` : val.namn, not: val.not, lock: val });
     else { const f = Math.min(val.kort.length - 1, Math.max(0, g.max - val.h)), k = val.kort[f]; s.push(k && ok(k.x) ? { ...k, a, rubrik: val.namn, not: val.not, lock: val } : { x: val.slut, mf: val.mf, a, rubrik: val.namn, not: val.not, lock: val }); }
   } else s.push({ ...goren(g.max, 1 - a), a: 1 - a });
