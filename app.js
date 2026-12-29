@@ -246,7 +246,7 @@ const RESERV = { x: 'Kyss varandra tills tiden är ute.', t: 45 };
 const goren = (niva, a = S.g.tur) => { for (let n = niva; n > 0; n--) { const k = dra(GOR[n].filter(k => !(k.max < niva) && !(k.min > niva) && ok(k.x, a)), k => k.x); if (k) return k; } return RESERV; };
 const plagg = (x, a) => { efter(x, a, har()); spara(); };
 // Hett börjar på steg 2, Kokande på steg 3 och Utan broms på det hetaste steget.
-const golv = l => l.stegvis ? 0 : Math.min(l.kort.length - 1, [0, 0, 0, 0, l.h < 4 ? 1 : 0, 2, 3][S.g.niva]);
+const golv = l => l.stegvis ? 0 : Math.round((l.kort.length - 1) * [0, 0, 0, 0, l.h < 4 ? .3 : 0, .6, .85][S.g.niva]); // andel av ämnets längd
 function stegFor(l, a = S.g.tur) {
   const g = S.g;
   let f = Math.max(g.fas[l.id] || 0, golv(l));
@@ -429,6 +429,7 @@ function rulla() {
     return rull(v === 'extra' ? H.dragExtra() : v === 'avbrott' ? H.dragAvbrott() : { x: slump(MAKT[g.niva].filter(x => ok(x))), a: g.tur, t: 120, rubrik: `${S.namn[g.tur]} bestämmer`, sagt: 1 }); }
   g.forra = ''; rull(valjKort());
 }
+const NEDRAKNING = ['vanta', 'be', 'nekad', 'tease']; // tio sista sekunderna räknas ner på skärmen
 function rull(k, o = {}) {
   const g = S.g, text = k.sagt ? `”${k.x.replace(/”/g, '’')}”` : textAv(k, k.a); let kvar = k.kvar || speltid(k), sist = performance.now(), slag = 0, tryck = sist, las, lever = true;
   const slut = () => { tagit(k); o.klar ? o.klar() : klarMedKort(); }, nej = () => { if (k.lock) g.mott[k.lock.id] = 'sen'; if (o.passa) return o.passa(); g.tur = 1 - g.tur; tur(); };
@@ -437,7 +438,7 @@ function rull(k, o = {}) {
     if (k.lock && !o.klar) { tagit(k); if (kan(k.lock, 1, k.a)) { g.hetta = Math.min(100, g.hetta + 8); g.antal++; spara(); return rull({ ...lockSteg(k.lock, k.a), rubrik: 'Mer' }); } }
     kvar += 60000; mer0 += 60000; svar.textContent = 'Mer då.'; svar.animate([{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 0 }], 2600); spara(); };
   const svar = h('span.svar', { 'aria-live': 'polite' }), hj = h('span.puls', { 'aria-hidden': 'true' }), hel = kvar, matare = h('b'), rad = k.dold ? h('span.svag.liten', {}, HEMLIG) : null; let mer0 = 0;
-  const tips = k.tips ? h('span.tips', { 'aria-live': 'polite' }) : null, full = kvar; let nrTips = 0;
+  const rakna = NEDRAKNING.includes(k.lock?.id), tips = k.tips || rakna ? h('span.tips', { 'aria-live': 'polite' }) : null, full = kvar; let nrTips = 0;
   const yta = h('button.yta' + (k.het ? '.het' : '') + (text.length > 125 ? '.lang' : ''), { onclick: mer }, hj, k.rubrik && h('span.svag', {}, k.rubrik), h('span.text', {}, text), k.not && h('span.svag.liten', {}, fmt(k.not, k.a)), tips, rad, svar);
   const vand = !ok(k.x, 1 - k.a) ? null : k.lock || (/@a/.test(k.x) && /@b/.test(k.x)) ? tomknapp('Tvärtom', () => rull({ ...k, a: 1 - k.a }, o)) : null;
   visa(k.dold ? null : h('div.prickar', { 'aria-hidden': 'true' }, h('i', {}, matare)), yta, g.forbud.length ? h('p.svag.liten', {}, g.forbud.map(f => fmt(f.x, f.a)).join('. ') + '.') : null, h('div.rad', {}, tomknapp('Nej', nej), vand, tomknapp('Vidare', slut)));
@@ -445,7 +446,8 @@ function rull(k, o = {}) {
   const id = setInterval(() => { const nu = performance.now(); if (pausad) { sist = nu; return; } kvar -= nu - sist; sist = nu; matare.style.transform = `scaleX(${1 - Math.max(0, kvar) / (hel + mer0)})`; if (rad) rad.textContent = kvar < SNART ? 'Snart.' : HEMLIG;
     if (nu > slag) { slag = nu + 1150 - g.niva * 60; st.slag(); hj.animate([{ transform: 'scale(1)', opacity: .5 }, { transform: 'scale(1.16)', opacity: .95 }, { transform: 'scale(1)', opacity: .5 }], { duration: 520, easing: 'ease-out' }); }
     if (k.byt && kvar < full * .5) { st.klang(); return rull({ ...k, a: 1 - k.a, byt: 0, tips: null, kvar: Math.max(kvar, 45000), rubrik: 'Byt roller' }, o); }
-    if (tips && nrTips < k.tips.length && kvar < full * (k.byt ? .8 : [.7, .35][nrTips])) { tips.textContent = k.tips[nrTips++]; tips.animate([{ opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'none' }], 700); st.klang(); if (st.val.rost) st.las(tips.textContent); }
+    if (rakna && !k.byt && kvar > 0 && kvar <= 10000) { const n = String(Math.ceil(kvar / 1000)); if (tips.textContent !== n) { tips.className = 'tips tio'; tips.textContent = n; if (st.val.rost) st.las(n); } } else if (tips?.classList.contains('tio')) { tips.className = 'tips'; tips.textContent = ''; }
+    if (k.tips && kvar > 12000 && nrTips < k.tips.length && kvar < full * (k.byt ? .8 : [.7, .35][nrTips])) { tips.textContent = k.tips[nrTips++]; tips.animate([{ opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'none' }], 700); st.klang(); if (st.val.rost) st.las(tips.textContent); }
     if (kvar <= 0) { st.klang(); slut(); } }, 100);
   navigator.wakeLock?.request('screen').then(l => { if (lever) las = l; else l.release(); }).catch(() => {});
   stopp = () => { lever = false; clearInterval(id); las?.release().catch(() => {}); };
