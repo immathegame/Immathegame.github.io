@@ -94,8 +94,9 @@ export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump,
     };
     visa(fyll(), h('h1', {}, fmt('Lägg mobilen på @bs mage.', a)), h('p', {}, `${S.namn[b]} får inte röra sig på 45 sekunder. ${S.namn[a]}, kyss halsen, blås på magen och stryk längs låren. Rör inte mobilen.`), h('p.svag', {}, 'Rör den sig förlorar den som ligger ner.'), fyll(), knapp('Vi är redo', async () => { try { await globalThis.DeviceMotionEvent?.requestPermission?.(); } catch { /* spelas utan sensor */ } kor(); }), lank('Nej, inte nu', klar));
   }
+  const banaKvar = () => !S.g.banor?.includes(S.g.niva); // varje sekvens högst en gång per kväll
   function bana(klar, sjalv) {
-    const g = S.g, b = { ...BANA[g.niva], steg: BANA[g.niva].steg.filter(x => ok(x[0])) }, a = g.tur; let i = -1, kvar = 0, sist = performance.now(), slag = 0;
+    const g = S.g; (g.banor ??= []).push(g.niva); const b = { ...BANA[g.niva], steg: BANA[g.niva].steg.filter(x => ok(x[0])) }, a = g.tur; let i = -1, kvar = 0, sist = performance.now(), slag = 0;
     const text = h('h1', { 'aria-live': 'assertive' }, ''), prickar = b.steg.map(() => h('i', {}, h('b'))), puls = h('span.puls', { 'aria-hidden': 'true' }), snart = h('p.svag', {}, ''), start = () => {
       visa(h('div.prickar', { 'aria-hidden': 'true' }, prickar), h('div.bana', {}, puls, text, snart), h('div.rad', {}, tomknapp('Avsluta', klar), tomknapp('Nästa steg', () => nasta())));
       const nasta = () => { if (++i >= b.steg.length) { clearInterval(id); g.hetta = Math.min(100, g.hetta + 20); st.klang(); visa(fyll(), h('h1', {}, 'Hela vägen igenom.'), h('p', {}, 'Det märks.'), fyll(), knapp('Fortsätt', klar)); if (sjalv) { const t = setTimeout(klar, 3500); satt(() => clearTimeout(t)); } return; } if (i) prickar[i - 1].firstChild.style.transform = 'none'; const t = fmt(b.steg[i][0], a); text.textContent = t; text.animate([{ opacity: 0, filter: 'blur(12px)' }, { opacity: 1, filter: 'none' }], 500); kvar = b.steg[i][1] * 1000; snart.textContent = ''; if (i) st.klang(); if (st.val.rost) st.las(t); };
@@ -112,8 +113,8 @@ export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump,
   const dragAvbrott = () => { const g = S.g, k = valj(PLOTSLIGT, 0); return { t: 25, ...k, a: g.tur, rubrik: 'Plötsligt' }; };
   const ALLA = { extra: [1, 4, extra], bana: [1, 4, bana], hjul: [2, 3, hjul], stubin: [1, 3, stubin], reflex: [1, 2, reflex], avbrott: [1, 2, avbrott], uppdrag: [2, 2, uppdrag] };
   function hand(klar, vilken) {
-    const g = S.g; g.forut ??= []; const kan = Object.keys(ALLA).filter(k => ALLA[k][0] <= g.niva && !g.forut.includes(k) && (k !== 'uppdrag' || !g.uppdrag?.pagar));
+    const g = S.g; g.forut ??= []; const kan = Object.keys(ALLA).filter(k => ALLA[k][0] <= g.niva && !g.forut.includes(k) && (k !== 'bana' || banaKvar()) && (k !== 'uppdrag' || !g.uppdrag?.pagar));
     const k = vilken || slump(kan.flatMap(x => Array(ALLA[x][1]).fill(x))); g.forut = [k, ...g.forut].slice(0, 4); spara(); ALLA[k][2](klar);
   }
-  return { hand, uppdragKlart, dragExtra, dragAvbrott, bana, stilla };
+  return { hand, uppdragKlart, dragExtra, dragAvbrott, bana, banaKvar, stilla };
 }
