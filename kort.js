@@ -18,7 +18,7 @@ export const LOCKELSE = [
     { x: '@a, låt handen gå in mellan @bs ben och stanna där. Säg ”precis så” varje gång @b drar efter andan.', t: 240, dold: 1 },
     { x: '@a, viska beröm direkt mot @bs @genitalB medan du rör långsamt. Säg vad du ser och hur det känns.', t: 180 },
     { x: '@a, beröm @b högt medan du ger @b oralsex. ”Så jävla skön när du rör dig så.”', t: 240 }] },
-  { id: 'ord', h: 2, slut: '”Snabbare.” ”Djupare.” ”Sluta inte. Spruta i mig.” Säg dem högt, om och om igen, tills ingen av er håller ihop.', namn: 'Råa ord', kort: [
+  { id: 'ord', h: 2, slut: '”Snabbare.” ”Djupare.” ”Sluta inte. Spruta i mig.” Säg dem högt, om och om igen, tills ingen av er håller ihop.', namn: 'Dirty talk', kort: [
     { x: '@a, viska i @bs öra: ”Jag har tänkt på hur du smakar hela dagen.” @b viskar tillbaka: ”Visa mig. Slicka mig.”' },
     { x: '@a, viska: ”Först halsen. Sedan magen. Sedan stannar jag inte förrän du skakar.” Kyss @b på varje ställe du nämner.', t: 90 },
     { x: '@a rör @bs @genitalB. @b säger ”mer, hårdare, fingra mig” varje gång det ska gå snabbare. Tyst betyder långsammare. @a styr hur länge.', t: 240 },
@@ -490,7 +490,7 @@ export const SAMTAL = [
 
 // ”Är du öppen för …?” [nivå, fråga, ämne]. Ett nej tar bort ämnet för kvällen, två ja väcker det.
 export const OPPEN = [
-  [1, 'sex framför en spegel', 'spegel'], [1, 'sex i duschen', 'dusch'], [1, 'en snabbis med kläderna på', 'klader'], [1, 'rollspel', 'roller'], [1, 'råa ord', 'ord'], [1, 'ögonbindel', 'bindel'],
+  [1, 'sex framför en spegel', 'spegel'], [1, 'sex i duschen', 'dusch'], [1, 'en snabbis med kläderna på', 'klader'], [1, 'rollspel', 'roller'], [1, 'dirty talk', 'ord'], [1, 'ögonbindel', 'bindel'],
   [2, 'is mot huden', 'is'], [2, 'att den ena bestämmer allt i en kvart', 'order'], [2, 'att få ett sugmärke', 'marken'], [2, 'att bli kallad något särskilt', 'agd'], [2, 'att gnida er mot varandra utan att gå hela vägen', 'utanpa'], [2, 'oralsex åt varandra samtidigt', 'mun'], [2, 'leksaker', 'leksak'], [2, 'lätt smisk', 'smisk'],
   [3, 'att få händerna bundna', 'bunden'], [3, 'att bli bunden vid sängen', 'utstrackt'], [3, 'att hållas kvar på gränsen länge', 'vanta'], [3, 'att fortsätta efter att du har kommit', 'mycket'], [3, 'att röra dig själv medan den andra tittar', 'titta'], [3, 'att fantisera om en tredje person', 'fantasi'], [3, 'att någon sitter på den andras ansikte', 'tron'], [3, 'ett finger där bak', 'bakvag'], [3, 'en tunga där bak', 'kyssen'], [3, 'en butt plug', 'smycke']];
 
