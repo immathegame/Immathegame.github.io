@@ -26,19 +26,21 @@ function topp() { const g = S.g; $('topp').hidden = !g; st.niva(g ? g.niva : 1);
 const gen = n => /[sxz]$/i.test(n) ? n : n + 's';
 const fmt = (t, a) => {
   const kon = S.kon || [null, null];
-  const ord = (vem, typ) => {
+  const sida = vem => {
     const idx = vem === 'a' ? a : 1 - a;
     const k = kon[idx];
-    const namn = S.namn[idx];
-    if (typ === 'genital') return k === 'man' ? 'kuk' : k === 'kvinna' ? 'fitta' : 'mellan benen';
-    if (typ === 'egen') return k === 'man' ? 'sin egen kuk' : k === 'kvinna' ? 'sin egen fitta' : 'sig själv mellan benen';
-    if (typ === 'oral') return `ger ${namn} oralsex`;
-    return '';
+    const namn = S.namn[idx] || '';
+    if (k === 'man') return { namn, noun: 'kuk', egen: 'sin kuk', din: 'din kuk' };
+    if (k === 'kvinna') return { namn, noun: 'fitta', egen: 'sin fitta', din: 'din fitta' };
+    return { namn, noun: 'kön', egen: 'sitt kön', din: 'ditt kön' };
   };
-  return t.replace(/@(as|bs|a|b)(?![a-zåäö])/g, (_, k) => ({ a: S.namn[a], b: S.namn[1 - a], as: gen(S.namn[a]), bs: gen(S.namn[1 - a]) })[k])
-    .replace(/@egenA/g, ord('a', 'egen')).replace(/@egenB/g, ord('b', 'egen'))
-    .replace(/@genitalA/g, ord('a', 'genital')).replace(/@genitalB/g, ord('b', 'genital'))
-    .replace(/@oralA/g, ord('a', 'oral')).replace(/@oralB/g, ord('b', 'oral'));
+  const A = sida('a'), B = sida('b');
+  return t
+    .replace(/@dinA/g, A.din).replace(/@dinB/g, B.din)
+    .replace(/@egenA/g, A.egen).replace(/@egenB/g, B.egen)
+    .replace(/@genitalA/g, A.noun).replace(/@genitalB/g, B.noun)
+    .replace(/@oralA/g, `ge ${A.namn} oralsex`).replace(/@oralB/g, `ge ${B.namn} oralsex`)
+    .replace(/@(as|bs|a|b)(?![a-zåäö])/g, (_, k) => ({ a: S.namn[a], b: S.namn[1 - a], as: gen(S.namn[a]), bs: gen(S.namn[1 - a]) })[k]);
 };
 // Dra det som har visats minst gånger, så att inget upprepas i onödan.
 function dra(pool, id) { if (!pool.length) return null; const m = Math.min(...pool.map(k => S.n[id(k)] || 0)), v = slump(pool.filter(k => (S.n[id(k)] || 0) === m)); S.n[id(v)] = m + 1; return v; }

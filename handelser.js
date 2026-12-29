@@ -11,7 +11,7 @@ const STUBIN = [null,
   'Viska vad du vill göra med den andre. Skicka vidare.',
   'Gör det du just viskade. Skicka vidare.'];
 const PLOTSLIGT = [
-  { h: 1, x: 'Släck alla lampor utom en.' }, { h: 1, x: 'Flytta er så nära att ni delar luft.' }, { h: 1, x: 'Sätt på en låt ni borde ha knullat till.' },
+  { h: 1, x: 'Släck alla lampor utom en.' }, { h: 1, x: 'Flytta er så nära att ni delar luft.' }, { h: 1, x: 'Sätt på en låt ni borde ha haft sex till.' },
   { h: 2, x: 'Frys. Stanna exakt där ni är.', t: 20 }, { h: 2, x: '@b väljer ett plagg. @a tar av sig det.' }, { h: 2, x: 'Inga ord förrän nästa kort är klart. Bara andning och stön.', tyst: 1 },
   { h: 3, x: 'Av med ett plagg. Båda. Nu.' }, { h: 3, x: 'Byt rum. Lämna kvar något av det ni har på er.' }, { h: 3, x: '@b blundar tills nästa kort är klart.' },
   { h: 4, x: 'Allt som är kvar av kläder ska av. Trettio sekunder.' }, { h: 4, x: '@as händer lämnar inte @bs kropp förrän nästa kort är klart.' },
@@ -29,7 +29,7 @@ const EXTRA = [
   { h: 6, x: 'Tre ställningar på fem minuter: @a överst, @b överst, sedan bakifrån. Ingen paus mellan bytena. Stön högt.', t: 300 },
   { h: 6, x: '@a, håll fast @b i höfterna och ta @b hårdare än ni brukar. ”Mjukare” gäller direkt. Säg ”min” när du tar i.', t: 300 },
   { h: 5, x: '@a, håll i @bs hår och dra @b närmare. Säg något rått i örat.', t: 120 },
-  { h: 6, x: '@a, spruta in i @b eller på @b. Säg det högt när det händer.', t: 180 },
+  { h: 6, x: '@a, kom medan du är kvar mot @b eller i @b. Säg det högt när det händer.', t: 180 },
   { h: 4, x: 'Byt vem som styr. Den som inte styrde tar över helt nästa kort.' },
   { h: 3, x: 'En av er får inte använda händerna nästa kort. Bara munnen och kroppen.' },
   { h: 5, x: 'Stanna helt. Titta på varandra i 30 sekunder. Ingen rör någon.' },
@@ -37,7 +37,7 @@ const EXTRA = [
   { h: 2, x: 'Viska något ni inte brukar säga. Bara en gång.' },
   { h: 3, x: 'Gör om det senaste kortet, men långsammare.' },
   { h: 4, x: 'Den som styr får bestämma ställning nästa kort.' }];
-const UPPDRAG = ['Lägg handen på @bs lår och låt den ligga kvar.', 'Kyss @bs nacke. En enda gång.', 'Håll kvar @bs blick tre sekunder för länge.', 'Dra fingrarna genom @bs hår.', 'Flytta dig så nära att era ben rör vid varandra.', 'Bit @b i örat.', 'Stryk med tummen över @bs läppar.', 'Viska ”jag vill känna dig spruta” i @bs öra.', 'Lägg handen mellan @bs ben och stanna där.'];
+const UPPDRAG = ['Lägg handen på @bs lår och låt den ligga kvar.', 'Kyss @bs nacke. En enda gång.', 'Håll kvar @bs blick tre sekunder för länge.', 'Dra fingrarna genom @bs hår.', 'Flytta dig så nära att era ben rör vid varandra.', 'Bit @b i örat.', 'Stryk med tummen över @bs läppar.', 'Viska ”jag vill känna när du kommer” i @bs öra.', 'Lägg handen mellan @bs ben och stanna där.'];
 // Banor: stegen byts av sig själva så att händerna är fria.
 const BANA = [null,
   { namn: 'Utan att röra', steg: [['Titta på varandras läppar.', 15], ['Luta er närmare.', 15], ['Närmare. Nudda inte.', 20], ['En enda kyss. Kort.', 15]] },
