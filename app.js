@@ -71,7 +71,7 @@ function start() {
   visa(fyll(), h('h1.titel', {}, 'Imma'), h('p', {}, harNamn ? `Välkomna tillbaka, ${S.namn[0]} och ${S.namn[1]}.` : 'Ett spel för två, strax utanför det ni brukar våga.'), fyll(), skuldrad(),
     lage('Kom närmare', 'Från första ordet till utan broms. Ungefär en timme.', () => tillSetup()),
     lage('Rakt på', 'Hett från start, och korten rullar själva. Runt 40 minuter.', () => tillRakt(), '.tom'),
-    lage('Testa något nytt', 'En lottad sak, från förspel till avslut. Runt 30 minuter.', () => harNamn ? safeword(nagotNytt) : namn(() => safeword(nagotNytt)), '.tom'),
+    lage('Testa något nytt', 'En lottad sak, från början till slut. 15 till 30 minuter.', () => harNamn ? safeword(nagotNytt) : namn(() => safeword(nagotNytt)), '.tom'),
     h('div.lankar', {}, harNamn && lank('Byt namn', () => namn()), lank('Egna kort', egna), lank('Inställningar', () => meny()), lank('Favoriter', favoriter)));
 }
 function setup() {
