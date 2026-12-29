@@ -301,6 +301,7 @@ export const LOCKELSE = [
     { min: 5, x: '@a, ett finger, helt stilla. @b tar in det i sin egen takt. Den andra handen är framme och rör @bs @genitalB.', t: 300, dold: 1 },
     { min: 5, x: '@a har två fingrar eller en leksak i @b där bak. @b lutar sig mot det. Den andra handen rör @bs @genitalB.', t: 300, dold: 1 },
     { min: 5, x: 'Ligg på sidan, @a tätt bakom, med kropp eller leksak. @b styr hur djupt. @a rör sig först vid ”nu”. Ta det så djupt ni vill.', t: 540, dold: 1 },
+    { min: 5, x: 'Värm upp med fingrar eller leksak där bak. Rör runt, gå in och ut långsamt. Handen framme på @bs @genitalB. Gå inte in med kroppen än.', t: 240 },
     { min: 5, x: '@a är inne där bak och stöter långsamt. Handen rör @bs @genitalB. Säg om det känns bra.', mf: '@han är inne i @hon där bak och stöter långsamt. Handen rör hennes fitta. Säg om det känns bra.', t: 300 },
     { min: 5, x: 'Vill ni byta? Om ja: nu är det @b som går in i @a där bak. Handen på @as @genitalA. Långsamt. Om nej: stanna.', mf: 'Vill ni byta? Om ja: nu är det @hon som går in i @han där bak, med finger eller leksak. Handen på hans kuk. Om nej: stanna.', t: 180 }] },
   { id: 'smycke', h: 4, tung: 1, stegvis: 1, slut: 'Butt pluggen sitter kvar till sista stund. @a, dra ut den långsamt precis när @b kommer.', namn: 'Butt plug', not: 'Butt plug med bred bas. Mycket glidmedel. Ut direkt om det gör ont.', kort: [
