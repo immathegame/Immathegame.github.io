@@ -490,10 +490,10 @@ function kort(k, o = {}) {
     const vand = !k.lock.scen && ok(k.x, 1 - k.a) && textAv(k, k.a) !== textAv(k, 1 - k.a);
     const mer = a => { villMer(k); if (kan(k.lock, 1, a)) { g.hetta = Math.min(100, g.hetta + 12); g.antal++; spara(); return kort(lockSteg(k.lock, a)); }
       const till = { ...k, a, t: MER / 1000, dold: 0 }, slut = () => { plagg(k.x, a); klarMedKort(); }; timer(till, textAv(till, a), slut); };
-    const fullt = sparbar(k, o), mera = kan(k.lock, 1, k.a) ? 'Bara ett steg till' : 'Tre minuter till';
-    visa(fyll(), h('p.svag', {}, k.lock.namn), h('h1', {}, 'Vill ni ha mer?'), fullt && h('p', {}, 'Lek den fullt ut, steg för steg. Sedan är ni tillbaka i spelet.'), fyll(),
-      fullt ? knapp('Lek den här fullt ut', () => { g.spar = { id: k.lock.id, a: k.a }; klarMedKort(); }) : knapp(mera, () => mer(k.a)), tomknapp('Vidare', () => klarMedKort()),
-      h('div.lankar', {}, fullt && lank(mera, () => mer(k.a)), vand && lank(`${mera}, byt roller`, () => mer(1 - k.a))));
+    const fullt = sparbar(k, o);
+    visa(fyll(), h('p.svag', {}, k.lock.namn), h('h1', {}, 'Vill ni ha mer?'), h('p', {}, fullt ? 'Mer ger lite till. Fullt ut tar er genom hela. Sedan är allt öppet igen.' : 'Mer ger lite till. Sedan är allt öppet igen.'), fyll(),
+      knapp('Mer', () => mer(k.a)), fullt && tomknapp('Lek den här fullt ut', () => { g.spar = { id: k.lock.id, a: k.a }; klarMedKort(); }), tomknapp('Vidare', () => klarMedKort()),
+      vand && lank('Mer, men byt roller', () => mer(1 - k.a)));
   };
   const passa = () => { g.nyss = null; g.spar = null; if (k.lock) g.mott[k.lock.id] = 'sen'; if (o.passa) return o.passa(); g.tur = 1 - g.tur; tur(); };
   const ruta = h('div.kort.dolt' + (text.length > 125 ? '.lang' : '') + (o.glod ? '.het' : ''), {}, k.rubrik && h('p.svag', {}, k.rubrik), h('p.text', { tabIndex: -1 }, text), k.not && h('p.svag.liten', {}, fmt(k.not, k.a)));
