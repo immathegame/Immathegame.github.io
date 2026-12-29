@@ -1,10 +1,10 @@
 // Det ni har valt bort på startskärmen. Alla kort i spelet kontrolleras här, inte bara ämnena.
 const AMNE = {
   freeuse: 'freeuse', creampie: 'breeding', breeding: 'breeding', public: 'public', hair: 'hair', peg: 'peg',
-  degrade: 'bdsm', kontrast: 'bdsm', grepp: 'bdsm', anvand: 'bdsm', bunden: 'bondage', utstrackt: 'bondage', smisk: 'smisk', straff: 'smisk',
+  degrade: 'bdsm', kontrast: 'bdsm', grepp: 'bdsm', anvand: 'freeuse', bunden: 'bondage', utstrackt: 'bondage', smisk: 'smisk', straff: 'smisk',
   mun: 'oral', uppassad: 'oral', dyrka: 'oral', bakvag: 'anal', kyssen: 'anal', smycke: 'anal', leksak: 'leksaker', tron: 'femdom', halsband: 'dominance', mycket: 'edging',
-  order: 'dominance', titel: 'dominance', agd: 'dominance', dom: 'dominance', switch: 'dominance', sub: 'submission', service: 'submission',
-  vanta: 'edging', be: 'edging', nekad: 'edging', tease: 'edging', nastan: 'penetration' };
+  order: 'dominance', agd: 'dominance', service: 'submission',
+  vanta: 'edging', be: 'edging', nekad: 'edging', tease: 'edging', utanpa: 'penetration' };
 // Känns igen i texten, för kort som inte hör till ett ämne.
 const TEXT = {
   smisk: /smäll|smisk/i, bondage: /\bbind(er)? (?!för)|bunden|bundna|sidenband/i, anal: /där bak|bakvägen|smycke|plugg|svanskotan/i, leksaker: /(?<!eller )leksak/i,

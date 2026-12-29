@@ -12,7 +12,7 @@ let S = tom();
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* börja om */ }
 for (const k of Object.keys(S)) if (!(k in tom())) delete S[k]; // rensa sådant som äldre versioner sparat
 const spara = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch { /* privat läge */ } };
-for (const [gammal, ny] of [['edging2', 'vanta'], ['edging3', 'vanta'], ['anal2', 'bakvag'], ['rim', 'kyssen'], ['anal', 'bakvag'], ['facesit', 'tron'], ['overstim', 'mycket']]) { // sammanslagna ämnen
+for (const [gammal, ny] of [['edging2', 'vanta'], ['edging3', 'vanta'], ['anal2', 'bakvag'], ['rim', 'kyssen'], ['anal', 'bakvag'], ['facesit', 'tron'], ['overstim', 'mycket'], ['dom', 'order'], ['titel', 'agd'], ['freeuse', 'anvand'], ['sub', 'service'], ['switch', 'ombytt'], ['nastan', 'utanpa']]) { // sammanslagna ämnen
   if (S.favoriter?.[gammal]) { S.favoriter[ny] = true; delete S.favoriter[gammal]; } if (S.sist?.id === gammal) S.sist = null; if (S.inteNytt?.[gammal]) { S.inteNytt[ny] = 1; delete S.inteNytt[gammal]; }
 }
 S.val = { ...tom().val, ...S.val }; Object.assign(st.val, S.val);

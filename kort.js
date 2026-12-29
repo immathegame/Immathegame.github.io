@@ -22,8 +22,7 @@ export const LOCKELSE = [
     { x: '@a, viska i @bs öra: ”Jag har tänkt på hur du smakar hela dagen.” @b viskar tillbaka: ”Visa mig. Slicka mig.”' },
     { x: '@a, viska: ”Först halsen. Sedan magen. Sedan stannar jag inte förrän du skakar.” Kyss @b på varje ställe du nämner.', t: 90 },
     { x: '@a rör @bs @genitalB. @b säger ”mer, hårdare, fingra mig” varje gång det ska gå snabbare. Tyst betyder långsammare. @a styr hur länge.', t: 240 },
-    { x: '@a, säg tre råa saker du vill göra med @b ikväll. @b väljer en, och ni gör den nu.', t: 120 },
-    { x: 'Vill ni byta? Om ja: @b säger de råa orden nu, och @a gör det som sägs. ”Hårdare.” ”Djupare.” ”In i mig.” Om nej: fortsätt.', t: 180 }] },
+    { x: '@a, säg tre råa saker du vill göra med @b ikväll. @b väljer en, och ni gör den nu.', t: 120 }] },
   { id: 'framling', h: 2, slut: 'Främlingarna får fem minuter till innan taxin går. Ta varandra som om ni aldrig ses igen.', namn: 'Främlingar', kort: [
     { x: 'Ni har aldrig träffats. @a, gå fram till @b, lägg handen på ryggslutet och säg: ”Är den här platsen ledig? För jag tänker inte kunna hålla händerna borta.”' },
     { x: 'Ni är främlingar i en hiss som har stannat. @a, ta ett steg närmare. Prata bara som främlingar. Låt handen glida ner.', t: 120 },
@@ -46,15 +45,14 @@ export const LOCKELSE = [
   { id: 'uppassad', h: 2, slut: '@b ligger tillbakalutad. @a ger @b oralsex och slutar inte förrän @b skakar.', namn: 'Uppassning', kort: [
     { x: '@b, luta dig tillbaka. @a, @oralB långsamt.' },
     { x: '@b ligger still. @a ger @b oralsex och stannar varje gång @b rör höfterna. @b måste ligga kvar.', t: 180 },
-    { x: '@a, @oralB tills @b nästan kommer. Ta bort munnen. Vänta. Börja om från början.', t: 200 }] },
+    { x: '@a, @oralB tills @b kommer. Stanna kvar med munnen tills @b skakar.', t: 240 }] },
   { id: 'order', h: 2, slut: '@a säger: ”Kom nu.” @b lyder.', namn: 'Order', kort: [
-    { x: '@a, säg lugnt till @b: ”Res dig. Kom hit. Händerna på ryggen.” När det är gjort säger du: ”Bra.”' },
-    { x: '@a säger: ”Stå still.” Gå ett varv runt @b. @b får inte följa med blicken.' },
+    { x: '@a, säg lugnt: ”Res dig. Kom hit. Händerna på ryggen.” När det är gjort: ”Bra.”' },
     { x: '@a säger: ”Knä.” Sedan: ”Närmare.” Sedan: ”Öppna munnen.” @b gör en sak i taget.' },
-    { x: '@a säger: ”Lägg dig. Sära på benen. Titta på mig.” @b lyder. @a går in i @b, långsamt, och tittar @b i ögonen medan @a stöter.', mf: '@han säger: ”Lägg dig. Sära på benen. Titta på mig.” @hon lyder. Han går in i henne, långsamt, och stöter.', t: 480, dold: 1 },
     { x: '@a säger: ”Händerna bakom nacken. Stå still.” Gå ett varv. Rör @bs @genitalB bara när du vill.', t: 120 },
-    { x: '@a säger: ”Lägg dig. Sära på benen. Titta på mig.” Gå in långsamt. @b får bara säga ”ja”.', mf: '@han säger: ”Lägg dig. Sära på benen. Titta på mig.” Han går in i henne långsamt. Hon får bara säga ”ja”.', t: 300 },
-    { x: 'Vill ni byta? Om ja: nu ger @b orderna. @a lyder. ”Knä.” ”Öppna munnen.” ”Lägg dig.” Om nej: fortsätt som ni har det.', t: 180 }] },
+    { x: '@a säger: ”Lägg dig. Sära på benen. Titta på mig.” Gå in. @b får bara säga ”ja”.', mf: '@han säger: ”Lägg dig. Sära på benen. Titta på mig.” Han går in i henne. Hon får bara säga ”ja”.', t: 240 },
+    { x: '@a tittar @b i ögonen och bestämmer takten. @b får komma bara när @a säger ”nu”.', mf: '@han är inne i @hon och bestämmer takten. Hon får komma bara när han säger ”nu”.', t: 300 },
+    { x: '@a säger: ”Kom nu.” @b lyder. @a rör @bs @genitalB tills @b kommer.', t: 180 }] },
   { id: 'bindel', h: 2, slut: 'Bind för ögonen en gång till. @b får inte veta att det här är slutet.', namn: 'Ögonbindel', kort: [
     { x: '@b, blunda. @a, håll munnen en centimeter från @bs hals, axel och mage. Nudda inte.', t: 60 },
     { x: '@a, bind för @bs ögon. Rör vid @b på fem ställen: läppar, hals, mage, höft och insidan av låret. Pausa tio sekunder mellan varje.', t: 150 },
@@ -120,16 +118,14 @@ export const LOCKELSE = [
     { x: '@bs händer är bundna. @a ger @b oralsex och rör @bs @genitalB med fingrarna. @b kan inte styra takten.', t: 420, dold: 1 },
     { x: '@b är bunden. @a ger @b oralsex, långsamt och med pauser, tills @b säger: ”Snälla, låt mig komma.” Fortsätt tills @b kommer, eller vänta en stund till.', t: 480, dold: 1 },
     { x: '@bs händer är bundna. @a ger @b oralsex långsamt. @b kan inte skynda på dig.', t: 180 },
-    { x: '@b är bunden. @a går in i @b och bestämmer takten. @b får bara stöna.', mf: '@hon är bunden. @han går in i henne och bestämmer takten. Hon får bara stöna.', t: 300 },
-    { x: 'Vill ni byta? Om ja: nu binder @b @as händer. @a kan inte styra takten. @b ger oralsex eller går in. Om nej: stanna som det är.', mf: 'Vill ni byta? Om ja: nu binder @hon @hans händer. Han kan inte styra takten. Hon ger oralsex eller rider honom. Om nej: stanna som det är.', t: 240 }] },
+    { x: '@b är bunden. @a går in i @b och bestämmer takten. @b får bara stöna.', mf: '@hon är bunden. @han går in i henne och bestämmer takten. Hon får bara stöna.', t: 300 }] },
   { id: 'smisk', h: 3, slut: 'Tio smällar på rumpan. Räkna ner högt. På noll går @a in i @b och stöter tills en av er kommer.', mf: 'Tio smällar på rumpan. Räkna ner högt. På noll går @han in i @hon och stöter tills hon kommer.', namn: 'Smisk', not: 'På rumpan. ”Mjukare” gäller direkt om det behövs.', kort: [
     { x: '@a, lägg handen på @bs rumpa och låt den ligga kvar. Ge en lätt smäll. Låt handen ligga kvar och känn hur det känns.' },
     { x: '@a, fem smällar. Stryk med handen efter varje. @b räknar högt och säger ”hårdare” eller ”mjukare”. Sista smällen får sitta kvar.' },
     { x: '@b över @as knä. Blanda smällar och smekningar tills @b inte vet vilket som är vilket. Låt handen glida in mellan benen mellan smällarna.', t: 240 },
     { x: '@b på alla fyra. @a varvar en smäll på rumpan med fingrar på @bs @genitalB. ”Hårdare” gäller smällen. ”Mer” gäller fingrarna.', t: 480, dold: 1 },
     { x: '@a, lägg @b över knät igen. Varva fem smällar med att dra fingrarna över @bs @genitalB. Fråga ”vill du ha mer smäll eller mer finger?”', t: 200 },
-    { x: '@b på alla fyra. @a ger smällar i takt med att @b stönar. Mjukare om @b säger till.', t: 180 },
-    { x: 'Vill ni byta? Om ja: nu är det @b som ger smällarna. @a över knät. @b bestämmer hur hårt. Säg ”mjukare” om det behövs. Om nej: fortsätt.', t: 180 }] },
+    { x: '@b på alla fyra. @a ger smällar i takt med att @b stönar. Mjukare om @b säger till.', t: 180 }] },
   { id: 'titta', h: 3, slut: 'Slut på att titta. Ta det ni har suttit och stirrat på.', namn: 'Betraktad', kort: [
     { x: '@b, låt händerna gå över din egen kropp, utanpå kläderna. @a får bara titta.' },
     { x: '@b, rör vid dig själv så som du gör när du är ensam. @a sitter en bit bort och får bara titta.', t: 150 },
@@ -159,22 +155,13 @@ export const LOCKELSE = [
     { x: 'Fortsätt med mun eller hand på @bs @genitalB tills @b kommer. @a säger högt: ”De ser när du kommer.”', t: 420, dold: 1 },
     { x: '@a viskar: ”Någon mer står i dörren. De ser när jag rör ditt kön.” Handen på @bs @genitalB.', t: 150 },
     { x: 'Fortsätt. Säg högt vad de ser när @b kommer. ”De ser dig.”', t: 240 }] },
-  { id: 'agd', h: 2, slut: '@b är @as tills ni kommer. Säg ”din” högt när du kommer.', namn: 'Ägd', kort: [
+  { id: 'agd', h: 2, slut: '@b är @as tills ni kommer. Säg ”din” eller ”tack, chefen”.', namn: 'Ägd', kort: [
     { x: '@a, knyt något runt @bs handled. Säg: ”Så länge den sitter där är du min.”' },
+    { x: '@b, säg ”ja, chefen” till @a. En gång till, närmare örat.' },
     { x: '@b står still med händerna bakom nacken. @a går runt och drar handen över ryggen, magen och låren. Säg ”min” när handen är på @bs @genitalB.' },
-    { max: 4, x: '@b ligger på rygg, armarna över huvudet. @a ger först @b oralsex, sedan fingrar på @bs @genitalB. Gå inte in. @b säger ”din”.' },
-    { x: '@a är inne i @b bakifrån, håller i bandet om handleden och stöter. @b säger ”din” varje gång @a drar i bandet.', mf: '@han är inne i @hon bakifrån, håller i bandet och stöter. Hon säger ”din” varje gång han drar i bandet.', t: 480, dold: 1 },
-    { x: '@a, håll i bandet om @bs handled och dra @b närmare. Säg ”min” medan du rör @bs @genitalB.', t: 120 },
-    { x: '@b på knä. @a håller i håret och säger ”min” varje gång @b tar @as @genitalA i munnen.', t: 180 },
-    { x: 'Vill ni byta? Om ja: nu är @a @bs. @b håller i bandet och säger ”min” medan @b rör eller går in. Om nej: stanna.', mf: 'Vill ni byta? Om ja: nu är @han @hennes. Hon håller i bandet och säger ”min” medan hon rider honom. Om nej: stanna.', t: 180 }] },
-  { id: 'titel', h: 2, slut: '@b, säg ”tack, chefen” högt när du kommer. Eller ”snälla, mer”.', namn: 'Titlar', kort: [
-    { x: '@b, säg ”ja, chefen” till @a. En gång till, närmare örat. Så låter det resten av kvällen.' },
-    { x: '@a, låt handen gå under @bs kläder och lägg den på @bs @genitalB. Ta bort den. @b säger ”tack, chefen”. Lägg tillbaka handen och rör hårdare.' },
-    { x: '@b på knä och ger @a oralsex. @a håller i håret och styr. @b säger ”ja, chefen” varje gång munnen är ledig.' },
-    { x: '@a är inne i @b och stöter långsamt. Stanna strax innan @b kommer. När @b säger ”snälla, chefen” stöter @a tills @a kommer.', mf: '@han är inne i @hon och stöter långsamt. Han stannar strax innan hon kommer. När hon säger ”snälla, chefen” stöter han tills han kommer.', t: 480, dold: 1 },
-    { x: '@b på knä. @a håller i håret. @b säger ”ja, chefen” varje gång munnen är ledig.', t: 150 },
-    { x: '@a är inne i @b. Stanna precis innan @b kommer. När @b säger ”snälla, chefen” fortsätter @a.', mf: '@han är inne i @hon. Han stannar precis innan hon kommer. När hon säger ”snälla, chefen” fortsätter han.', t: 300 },
-    { x: 'Vill ni byta? Om ja: nu är @b chefen. @a säger ”ja, chefen” och gör som @b säger. Om nej: fortsätt.', t: 150 }] },
+    { x: '@b på knä och ger @a oralsex. @a håller i håret. @b säger ”ja, chefen” varje gång munnen är ledig.', t: 180 },
+    { x: '@a är inne i @b bakifrån, håller i bandet om handleden och stöter. @b säger ”din” varje gång @a drar i bandet.', mf: '@han är inne i @hon bakifrån, håller i bandet och stöter. Hon säger ”din” varje gång han drar i bandet.', t: 300 },
+    { x: '@a, håll i bandet och dra @b närmare. Säg ”min” medan du rör @bs @genitalB. @b svarar ”din”.', t: 120 }] },
   { id: 'jakt', h: 2, slut: 'Bytet vänder sig om. @b, nu är det du som tar @a.', namn: 'Jakten', not: 'Plocka undan det man kan snubbla på.', kort: [
     { x: '@b får tio sekunders försprång. @a får behålla det första plagget @a får tag i.' },
     { x: '@a har fångat @b. Håll fast @b mot närmaste vägg. Kyss hals, nacke och mun, och släpp först när tiden är ute.', t: 120 },
@@ -188,16 +175,14 @@ export const LOCKELSE = [
     { x: 'Fem smällar till, hårdare om @b vill. Sedan lägger @a handen på @bs @genitalB och rör långsamt.' },
     { x: '@a är inne i @b bakifrån och stöter. En smäll på rumpan för varje stön. Tystnad: @a stannar. Eller stöter hårdare.', mf: '@han är inne i @hon bakifrån och stöter. En smäll på rumpan för varje stön. Blir hon tyst stannar han, eller stöter hårdare.', t: 480, dold: 1 },
     { x: 'Fem smällar till. Sedan handen på @bs @genitalB. Rör långsamt. Fråga om @b vill ha mer smäll.', t: 150 },
-    { x: '@a är inne bakifrån. En smäll för varje stön. Tystnad betyder att @a stannar eller stöter hårdare.', mf: '@han är inne i @hon bakifrån. En smäll för varje stön. Blir hon tyst stannar han eller stöter hårdare.', t: 300 },
-    { x: 'Vill ni byta? Om ja: nu är det @b som straffar. @a över knät. @b bestämmer hur många smällar. Om nej: stanna.', t: 180 }] },
+    { x: '@a är inne bakifrån. En smäll för varje stön. Tystnad betyder att @a stannar eller stöter hårdare.', mf: '@han är inne i @hon bakifrån. En smäll för varje stön. Blir hon tyst stannar han eller stöter hårdare.', t: 300 }] },
   { id: 'dyrka', h: 3, slut: '@b, ner på knä en sista gång. Res dig inte förrän @a inte kan stå. Slicka eller suga tills det är över.', namn: 'Dyrkan', kort: [
     { x: '@b, ner på knä framför @a. Kyss händerna. Titta upp först när du får lov. Säg ”jag vill ha dig”.' },
     { x: '@b, börja vid @as fötter och arbeta dig uppåt med munnen. @a bestämmer hur länge du stannar på varje ställe. Stanna länge mellan benen.' },
     { x: '@a sitter. @b på knä och ger @a oralsex. @b reser sig först när @a har kommit.' },
     { x: '@b stannar på knä och ger @a oralsex tills @a kommer. Slicka upp det som hamnar på huden.', t: 480, dold: 1 },
     { x: '@b kysser @as mage och höfter. Stannar kvar på knä. @a bestämmer när munnen får gå längre.', t: 180 },
-    { x: '@b ger @a oralsex långsamt. Stannar kvar med munnen efteråt en stund. Säg inget.', t: 240 },
-    { x: 'Vill ni byta? Om ja: nu är det @a som dyrkar. @a på knä och ger @b oralsex tills @b kommer. Om nej: fortsätt.', t: 180 }] },
+    { x: '@b ger @a oralsex långsamt. Stannar kvar med munnen efteråt en stund. Säg inget.', t: 240 }] },
   { id: 'blind', h: 3, slut: 'Ögonbindel och tystnad igen. @a får @b att komma med munnen på @bs @genitalB, utan att säga något först.', namn: 'Utan sinnen', not: 'Två klapp med handen betyder stopp.', kort: [
     { x: '@b, blunda och håll för öronen. @a, andas varmt mot halsen. Vänta. Kyss sedan insidan av låret i stället, och stanna där.', t: 60 },
     { x: 'Ögonbindel på @b och musik i hörlurar. @a, räkna tyst till trettio. Kyss sedan halsen, magen och insidan av låren, med en lång paus mellan varje.', t: 240 },
@@ -221,12 +206,11 @@ export const LOCKELSE = [
     { x: '@a stannar inte förrän @b har sagt @as namn tre gånger. Ta @b hårt.', mf: '@han stannar inte förrän @hon har sagt hans namn tre gånger. Han tar henne hårt.', t: 300 }] },
   { id: 'ombytt', h: 3, slut: 'Ombytta till sista sekunden. Den som brukar styra kommer när den får lov.', namn: 'Ombytta roller', kort: [
     { x: 'Den som oftast tar initiativet får inte göra det mer. Den andra tar ett steg fram och tar över. Nu.' },
-    { x: 'Fortsätt ombytta. Den som brukar styra ligger på rygg, benen isär, och rör sig inte. Den andra kysser brösten och rör könet med handen, långsamt.', t: 180 },
-    { x: 'Fortfarande ombytta. Den som brukar ligga under sätter sig överst och håller den andras handleder mot madrassen. Gnid kön mot kön. Går det in, rid. Den under styr inte.', t: 420, dold: 1 },
-    { x: 'Den som brukar ge oralsex får det i stället. Den andra har munnen på könet tills den första har kommit.', t: 480, dold: 1 },
-    { x: 'Vill ni byta en gång till? Om ja: den som brukar styra ligger still. Den andra bestämmer allt. Om nej: stanna.', t: 180 },
-    { x: 'Ombytta till slutet. Den som brukar styra kommer bara när den får lov.', t: 240 },
-    { x: 'Byt en gång till. Den som just styrde ligger still. Den andra tar över helt.', t: 180 }] },
+    { x: 'Fortsätt ombytta. Den som brukar styra ligger på rygg, benen isär, och rör sig inte. Den andra kysser och rör.', t: 180 },
+    { x: 'Den som brukar ligga under sätter sig överst och håller den andras handleder mot madrassen. Gnid eller rid. Den under styr inte.', t: 240 },
+    { x: 'Den som brukar ge oralsex får det i stället. Den andra har munnen på könet tills den första har kommit.', t: 240 },
+    { x: 'Byt en gång till. Den som just styrde ligger still. Den andra tar över helt.', t: 180 },
+    { x: 'Ombytta till slutet. Den som brukar styra kommer bara när den får lov.', t: 240 }] },
   { id: 'nekad', h: 4, slut: 'Inget mer nej. @a, ge @b allt som har hållits inne sedan början.', namn: 'Nekad', kort: [
     { x: '@a, för handen in mellan @bs ben i tio sekunder. Res dig och gå. Räkna till trettio innan du kommer tillbaka.' },
     { x: '@b får se @a njuta, på armlängds avstånd, med händerna bakom ryggen.', t: 180 },
@@ -240,15 +224,14 @@ export const LOCKELSE = [
     { x: '@a rör @bs @genitalB med fingrarna tills @b kommer. Ta inte bort handen när @b har kommit. Rör knappt, och räkna tyst till tjugo.', t: 420, dold: 1 },
     { x: '@a rör @bs @genitalB med fingrarna tills @b kommer. Vänta tio andetag. Börja om, mjukt, medan det fortfarande skälver.', t: 540, dold: 1 },
     { min: 5, x: '@a rör @bs @genitalB genom orgasmen och fortsätter. Hårdare när @b ber om det, stanna direkt om @b säger stopp.', t: 240 },
-    { min: 5, x: '@a får @b att komma en gång till medan @b fortfarande skälver. Eller stanna om det blir för mycket.', t: 300 },
-    { min: 5, x: 'Vill ni byta? Om ja: nu är det @b som fortsätter på @a efter att @a har kommit. Om nej: stanna.', t: 180 }] },
-  { id: 'anvand', h: 4, slut: '@a först, tills @a kommer. Sedan byter ni, och @b får lika mycket. Eller stanna där @a vill.', namn: 'Till för mig', kort: [
-    { x: '@a, säg: ”Ikväll är du till för mig.” Ta @b i handen, led @b till sängen och putta ner @b på rygg.' },
-    { x: '@a är inne i @b bakifrån, håller i håret och stöter. Den andra handen rör @bs @genitalB.', mf: '@han är inne i @hon bakifrån, håller i håret och stöter. Den andra handen rör hennes fitta.', t: 180 },
-    { x: '@a är inne i @b och stöter i sin egen takt. @b tar emot. Säg ”min” när du stöter till.', mf: '@han är inne i @hon och stöter i sin egen takt. Hon tar emot. Säg ”min” när du stöter till.' },
-    { x: '@a är inne i @b och stöter för sin egen skull. @a kommer när @a vill. Att @b också kommer spelar ingen roll.', mf: '@han är inne i @hon och stöter för sin egen skull. Han kommer när han vill. Att hon också kommer spelar ingen roll.', t: 480, dold: 1 },
-    { x: '@a först. Kom när du vill. Sedan är det @bs tur. Eller stanna där du är.', t: 180 },
-    { x: '@a är inne i @b och stöter för sin egen skull. Att @b kommer spelar ingen roll.', mf: '@han är inne i @hon och stöter för sin egen skull. Att hon kommer spelar ingen roll.', t: 300 }] },
+    { min: 5, x: '@a får @b att komma en gång till medan @b fortfarande skälver. Eller stanna om det blir för mycket.', t: 300 }] },
+  { id: 'anvand', h: 4, slut: '@b är tillgänglig. @a tar när @a vill.', mf: '@hon är tillgänglig. @han går in i henne när han vill.', namn: 'Tillgänglig', kort: [
+    { x: '@a, säg: ”Ikväll tar jag dig när jag vill. Du säger inte nej.”' },
+    { x: '@a går in i @b när @a vill, utan att fråga, och stöter. @b håller stilla.', mf: '@han går in i @hon när han vill, utan att fråga, och stöter. Hon håller stilla.', t: 180 },
+    { x: '@b ligger stilla. @a väljer ställning, går in och stöter. @b får stöna men inte flytta på @a.', mf: '@hon ligger stilla. @han väljer ställning, går in och stöter. Hon får stöna men inte flytta på honom.', t: 240 },
+    { x: '@a tar @b när @a vill, kort och utan förvarning. Stanna inne en stund. Sedan dra ut. Gör om.', mf: '@han tar @hon när han vill, kort och utan förvarning. Stannar inne en stund. Drar ut. Gör om.', t: 180 },
+    { x: '@a stöter för sin egen skull. Att @b kommer spelar ingen roll.', mf: '@han är inne i @hon och stöter för sin egen skull. Att hon kommer spelar ingen roll.', t: 240 },
+    { x: '@b är tillgänglig hela tiden. @a bestämmer tempo och djup. @b får bara säga ”mer” eller tystna.', mf: '@hon är tillgänglig hela tiden. @han bestämmer tempo och djup. Hon får bara säga ”mer” eller tystna.', t: 240 }] },
   { id: 'mun', h: 3, tung: 1, slut: '@a, @oralB tills @b är helt färdig och skakar. Stanna kvar tills andningen har lugnat sig.', namn: 'Med munnen', kort: [
     { x: '@a, @oralB långsamt. @b får stöna.' },
     { x: '@a, @oralB snabbare. Ta bort munnen när @b är på väg att komma. Vänta. Börja om.', t: 180 },
@@ -257,10 +240,11 @@ export const LOCKELSE = [
     { x: '@a, @oralB tills @b skakar. Stanna kvar med munnen tills andningen lugnat sig.', t: 240 }] },
   { id: 'utanpa', h: 2, tung: 1, slut: 'Glid mot varandra, hud mot hud, utan att gå in. Låt det räcka tills ni kommer.', namn: 'Nästan', kort: [
     { x: '@a, sätt dig gränsle över @b med kläderna på. Rulla höfterna, en gång för varje andetag.', t: 75 },
+    { min: 3, max: 4, x: '@a, pressa @dinA mot @bs @genitalB. Kläderna är kvar. Gnid långsamt. Gå inte in.' },
     { x: 'Bara underkläderna kvar. Tryck er mot varandra och hitta vinkeln där det känns rakt genom tyget.', t: 150 },
-    { max: 4, x: 'Dra ner underkläderna precis så att ni nuddar. Gnid kön mot kön, men gå inte in.', t: 270, dold: 1 },
-    { x: 'Hud mot hud. Gnid mot varandra. Gå inte in. Låt det räcka.', t: 180 },
-    { x: 'Nästan in. Precis utanför. Rör er tills någon av er kommer. Inget mer.', t: 240 }] },
+    { min: 4, x: '@a, dra ner @bs underkläder precis så att ni nuddar. Gnid fram och tillbaka, men gå inte in.', t: 180 },
+    { min: 5, x: 'Precis utanför. @a, glid fram och tillbaka. Gå inte in. @b säger ”in” eller ”stanna”.', t: 180 },
+    { x: 'Nästan in. Rör er tills någon kommer. Inget mer.', t: 240 }] },
   { id: 'utstrackt', h: 3, tung: 1, slut: 'Lossa allt utom ena handleden. @a är överst och inne i @b, och stöter tills @b kommer.', mf: '@hon är överst och rider @han tills det är över. En handled kan vara kvar bunden.', namn: 'Utsträckt', not: 'Bind mjukt, med en knut som går att öppna direkt. Aldrig runt halsen, och lämna aldrig den som är bunden ensam.', kort: [
     { x: '@b, lägg dig på rygg som ett X. @a, håll fast en handled i taget och kyss insidan av den. Dra dem uppåt.' },
     { x: '@a, bind @bs handleder vid sänggaveln. Dra sedan en fingertopp från handen ner till höften, på båda sidor. Stanna mellan benen.' },
@@ -305,17 +289,9 @@ export const LOCKELSE = [
     { min: 5, x: 'Butt pluggen är inne. @b, gå ett varv genom rummet. @a sitter kvar och tittar.', t: 90 },
     { min: 5, x: 'Låt butt pluggen sitta kvar medan ni har sex. Dra ut den när @b kommer.', t: 480, dold: 1 },
     { min: 5, x: 'Butt pluggen sitter kvar. @a rör @bs @genitalB eller ger oralsex. Dra ut den långsamt när @b är nära.', t: 300 }] },
-  { id: 'freeuse', h: 4, tung: 1, slut: '@b är tillgänglig. @a tar när @a vill.', mf: '@hon är tillgänglig. @han går in i henne när han vill.', namn: 'Tillgänglig', kort: [
-    { x: '@a, säg till @b: ”Ikväll tar jag dig när jag vill. Du säger inte nej.”' },
-    { x: '@a går in i @b när @a vill, utan att fråga, och stöter. @b håller stilla och tar emot.', mf: '@han går in i @hon när han vill, utan att fråga, och stöter. Hon håller stilla och tar emot.', t: 180 },
-    { x: '@b ligger stilla. @a väljer ställning, går in i @b och stöter. @b får stöna men inte flytta på @a.', mf: '@hon ligger stilla. @han väljer ställning, går in i henne och stöter. Hon får stöna men inte flytta på honom.', t: 360, dold: 1 },
-    { x: '@a går in i @b igen, utan att fråga. @b tar emot.', mf: '@han går in i @hon igen, utan att fråga. Hon tar emot.', t: 360, dold: 1 },
-    { x: '@a tar @b när @a vill, kort och utan förvarning. Stanna inne en stund. Sedan dra ut. Gör om när det känns rätt.', mf: '@han tar @hon när han vill, kort och utan förvarning. Stannar inne en stund. Drar ut. Gör om när det känns rätt.', t: 180 },
-    { x: '@b är tillgänglig hela tiden. @a bestämmer tempo och djup. @b får bara säga ”mer” eller tystna.', mf: '@hon är tillgänglig hela tiden. @han bestämmer tempo och djup. Hon får bara säga ”mer” eller tystna.', t: 240 },
-    { x: 'Vill ni byta? Om ja: nu är @a tillgänglig. @b tar när @b vill, utan att fråga. @a tar emot. Om nej: stanna.', mf: 'Vill ni byta? Om ja: nu är @han tillgänglig. @hon tar när hon vill. Han tar emot, eller hon rider honom. Om nej: stanna.', t: 180 }] },
   { id: 'creampie', h: 5, tung: 1, slut: '@a, kom medan du är kvar inuti @b, om ni båda vill.', mf: '@han är inne i @hon. Han kommer i henne om ni båda vill, och stannar kvar.', namn: 'Inuti', kort: [
     { x: '@a, viska: ”Jag vill komma in i dig.” @b drar @a närmare eller särar på benen.' },
-    { x: '@a är inne i @b och stöter. Säg högt: ”Jag är på väg att komma.” @b svarar ”kom i mig” eller ”dra ut”.', mf: '@han är inne i @hon och stöter. Han säger: ”Jag är på väg att komma.” Hon svarar ”kom i mig” eller ”dra ut”.', t: 240 },
+    { x: '@a stöter och säger högt: ”Jag är på väg att komma.” @b svarar ”kom i mig” eller ”dra ut”.', mf: '@han är inne i @hon och stöter. Han säger: ”Jag är på väg att komma.” Hon svarar ”kom i mig” eller ”dra ut”.', t: 240 },
     { x: '@a, stanna inuti @b när du kommer. Håll kvar en stund.', t: 360, dold: 1 },
     { x: '@a är inne i @b. Stöt. När du är nära, säg ”jag kommer i dig”.', mf: '@han är inne i @hon. Han stöter. När han är nära säger han ”jag kommer i dig”.', t: 180 },
     { x: 'Stanna inne. Kom i @b om ni båda vill. Stanna kvar en stund efter.', mf: 'Stanna inne. @han kommer i @hon om ni båda vill. Han stannar kvar en stund efter.', t: 240 }] },
@@ -344,19 +320,12 @@ export const LOCKELSE = [
     { x: '@a, leksaken in långsamt. Handen på @bs @genitalB. @b bestämmer djupet.', t: 180 },
     { x: '@a för leksaken in och ut i den takt @a vill. Handen rör @bs @genitalB.', t: 240 },
     { x: 'Vill ni byta? Om ja: nu är det @b som för leksaken in i @a. Handen på @as @genitalA. Långsamt. Om nej: fortsätt.', mf: 'Vill ni byta? Om ja: nu är det @hon som för leksaken in i @han där bak. Handen på hans kuk. Långsamt. Om nej: fortsätt.', t: 240 }] },
-  { id: 'degrade', h: 2, slut: 'Säg det ni inte brukar säga.', namn: 'Råa ord 2', kort: [
+  { id: 'degrade', h: 2, slut: 'Säg det ni inte brukar säga.', namn: 'Nedvärdera', kort: [
     { x: '@a viskar i @bs öra: ”Du är så jävla skön när du gör som jag säger.”' },
     { min: 5, x: '@a är inne i @b och stöter. Säg vid örat: ”Ta emot det. Du är min.”', mf: '@han är inne i @hon och stöter. Han säger vid örat: ”Ta emot det. Du är min.”', t: 180 },
     { x: 'När @b är på väg att komma, säg: ”Kom för mig.” Kyss @b mjukt efteråt.', t: 300, dold: 1 },
     { x: '@a viskar råare saker än förut. ”Du tar det så bra.” ”Mer.” @b får svara med något lika rått.', t: 180 },
     { x: 'Säg tre ord ni aldrig sagt högt. Förslag: ”din”, ”hårdare”, ”i mig”, ”min”, ”mer”, ”spruta”. Sedan gör ni det, eller bara ligger kvar och andas.', t: 240 }] },
-  { id: 'nastan', h: 2, slut: 'Nästan in. Men inte riktigt.', namn: 'Precis utanför', kort: [
-    { min: 3, max: 4, x: '@a, pressa @dinA mot @bs @genitalB. Kläderna är kvar. Gnid långsamt. Gå inte in.' },
-    { min: 4, max: 4, x: 'Bara underkläderna kvar. @a gnider @dinA mot @bs @genitalB, genom tyget. Gå inte in.', t: 120 },
-    { min: 4, max: 4, x: '@a, dra ner @bs underkläder precis så att ni nuddar. Gnid fram och tillbaka, men gå inte in.', t: 180, dold: 1 },
-    { min: 5, x: '@b säger ”in” eller ”stanna”. Säger @b ”in” går @a in långsamt. Säger @b ”stanna” ligger ni kvar precis utanför.', t: 240, dold: 1 },
-    { x: 'Precis utanför. @a, glid fram och tillbaka. Gå inte in. @b säger ”in” eller ”stanna”.', t: 180 },
-    { x: 'Nästan in. Rör er tills någon kommer. Inget mer.', t: 240 }] },
   { id: 'tease', h: 3, slut: 'Retas. Inte släppa.', namn: 'Retas', kort: [
     { x: '@a lägger handen på @bs @genitalB, utanpå kläderna, och rör långsamt. Stanna när @b trycker emot.' },
     { x: '@a, @oralB i tio sekunder. Ta bort munnen. Räkna till fem. Gör om.', t: 90 },
@@ -364,44 +333,18 @@ export const LOCKELSE = [
     { x: '@a, ge @b oralsex eller rör @bs @genitalB med fingrarna tills @b ber om att få komma. Svara inte än.', t: 180, dold: 1 },
     { x: '@a, @oralB i tio sekunder. Ta bort munnen. Räkna till fem. Gör om tre gånger.', t: 120 },
     { x: 'Retas. Rör @bs @genitalB tills @b ber. Svara inte. Fortsätt retas.', t: 180 }] },
-  { id: 'dom', h: 3, tung: 1, slut: '@a styr helt. @b lyder.', namn: 'Dominant', kort: [
-    { x: '@a, säg till @b: ”Ikväll bestämmer jag. Du gör som jag säger.”' },
-    { x: '@a säger, en i taget: ”Till underkläderna.” ”Ner på knä.” ”Öppna munnen.” @b gör varje sak utan att diskutera.', t: 120 },
-    { x: '@a lägger ner @b, går in i @b och bestämmer hur fort stötarna går. @b får bara säga ”ja” eller ”mer”.', mf: '@han lägger ner @hon, går in i henne och bestämmer hur fort stötarna går. Hon får bara säga ”ja” eller ”mer”.', t: 300, dold: 1 },
-    { x: '@a är inne i @b, bakifrån eller framifrån, och stöter i sin egen takt. @b får komma bara när @a säger: ”Nu får du.”', mf: '@han är inne i @hon, bakifrån eller framifrån, och stöter i sin egen takt. Hon får komma bara när han säger: ”Nu får du.”', t: 480, dold: 1 },
-    { x: '@a säger: ”Lägg dig. Sära på benen. Titta på mig.” Gå in. @b får bara säga ”ja”.', mf: '@han säger: ”Lägg dig. Sära på benen. Titta på mig.” Han går in i henne. Hon får bara säga ”ja”.', t: 240 },
-    { x: '@a är inne och bestämmer takten. @b får komma bara när @a säger ”nu”.', mf: '@han är inne i @hon och bestämmer takten. Hon får komma bara när han säger ”nu”.', t: 300 },
-    { x: 'Vill ni byta? Om ja: nu styr @b. @a lyder. @b bestämmer ställning, tempo och när @a får komma. Om nej: stanna som det är.', mf: 'Vill ni byta? Om ja: nu styr @hon. @han lyder. Hon bestämmer ställning, tempo och när han får komma. Om nej: stanna som det är.', t: 240 }] },
-  { id: 'sub', h: 3, tung: 1, slut: '@b ligger still. @a är inne i @b och stöter tills @a kommer.', mf: '@hon ligger still. @han är inne i henne och stöter tills han kommer.', namn: 'Undergiven', kort: [
-    { x: '@b, säg till @a: ”Jag vill att du bestämmer ikväll.”' },
-    { max: 4, x: '@b ligger stilla på rygg eller mage. @a får kyssa och röra @bs @genitalB. Gå inte in. @b rör inte sitt eget kön.', t: 180 },
-    { x: '@b på knä eller på rygg. @a går in i @b och bestämmer tempot på stötarna. @b får säga ”mer”, men inte styra.', mf: '@hon på knä eller på rygg. @han går in i henne och bestämmer tempot på stötarna. Hon får säga ”mer”, men inte styra.', t: 300, dold: 1 },
-    { x: '@b ligger still. @a är inne i @b och stöter tills @a kommer.', mf: '@hon ligger still. @han är inne i henne och stöter tills han kommer.', t: 480, dold: 1 },
-    { x: '@b ligger still. @a rör @bs @genitalB. @b rör inte tillbaka. @b säger ”mer” om @b vill.', t: 180 },
-    { x: '@b ligger still. @a är inne och stöter tills @a kommer. @b tar emot.', mf: '@hon ligger still. @han är inne i henne och stöter tills han kommer. Hon tar emot.', t: 300 },
-    { x: 'Vill ni byta? Om ja: nu ligger @a still. @b är inne eller ger oralsex och bestämmer. @a tar emot. Om nej: stanna.', mf: 'Vill ni byta? Om ja: nu ligger @han still. @hon rider honom eller ger honom oralsex och bestämmer. Han tar emot. Om nej: stanna.', t: 240 }] },
-  { id: 'switch', h: 3, slut: 'Ni byter vem som styr mitt i.', namn: 'Switch', kort: [
-    { max: 4, x: 'En av er ger den andra oralsex, eller rör den andras kön med handen, i två minuter. Gå inte in. Sedan byter ni.' },
-    { max: 4, x: '@a ger @b oralsex, eller rör @bs @genitalB med handen. Gå inte in. Sedan säger @a: ”Nu är det din tur.”', t: 180 },
-    { x: 'Byt tre gånger vem som är inne och stöter, eller vem som ger den andra oralsex. Den som gör det bestämmer tempot.', t: 360, dold: 1 },
-    { x: 'Sista bytet. Den som har turen är inne i den andra och stöter, eller ger den andra oralsex, tills en av er kommer.', t: 480, dold: 1 },
-    { x: 'Vill ni byta? Om ja: den som var under är nu över. Gå in eller ge oralsex. Bestäm takten. Om nej: fortsätt.', t: 180 },
-    { x: 'Sista bytet. Den som har turen är inne tills någon kommer.', mf: 'Sista bytet. @han är inne i @hon tills någon kommer.', t: 240 },
-    { x: 'Byt en sista gång. Den som är inne nu stannar inne tills någon kommer.', mf: 'Byt en sista gång. @han är inne i @hon tills någon kommer.', t: 240 }] },
   { id: 'halsband', h: 3, slut: '@a håller i halsbandet eller handen om nacken. @b följer.', namn: 'Halsband', not: 'Använd handen, en scarf eller ett riktigt halsband. Dra inte hårt. Två klapp betyder stopp.', kort: [
     { x: '@a, lägg handen om @bs nacke. Håll kvar. Kyss @b. Säg ”du är min”.' },
     { x: '@a håller i nacken eller ett halsband. Led @b till sängen. @b följer utan att diskutera.', t: 120 },
     { x: '@a håller i nacken medan @a rör @bs @genitalB eller ger oralsex. @b tittar upp.', t: 180 },
-    { min: 5, x: '@a är inne i @b. Handen om nacken eller i halsbandet. Styr takten med det. Säg ”bra” när @b gör som du vill.', mf: '@han är inne i @hon. Handen om hennes nacke eller i halsbandet. Han styr takten. Säg ”bra” när hon gör som han vill.', t: 240 },
-    { x: 'Vill ni byta? Om ja: nu håller @b i @as nacke eller halsband. @a följer. Om nej: stanna.', t: 120 }] },
+    { min: 5, x: '@a är inne i @b. Handen om nacken eller i halsbandet. Styr takten med det. Säg ”bra” när @b gör som du vill.', mf: '@han är inne i @hon. Handen om hennes nacke eller i halsbandet. Han styr takten. Säg ”bra” när hon gör som han vill.', t: 240 }] },
   { id: 'service', h: 2, slut: '@b tjänar @a. Fokus på den andres njutning.', namn: 'Tjänande', kort: [
     { x: '@b, fråga: ”Vad vill du att jag gör för dig?”' },
-    { x: '@b ger @a oralsex och rör @as @genitalA med handen. @a behöver inte ge tillbaka.', t: 180 },
-    { x: '@b på knä och ger @a oralsex. Munnen stannar kvar tills @a säger att det räcker.', t: 300, dold: 1 },
-    { x: '@b har munnen på @as @genitalA tills @a kommer. Sedan kysser @b @a mjukt och ligger kvar.', t: 420, dold: 1 },
-    { x: '@b på knä. Ger @a oralsex. Stannar kvar tills @a säger att det räcker.', t: 180 },
+    { x: '@b på knä och ger @a oralsex. Munnen stannar kvar tills @a säger att det räcker.', t: 180 },
     { x: '@b har munnen på @as @genitalA tills @a kommer. Sedan kysser @b @a mjukt.', t: 240 },
-    { x: 'Vill ni byta? Om ja: nu tjänar @a @b. @a på knä och ger @b oralsex tills @b säger att det räcker. Om nej: stanna.', t: 180 }] },
+    { x: '@b ligger still. @a är inne i @b och stöter. @b tar emot och rör sig inte.', mf: '@hon ligger still. @han är inne i henne och stöter. Hon tar emot och rör sig inte.', t: 240 },
+    { x: '@b säger: ”Använd mig.” @a gör det. @b ger sig helt.', t: 180 },
+    { x: '@b ger @a oralsex och rör @as @genitalA med handen. @a behöver inte ge tillbaka.', t: 180 }] },
 ];
 
 // Korta frågekort som kan dyka upp lite när som helst.
@@ -474,7 +417,7 @@ export const SAMTAL = [
 // ”Är du öppen för …?” [nivå, fråga, ämne]. Ett nej tar bort ämnet för kvällen, två ja väcker det.
 export const OPPEN = [
   [1, 'sex framför en spegel', 'spegel'], [1, 'sex i duschen', 'dusch'], [1, 'en snabbis med kläderna på', 'klader'], [1, 'rollspel', 'roller'], [1, 'råa ord', 'ord'], [1, 'ögonbindel', 'bindel'],
-  [2, 'is mot huden', 'is'], [2, 'att den ena bestämmer allt i en kvart', 'order'], [2, 'att få ett sugmärke', 'marken'], [2, 'att bli kallad något särskilt', 'titel'], [2, 'att gnida er mot varandra utan att gå hela vägen', 'utanpa'], [2, 'oralsex åt varandra samtidigt', 'mun'], [2, 'leksaker', 'leksak'], [2, 'lätt smisk', 'smisk'],
+  [2, 'is mot huden', 'is'], [2, 'att den ena bestämmer allt i en kvart', 'order'], [2, 'att få ett sugmärke', 'marken'], [2, 'att bli kallad något särskilt', 'agd'], [2, 'att gnida er mot varandra utan att gå hela vägen', 'utanpa'], [2, 'oralsex åt varandra samtidigt', 'mun'], [2, 'leksaker', 'leksak'], [2, 'lätt smisk', 'smisk'],
   [3, 'att få händerna bundna', 'bunden'], [3, 'att bli bunden vid sängen', 'utstrackt'], [3, 'att hållas kvar på gränsen länge', 'vanta'], [3, 'att fortsätta efter att du har kommit', 'mycket'], [3, 'att röra dig själv medan den andra tittar', 'titta'], [3, 'att fantisera om en tredje person', 'fantasi'], [3, 'att någon sitter på den andras ansikte', 'tron'], [3, 'ett finger där bak', 'bakvag'], [3, 'en tunga där bak', 'kyssen'], [3, 'en butt plug', 'smycke']];
 
 export const GOR = [null, [
