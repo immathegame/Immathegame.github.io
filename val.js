@@ -8,7 +8,7 @@ const AMNE = {
 // Känns igen i texten, för kort som inte hör till ett ämne.
 const TEXT = {
   smisk: /smäll|smisk/i, bondage: /\bbind(er)? (?!för)|bunden|bundna|sidenband/i, anal: /där bak|bakvägen|smycke|plugg|svanskotan/i, leksaker: /(?<!eller )leksak/i,
-  choke: /om @[ab]s hals\b/i, oral: /@oral|oralsex|använd(er)? munnen|bara munnen|med munnen|munnen\. (långsamt|lägre)|lägg till munnen|ner på knä|på knä framför/i,
+  choke: /handen[^.]*(om|på) (@[ab]s hals\b|halsen)|om @[ab]s hals\b/i, oral: /@oral|oralsex|använd(er)? munnen|bara munnen|med munnen|munnen\. (långsamt|lägre)|lägg till munnen|ner på knä|på knä framför/i,
   hair: /@[ab]s hår\b|i håret|i ditt hår/i, public: /fönst/i, freeuse: /utan att fråga/i, breeding: /inuti|spruta in/i,
   edging: /(på|till|mot) gränsen|nästan ända fram/i };
 export const amneOk = (id, kinks) => !AMNE[id] || kinks?.[AMNE[id]] !== false;
