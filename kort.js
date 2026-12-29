@@ -19,15 +19,15 @@ export const LOCKELSE = [
     { x: '@a, viska beröm direkt mot @bs @genitalB medan du rör långsamt. Säg vad du ser och hur det känns.', t: 180 },
     { x: '@a, beröm @b högt medan du ger @b oralsex. ”Så jävla skön när du rör dig så.”', t: 240 }] },
   { id: 'ord', h: 2, slut: '”Snabbare.” ”Djupare.” ”Sluta inte. Spruta i mig.” Säg dem högt, om och om igen, tills ingen av er håller ihop.', namn: 'Dirty talk', kort: [
-    { x: '@a, viska i @bs öra: ”Jag har tänkt på hur du smakar hela dagen.” @b viskar tillbaka: ”Visa mig. Slicka mig.”' },
+    { x: '@a, viska i @bs öra: ”Jag har tänkt på hur du smakar hela dagen.” @b viskar tillbaka: ”Visa mig. Slicka mig.”', mf: '@hon viskar i @hans öra: ”Jag har tänkt på hur du smakar hela dagen.” Han viskar tillbaka: ”Visa mig. Slicka min kuk.”' },
     { x: '@a, viska: ”Först halsen. Sedan magen. Sedan stannar jag inte förrän du skakar.” Kyss @b på varje ställe du nämner.', t: 90 },
-    { x: '@a rör @bs @genitalB. @b säger ”mer, hårdare, fingra mig” varje gång det ska gå snabbare. Tyst betyder långsammare. @a styr hur länge.', t: 240 },
-    { x: '@a, säg tre råa saker du vill göra med @b ikväll. @b väljer en, och ni gör den nu.', t: 120 }] },
+    { x: '@a rör @bs @genitalB. @b säger ”mer, hårdare” varje gång det ska gå snabbare. Tyst betyder långsammare. @a styr hur länge.', mf: '@hon rör @hans kuk. Han säger ”mer, hårdare, runka mig” varje gång det ska gå snabbare. Tyst betyder långsammare. Hon styr hur länge.', t: 240 },
+    { x: '@a, säg tre snuskiga saker du vill göra med @b ikväll. @b väljer en, och ni gör den nu.', t: 120 }] },
   { id: 'framling', h: 2, slut: 'Främlingarna får fem minuter till innan taxin går. Ta varandra som om ni aldrig ses igen.', namn: 'Främlingar', kort: [
     { x: 'Ni har aldrig träffats. @a, gå fram till @b, lägg handen på ryggslutet och säg: ”Är den här platsen ledig? För jag tänker inte kunna hålla händerna borta.”' },
     { x: 'Ni är främlingar i en hiss som har stannat. @a, ta ett steg närmare. Prata bara som främlingar. Låt handen glida ner.', t: 120 },
     { max: 4, x: 'Dörren stängs. @a trycker @b mot den. Dra undan det som sitter i vägen och gå in. Stöt mot dörren. Inga namn.', mf: 'Dörren stängs. @han trycker @hon mot den. Dra undan det som sitter i vägen och gå in i henne. Han stöter mot dörren. Inga namn.', t: 360, dold: 1 },
-    { x: 'Ni är fortfarande främlingar. @a, viska i @bs öra vad du vill göra med en okänd. @b svarar med något ännu råare.', t: 90 },
+    { x: 'Ni är fortfarande främlingar. @a, viska i @bs öra vad du vill göra med en okänd. @b svarar med något ännu snuskigare.', t: 90 },
     { x: '@a trycker @b mot väggen. Dra undan kläderna. Gå in långsamt. Inga namn, ingen historia.', mf: '@han trycker @hon mot väggen. Dra undan kläderna. Gå in i henne långsamt. Inga namn.', t: 240 }] },
   { id: 'klader', h: 2, slut: 'Dra på er något igen. Gör det en gång till, som om ni redan var sena.', namn: 'Kläderna på', kort: [
     { x: '@a, ta tag i @bs kläder och dra @b nära. Knäpp upp en enda sak. Knäpp igen den.' },
@@ -398,7 +398,7 @@ export const LOCKELSE = [
     { x: '@a viskar i @bs öra: ”Du är så jävla skön när du gör som jag säger.”' },
     { min: 5, x: '@a är inne i @b och stöter. Säg vid örat: ”Ta emot det. Du är min.”', mf: '@han är inne i @hon och stöter. Han säger vid örat: ”Ta emot det. Du är min.”', t: 180 },
     { x: 'När @b är på väg att komma, säg: ”Kom för mig.” Kyss @b mjukt efteråt.', t: 300, dold: 1 },
-    { x: '@a viskar råare saker än förut. ”Du tar det så bra.” ”Mer.” @b får svara med något lika rått.', t: 180 },
+    { x: '@a viskar snuskigare saker än förut. ”Du tar det så bra.” ”Mer.” @b får svara med något lika snuskigt.', t: 180 },
     { x: 'Säg tre ord ni aldrig sagt högt. Förslag: ”din”, ”hårdare”, ”i mig”, ”min”, ”mer”, ”spruta”. Sedan gör ni det, eller bara ligger kvar och andas.', t: 240 }] },
   { id: 'tease', h: 3, slut: 'Retas. Inte släppa.', namn: 'Retas', kort: [
     { x: '@a lägger handen på @bs @genitalB, utanpå kläderna, och rör långsamt. Stanna när @b trycker emot.' },
