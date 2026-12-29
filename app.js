@@ -53,7 +53,9 @@ const fmt = (t, a) => {
     .replace(/@(as|bs|a|b)(?![a-zåäö])/g, (_, k) => ({ a: S.namn[a], b: S.namn[1 - a], as: gen(S.namn[a]), bs: gen(S.namn[1 - a]) })[k]);
 };
 const raktPar = () => { const k = S.kon || []; return k.includes('man') && k.includes('kvinna'); };
-const textAv = (k, a) => fmt(raktPar() && k.mf ? k.mf : k.x, a);
+// Man och kvinna: mf när han är @a, fm när hon är @a. Finns bara den ena används den för båda.
+const variant = (k, a) => !raktPar() ? null : (S.kon[a] === 'kvinna' ? k.fm || k.mf : k.mf || k.fm) || null;
+const textAv = (k, a) => fmt(variant(k, a) || k.x, a);
 // Dra det som har visats minst gånger, så att inget upprepas i onödan.
 function dra(pool, id) { if (!pool.length) return null; const m = Math.min(...pool.map(k => S.n[id(k)] || 0)), v = slump(pool.filter(k => (S.n[id(k)] || 0) === m)); S.n[id(v)] = m + 1; return v; }
 
@@ -223,8 +225,8 @@ function nyttSteg() {
   if (!l) { g.nytt = null; return tur(); }
   if (!p) { // avslutet
     // En scen slutar med avslöjandet, och sedan ett riktigt avslut.
-    if (l.scen) { g.niva = 6; const sista = { ...goren(6, n.a), a: n.a, rubrik: `${l.namn}. Avslutet`, tips: blanda(TIPS.rorliga).slice(0, 2) }; sista.t = Math.max(sista.t || 0, 240); g.slut = { steg: [{ x: l.slut, a: n.a, t: 15, rubrik: l.namn }, sista], i: 0 }; spara(); return final(); }
-    const slut = () => { g.niva = 6; g.slut = { steg: [{ x: l.slut, mf: l.mf, a: n.a, t: 300, dold: 1, rubrik: l.namn, not: l.not, lock: l, tips: tipsFor(l) }], i: 0 }; spara(); final(); };
+    if (l.scen) { g.niva = 6; const sista = { ...goren(6, n.a), a: n.a, rubrik: `${l.namn}. Avslutet`, tips: blanda(TIPS.rorliga).slice(0, 2) }; sista.t = Math.max(sista.t || 0, 240); g.slut = { steg: [{ x: l.slut, mf: l.mf, fm: l.fm, a: n.a, t: 15, rubrik: l.namn }, sista], i: 0 }; spara(); return final(); }
+    const slut = () => { g.niva = 6; g.slut = { steg: [{ x: l.slut, mf: l.mf, fm: l.fm, a: n.a, t: 300, dold: 1, rubrik: l.namn, not: l.not, lock: l, tips: tipsFor(l) }], i: 0 }; spara(); final(); };
     g.niva = 6; return avMed(0, l.slut, slut);
   }
   if (p.niva) {
@@ -293,7 +295,7 @@ function scenFor(l) {
     spara();
   }
   const s = l.scener[S.g.scen[l.id]];
-  return { ...l, namn: s.namn, slut: s.slut, kort: s.kort, roller: s.roller, basNamn: l.namn, scen: true };
+  return { ...l, namn: s.namn, slut: s.slut, mf: s.mf, fm: s.fm, kort: s.kort, roller: s.roller, basNamn: l.namn, scen: true };
 }
 function bytScen(l) {
   const bas = amne(l.id);
@@ -424,7 +426,7 @@ function chansa() {
 }
 /* Vem gjorde nyss något mot den andra? Bara kort som en av er utförde räknas. */
 function utforare(k) {
-  if (raktPar() && k.mf) { const m = k.mf.match(/^@(han|hon)\b/); return m ? S.kon.indexOf(m[1] === 'han' ? 'man' : 'kvinna') : null; }
+  const v = variant(k, k.a); if (v) { const m = v.match(/^@(han|hon)\b/); return m ? S.kon.indexOf(m[1] === 'han' ? 'man' : 'kvinna') : null; }
   return k.sagt ? 1 - k.a : /^@a\b/.test(k.x) ? k.a : /^@b\b/.test(k.x) ? 1 - k.a : null;
 }
 const FAST = ['bunden', 'utstrackt', 'bindel', 'blind'];
@@ -518,7 +520,7 @@ function rull(k, o = {}) {
   const svar = h('span.svar', { 'aria-live': 'polite' }), hj = h('span.puls', { 'aria-hidden': 'true' }), hel = kvar, matare = h('b'), rad = k.dold ? h('span.svag.liten', {}, HEMLIG) : null; let mer0 = 0;
   const rakna = NEDRAKNING.includes(k.lock?.id), tips = k.tips || rakna ? h('span.tips', { 'aria-live': 'polite' }) : null, full = kvar; let nrTips = 0;
   const yta = h('button.yta' + (k.het ? '.het' : '') + (text.length > 125 ? '.lang' : ''), { onclick: mer }, hj, k.rubrik && h('span.svag', {}, k.rubrik), h('span.text', {}, text), k.not && h('span.svag.liten', {}, fmt(k.not, k.a)), tips, rad, svar);
-  const vand = k.lock?.scen || !ok(k.x, 1 - k.a) ? null : k.lock || (/@a/.test(k.x) && /@b/.test(k.x)) ? tomknapp('Tvärtom', () => rull({ ...k, a: 1 - k.a }, o)) : null;
+  const vand = k.lock?.scen || !ok(k.x, 1 - k.a) || textAv(k, k.a) === textAv(k, 1 - k.a) ? null : k.lock || (/@a/.test(k.x) && /@b/.test(k.x)) ? tomknapp('Tvärtom', () => rull({ ...k, a: 1 - k.a }, o)) : null;
   const bytSc = k.lock?.scen ? tomknapp('Byt scenario', () => { const s = bytScen(k.lock); if (g.nytt?.id === s.id) { const forspel = g.nytt.plan.filter(x => x.niva); g.nytt.plan = [...forspel, ...s.kort.map((_, f) => ({ f }))]; g.nytt.i = forspel.length; spara(); return nyttSteg(); } rull(lockSteg(s, k.a), o); }) : null;
   visa(k.dold ? null : h('div.prickar', { 'aria-hidden': 'true' }, h('i', {}, matare)), yta, g.forbud.length ? h('p.svag.liten', {}, g.forbud.map(f => fmt(f.x, f.a)).join('. ') + '.') : null, h('div.rad', {}, tomknapp('Nej', nej), vand, bytSc, tomknapp('Vidare', slut)));
   st.vibrera([40, 60, 40]); if (st.val.rost) st.las(text); spara();
@@ -589,8 +591,8 @@ function startaFinal(val) {
   else if (val && val.id) {
     // Kräver ämnet förberedelse följer stegen ni inte har gjort med in i finalen.
     if (val.stegvis) for (const k of val.kort.slice(g.fas[val.id] || 0)) if (ok(k.x)) s.push({ ...k, a, rubrik: val.namn, not: val.not, lock: val });
-    if (g.max >= 5) s.push({ x: val.slut, mf: val.mf, a, t: 300, dold: 1, rubrik: g.mer?.[val.id] ? `${val.namn}. Det ni inte kunde låta bli.` : val.namn, not: val.not, lock: val });
-    else { const f = Math.min(val.kort.length - 1, Math.max(0, g.max - val.h)), k = val.kort[f]; s.push(k && ok(k.x) ? { ...k, a, rubrik: val.namn, not: val.not, lock: val } : { x: val.slut, mf: val.mf, a, rubrik: val.namn, not: val.not, lock: val }); }
+    if (g.max >= 5) s.push({ x: val.slut, mf: val.mf, fm: val.fm, a, t: 300, dold: 1, rubrik: g.mer?.[val.id] ? `${val.namn}. Det ni inte kunde låta bli.` : val.namn, not: val.not, lock: val });
+    else { const f = Math.min(val.kort.length - 1, Math.max(0, g.max - val.h)), k = val.kort[f]; s.push(k && ok(k.x) ? { ...k, a, rubrik: val.namn, not: val.not, lock: val } : { x: val.slut, mf: val.mf, fm: val.fm, a, rubrik: val.namn, not: val.not, lock: val }); }
   } else s.push({ ...goren(g.max, 1 - a), a: 1 - a });
   if (s.length < 2) s.push({ ...FINAL[g.max], a, rubrik: 'Sista kortet' });
   g.forbud = []; g.slut = { steg: s, i: 0 }; g.hetta = 100; spara(); final();
