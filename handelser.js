@@ -48,8 +48,11 @@ const BANA = [null,
   { namn: 'Utan nåd', steg: [['Långsamt och djupt.', 45], ['Sakta ner till nästan stilla.', 20], ['Hårdare. Snabbare.', 45], ['Helt stilla. Rör ingenting.', 15], ['Samma takt tillbaka. Ännu hårdare.', 45], ['Sluta inte förrän ni inte orkar.', 75]] }];
 
 export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump, dra, st, kort, timer, spara, satt, pausad, forlorar, ok, plagg }) {
-  const nivaer = o => { const min = Math.max(1, S.g.niva - 2); const vald = Object.keys(o).filter(n => n <= S.g.niva && n >= min); return (vald.length ? vald : Object.keys(o).filter(n => n <= S.g.niva)).flatMap(n => o[n]); };
+  const nivaer = o => { const min = Math.max(1, S.g.niva - 2); const vald = Object.keys(o).filter(n => n <= S.g.niva && n >= min); return (vald.length ? vald : Object.keys(o).filter(n => n <= S.g.niva)).flatMap(n => o[n]).filter(x => ok(x)); };
   const plotsligt = (t, sen, ms = 1500) => { visa(fyll(), h('h1.small', {}, t), fyll()); st.klang(); let id; const vakt = () => { if (pausad()) id = setTimeout(vakt, 400); else sen(); }; id = setTimeout(vakt, ms); satt(() => clearTimeout(id)); };
+
+  const RESERV = { x: 'Kyss varandra tills tiden är ute.', t: 45 };
+  const stubinrad = n => { while (n > 1 && !ok(STUBIN[n])) n--; return STUBIN[n]; };
 
   function hjul(klar) {
     const g = S.g, listor = [nivaer(HJUL.gor), nivaer(HJUL.var), nivaer(HJUL.hur)], rutor = listor.map(l => h('b.rulle', {}, slump(l))); let i = 0, varv = 0;
@@ -61,7 +64,7 @@ export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump,
   function stubin(klar) {
     const g = S.g; let hos = g.tur, kvar = 18000 + Math.random() * 27000, sist = performance.now(), slag = 0;
     const namn = h('h1.small', {}, S.namn[hos]), vidare = knapp(`Till ${S.namn[1 - hos]}`, () => { hos = 1 - hos; namn.textContent = S.namn[hos]; vidare.textContent = `Till ${S.namn[1 - hos]}`; st.vibrera(15); });
-    visa(h('p.svag', {}, 'Stubinen brinner. Gör det som står och lämna över. Den som håller mobilen när den tar slut förlorar.'), fyll(), namn, h('p.stor', { style: 'font-size:30px' }, STUBIN[g.niva === 3 && Math.min(...g.klad) < 1 ? 4 : g.niva]), fyll(), vidare, lank('Nej, inte nu', klar));
+    visa(h('p.svag', {}, 'Stubinen brinner. Gör det som står och lämna över. Den som håller mobilen när den tar slut förlorar.'), fyll(), namn, h('p.stor', { style: 'font-size:30px' }, stubinrad(g.niva === 3 && Math.min(...g.klad) < 1 ? 4 : g.niva)), fyll(), vidare, lank('Nej, inte nu', klar));
     const id = setInterval(() => { const nu = performance.now(); if (pausad()) { sist = nu; return; } kvar -= nu - sist; sist = nu; if (nu > slag) { slag = nu + Math.max(260, Math.min(1100, kvar / 22)); st.slag(); } if (kvar <= 0) { clearInterval(id); forlorar(hos, `Där tog den slut. ${S.namn[hos]} förlorade.`, klar); } }, 60); satt(() => clearInterval(id));
   }
   function reflex(klar) {
@@ -71,7 +74,7 @@ export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump,
     const sla = () => { if (pausad()) { id = setTimeout(sla, 900); return; } lage = 'nu'; rad.textContent = 'Nu!'; b.forEach(x => x.classList.add('nere')); st.slag(); }; id = setTimeout(sla, 2500 + Math.random() * 5000); satt(() => clearTimeout(id));
   }
   function uppdrag(klar) {
-    const g = S.g, a = g.uppdrag ? 1 - g.uppdrag.a : Math.random() * 2 | 0, k = dra(UPPDRAG.map(x => ({ x })), x => x.x);
+    const g = S.g, a = g.uppdrag ? 1 - g.uppdrag.a : Math.random() * 2 | 0, k = dra(UPPDRAG.filter(x => ok(x)).map(x => ({ x })), x => x.x);
     visa(fyll(), h('h1', {}, `Hemligt uppdrag till ${S.namn[a]}.`), h('p.svag', {}, `${S.namn[1 - a]}, blunda.`), fyll(), knapp(`Jag är ${S.namn[a]}`, () => { g.uppdrag = { a, x: k.x, pagar: true, antal: g.antal }; spara();
       visa(h('p.svag', {}, 'Gör det här under nästa kort. Säg inget om det.'), fyll(), h('p.stor', {}, fmt(k.x, a)), fyll(), h('p.svag.liten', {}, `När kortet är klart får ${S.namn[1 - a]} veta.`), knapp('Göm det', klar)); }), lank('Nej, inte nu', klar));
   }
@@ -92,7 +95,7 @@ export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump,
     visa(fyll(), h('h1', {}, fmt('Lägg mobilen på @bs mage.', a)), h('p', {}, `${S.namn[b]} får inte röra sig på 45 sekunder. ${S.namn[a]}, kyss halsen, blås på magen och stryk längs låren. Rör inte mobilen.`), h('p.svag', {}, 'Rör den sig förlorar den som ligger ner.'), fyll(), knapp('Vi är redo', async () => { try { await globalThis.DeviceMotionEvent?.requestPermission?.(); } catch { /* spelas utan sensor */ } kor(); }), lank('Nej, inte nu', klar));
   }
   function bana(klar, sjalv) {
-    const g = S.g, b = BANA[g.niva], a = g.tur; let i = -1, kvar = 0, sist = performance.now(), slag = 0;
+    const g = S.g, b = { ...BANA[g.niva], steg: BANA[g.niva].steg.filter(x => ok(x[0])) }, a = g.tur; let i = -1, kvar = 0, sist = performance.now(), slag = 0;
     const text = h('h1', { 'aria-live': 'assertive' }, ''), prickar = b.steg.map(() => h('i', {}, h('b'))), puls = h('span.puls', { 'aria-hidden': 'true' }), snart = h('p.svag', {}, ''), start = () => {
       visa(h('div.prickar', { 'aria-hidden': 'true' }, prickar), h('div.bana', {}, puls, text, snart), h('div.rad', {}, tomknapp('Avsluta', klar), tomknapp('Nästa steg', () => nasta())));
       const nasta = () => { if (++i >= b.steg.length) { clearInterval(id); g.hetta = Math.min(100, g.hetta + 20); st.klang(); visa(fyll(), h('h1', {}, 'Hela vägen igenom.'), h('p', {}, 'Det märks.'), fyll(), knapp('Fortsätt', klar)); if (sjalv) { const t = setTimeout(klar, 3500); satt(() => clearTimeout(t)); } return; } if (i) prickar[i - 1].firstChild.style.transform = 'none'; const t = fmt(b.steg[i][0], a); text.textContent = t; text.animate([{ opacity: 0, filter: 'blur(12px)' }, { opacity: 1, filter: 'none' }], 500); kvar = b.steg[i][1] * 1000; snart.textContent = ''; if (i) st.klang(); if (st.val.rost) st.las(t); };
@@ -100,12 +103,12 @@ export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump,
     if (sjalv) return plotsligt(b.namn, start, 2200);
     visa(fyll(), h('p.svag', {}, 'Sekvens'), h('h1.small', {}, b.namn), h('p', {}, 'Lägg mobilen där ni ser den. Den byter av sig själv, så ni har händerna fria.'), fyll(), knapp('Starta', start), lank('Nej, inte nu', klar));
   }
-  function extra(klar) { const g = S.g, k = dra(EXTRA.filter(x => x.h <= g.niva + 1 && x.h >= g.niva - 1 && ok(x.x)), x => x.x) || dra(EXTRA.filter(x => x.h <= g.niva + 1), x => x.x); plotsligt('Extra hett', () => kort({ ...k, a: g.tur, rubrik: 'Extra hett' }, { oppet: true, glod: true, klar: () => { g.hetta = Math.min(100, g.hetta + 20); klar(); }, passa: klar })); }
-  function avbrott(klar) { const g = S.g, k = dra(PLOTSLIGT.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x)), x => x.x) || dra(PLOTSLIGT.filter(x => x.h <= g.niva), x => x.x), t = fmt(k.x, g.tur); if (k.tyst) g.tyst = 1; const gjort = () => { plagg(k.x, g.tur); klar(); }; plotsligt('Plötsligt', () => k.t ? timer({ t: k.t }, t, gjort) : (visa(fyll(), h('h1', {}, t), fyll(), knapp('Klart', gjort), tomknapp('Nej', klar)))); }
+  function extra(klar) { const g = S.g, k = dra(EXTRA.filter(x => x.h <= g.niva + 1 && x.h >= g.niva - 1 && ok(x.x)), x => x.x) || dra(EXTRA.filter(x => x.h <= g.niva + 1 && ok(x.x)), x => x.x) || RESERV; plotsligt('Extra hett', () => kort({ ...k, a: g.tur, rubrik: 'Extra hett' }, { oppet: true, glod: true, klar: () => { g.hetta = Math.min(100, g.hetta + 20); klar(); }, passa: klar })); }
+  function avbrott(klar) { const g = S.g, k = dra(PLOTSLIGT.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x)), x => x.x) || dra(PLOTSLIGT.filter(x => x.h <= g.niva && ok(x.x)), x => x.x) || RESERV, t = fmt(k.x, g.tur); if (k.tyst) g.tyst = 1; const gjort = () => { plagg(k.x, g.tur); klar(); }; plotsligt('Plötsligt', () => k.t ? timer({ t: k.t }, t, gjort) : (visa(fyll(), h('h1', {}, t), fyll(), knapp('Klart', gjort), tomknapp('Nej', klar)))); }
 
   // Till det självgående läget: kort som inte kräver att någon trycker.
-  const dragExtra = () => { const g = S.g; return { ...(dra(EXTRA.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x)), x => x.x) || dra(EXTRA.filter(x => x.h <= g.niva), x => x.x)), a: g.tur, rubrik: 'Extra hett', het: 1 }; };
-  const dragAvbrott = () => { const g = S.g, k = dra(PLOTSLIGT.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x)), x => x.x) || dra(PLOTSLIGT.filter(x => x.h <= g.niva), x => x.x); return { t: 25, ...k, a: g.tur, rubrik: 'Plötsligt' }; };
+  const dragExtra = () => { const g = S.g; return { ...(dra(EXTRA.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x)), x => x.x) || dra(EXTRA.filter(x => x.h <= g.niva && ok(x.x)), x => x.x) || RESERV), a: g.tur, rubrik: 'Extra hett', het: 1 }; };
+  const dragAvbrott = () => { const g = S.g, k = dra(PLOTSLIGT.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x)), x => x.x) || dra(PLOTSLIGT.filter(x => x.h <= g.niva && ok(x.x)), x => x.x) || RESERV; return { t: 25, ...k, a: g.tur, rubrik: 'Plötsligt' }; };
   const ALLA = { extra: [1, 4, extra], bana: [1, 4, bana], hjul: [2, 3, hjul], stubin: [1, 3, stubin], reflex: [1, 2, reflex], stilla: [3, 3, stilla], avbrott: [1, 2, avbrott], uppdrag: [2, 2, uppdrag] };
   function hand(klar, vilken) {
     const g = S.g; g.forut ??= []; const kan = Object.keys(ALLA).filter(k => ALLA[k][0] <= g.niva && !g.forut.includes(k) && (k !== 'uppdrag' || !g.uppdrag?.pagar));

@@ -75,6 +75,7 @@ export const LOCKELSE = [
   { id: 'vanta', h: 3, slut: '@b har fått vänta. @a, säg ”nu får du” och stanna inte.', namn: 'På gränsen', kort: [
     { x: '@a, rör @bs @genitalB med fingrarna tills andningen ändras. Ta bort handen. Vänta. Titta.' },
     { x: '@a, för @b mot gränsen med fingrar eller mun. Stanna. Vänta tills andningen lugnat sig. Gör om det.', t: 240 },
+    { x: '@a, håll @b precis på gränsen. @b får säga ”snälla”. Först då får @a fortsätta.', t: 360, dold: 1 },
     { x: '@a, för @b nästan ända fram tre gånger och stanna. Den fjärde gången stannar du inte.', t: 480, dold: 1 }] },
   { id: 'be', h: 3, slut: '@b, be en sista gång. @a, svara med hela kroppen.', namn: 'Säg det', kort: [
     { x: '@a, rör @bs @genitalB långsamt. @b säger ”snälla”. @a stannar.' },
@@ -202,6 +203,7 @@ export const LOCKELSE = [
     { x: '@b på mage. @a, varm olja över ländryggen, skinkorna och vägen däremellan. Massera långsamt.' },
     { x: '@a, glidmedel på ett finger. Cirkla runt, runt, tills @b andas ut och lutar sig mot dig. Tryck in lite.', t: 210 },
     { x: '@a, ett finger, helt stilla. @b tar in det i sin egen takt. Den andra handen är upptagen framifrån och rör där det känns bäst.', t: 300, dold: 1 },
+    { x: '@a, två fingrar eller leksak. @b lutar sig mot det. Den andra handen framifrån.', t: 300, dold: 1 },
     { x: 'Ligg på sidan, @a tätt bakom, med kropp eller leksak. @b styr hur djupt. @a rör sig först vid ”nu”. Ta det så djupt ni vill.', t: 540, dold: 1 }] },
   { id: 'smycke', h: 4, tung: 1, stegvis: 1, slut: 'Smycket sitter kvar till sista stund. @a, dra ut det långsamt precis när det händer för @b.', namn: 'Smycket', not: 'Plugg med bred bas. Mycket glidmedel. Ut direkt om det gör ont.', kort: [
     { x: '@a, hämta smycket. Värm det i handen och dra det långsamt längs insidan av @bs lår och mellan skinkorna.' },
@@ -241,31 +243,11 @@ export const LOCKELSE = [
     { x: '@a, viska något rått i @bs öra.' },
     { x: '@a, säg det medan du rör dig i @b.', t: 180 },
     { x: 'Säg det när @b kommer. Sedan kyss mjukt.', t: 300, dold: 1 }] },
-  { id: 'edging2', h: 3, tung: 1, slut: '@a, för @b till gränsen om och om igen. Släpp inte förrän @b ber.', namn: 'Mer på gränsen', kort: [
-    { x: '@a, rör @bs @genitalB långsamt. Stanna varje gång andningen ändras. Vänta. Börja om.' },
-    { x: '@a, för @b nära tre gånger. Varje gång tar du bort handen eller munnen precis innan.', t: 240 },
-    { x: '@a, håll @b precis på gränsen. @b får säga ”snälla”. Först då får @a fortsätta.', t: 360, dold: 1 },
-    { x: 'Ingen mer väntan. @a håller kvar handen på @bs @genitalB tills @b kommer.', t: 480, dold: 1 }] },
-  { id: 'anal2', h: 4, tung: 1, stegvis: 1, slut: '@a tar @b bakifrån, långsamt och djupt.', namn: 'Mer bakvägen', not: 'Mycket glidmedel. Stanna om det gör ont.', kort: [
-    { x: '@a, massera @bs rumpa och området mellan. Glidmedel. Långsamt.' },
-    { x: '@a, ett finger. Cirkla och tryck in lite. @b styr takten.', t: 180 },
-    { x: '@a, två fingrar eller leksak. @b lutar sig mot det. Den andra handen framifrån.', t: 300, dold: 1 },
-    { x: '@a tar @b bakifrån. @b bestämmer hur djupt. @a rör @bs @genitalB framifrån hela tiden.', t: 480, dold: 1 }] },
-  { id: 'rim', h: 3, slut: '@a, använd munnen där bak. Långsamt.', namn: 'Med munnen bak', kort: [
-    { x: '@b på mage. @a, kyss längs ryggen ner till svanskotan. Stanna där.' },
-    { x: '@a, fortsätt. Kyss och låt tungan snudda. Långsamt och mjukt.', t: 150 },
-    { x: '@a, sära försiktigt och använd tungan. @b får stöna i kudden.', t: 240, dold: 1 },
-    { x: 'Tungan där bak och handen framme. Samma takt tills @b skakar.', t: 360, dold: 1 }] },
   { id: 'nastan', h: 4, slut: 'Nästan in. Men inte riktigt.', namn: 'Precis utanför', kort: [
     { x: '@a, pressa @dinA mot @bs @genitalB. Kläderna är kvar. Gnid långsamt fram och tillbaka.' },
     { x: '@a, dra ner @bs underkläder tills ni nuddar hud mot hud. Håll kvar och gnid, men gå inte in.', t: 120 },
     { x: '@a, glid fram och tillbaka precis utanför. @b får dra dig närmare men inte in.', t: 180, dold: 1 },
     { x: 'Precis innan det går in. Stanna där. @b säger ”in” eller ”stanna”.', t: 240, dold: 1 }] },
-  { id: 'edging3', h: 4, tung: 1, slut: '@a, håll @b på gränsen. Ingen kommer än.', namn: 'På gränsen igen', kort: [
-    { x: '@a, ge @b oralsex eller rör @bs @genitalB med fingrarna tills andningen ändras. Ta bort kontakten.' },
-    { x: '@a, för @b nära två gånger, med fingrarna eller munnen. Ta bort varje gång precis innan.', t: 180 },
-    { x: '@a, håll @b precis på kanten med fingrarna på @bs @genitalB. @b får säga ”snälla”. Fortsätt ändå inte.', t: 300, dold: 1 },
-    { x: 'En gång till på gränsen. Sedan får @a bestämma om @b får komma.', t: 360, dold: 1 }] },
   { id: 'tease', h: 3, slut: 'Retas. Inte släppa.', namn: 'Retas', kort: [
     { x: '@a, lägg handen mellan @bs ben, över kläderna. Rör långsamt. Stanna när @b trycker emot.' },
     { x: '@a, @oralB i tio sekunder. Ta bort munnen. Räkna till fem. Gör om.', t: 90 },
