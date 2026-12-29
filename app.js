@@ -211,7 +211,7 @@ function startaNytt(l, a, gammal, scenIdx = -1) {
   const scen = { ...(gammal?.scen || {}) };
   if (scenIdx >= 0 && l.scener?.[scenIdx]) scen[l.id] = scenIdx;
   const s = scenIdx >= 0 && l.scener?.[scenIdx] ? { ...l, ...l.scener[scenIdx], basNamn: l.namn, scen: true } : l;
-  const steg = s.kort.map((k, f) => ({ f })), forspel = gammal ? [] : [{ niva: 2 }, { niva: 2 }, { niva: 3 }, { niva: 3 }]; // redan varma vid byte
+  const steg = s.kort.map((k, f) => ({ f })), forspel = gammal || s.scen ? [] : [{ niva: 2 }, { niva: 2 }, { niva: 3 }, { niva: 3 }]; // redan varma vid byte, och en scen är sitt eget förspel
   S.g = { niva: 2, max: 6, hetta: 0, tur: a, forbud: [], mott: gammal?.mott || {}, fas: {}, mer: {}, trad: null, antal: gammal?.antal || 0, slut: null, forra: '', klad: gammal?.klad || [3, 3], start: gammal?.start || Date.now(), lage: 'nytt', styr: null, scen, nytt: { id: l.id, a, i: 0, plan: [...forspel, ...steg] } };
   spara(); tur();
 }
