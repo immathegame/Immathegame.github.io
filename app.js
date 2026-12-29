@@ -68,7 +68,7 @@ function start() {
   const tillSetup = () => { if (!harNamn) return namn(setup); setup(); };
   const tillRakt = () => { if (!harNamn) return namn(() => safeword(raktPa)); safeword(raktPa); };
   visa(fyll(), h('h1.titel', {}, 'Imma'), h('p', {}, harNamn ? `Välkomna tillbaka, ${S.namn[0]} och ${S.namn[1]}.` : 'Ett spel för två, strax utanför det ni brukar våga.'), fyll(), skuldrad(),
-    knapp('Kom närmare', () => { st.vackLjud(); tillSetup(); }), tomknapp('Rakt på', () => { st.vackLjud(); tillRakt(); }), harNamn && tomknapp('Byt namn', namn), h('div.rad', {}, lank('Egna kort', egna), lank('Inställningar', () => meny()), lank('Favoriter', favoriter)));
+    knapp('Kom närmare', () => { st.vackLjud(); tillSetup(); }), tomknapp('Rakt på', () => { st.vackLjud(); tillRakt(); }), harNamn && tomknapp('Byt namn', () => namn()), h('div.rad', {}, lank('Egna kort', egna), lank('Inställningar', () => meny()), lank('Favoriter', favoriter)));
 }
 function setup() {
   S.intensitet = S.intensitet || 'vanligt';
@@ -160,7 +160,7 @@ function avkladdning() {
   const siffra = h('span', {}, '30');
   const vidare = () => { clearInterval(id); stopp = null; tandningKort(); };
   visa(fyll(), h('h1', {}, 'Ta av allt utom underkläderna.'), h('p.svag', {}, 'Den här skärmen går vidare av sig själv.'), h('p.stor', { style: 'font-size:clamp(56px,17vw,84px);text-align:center' }, siffra), fyll());
-  id = setInterval(() => { if (--kvar <= 0) vidare(); else siffra.textContent = kvar; }, 1000);
+  id = setInterval(() => { if (pausad) return; if (--kvar <= 0) vidare(); else siffra.textContent = kvar; }, 1000);
   stopp = () => clearInterval(id);
 }
 function tandningKort() {
