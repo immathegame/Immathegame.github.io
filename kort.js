@@ -66,12 +66,86 @@ export const LOCKELSE = [
     { min: 5, x: '@b lutar händerna mot spegeln. @a står bakom, går in i @b och stöter så båda ser det. Ingen får blunda.', mf: '@hon lutar händerna mot spegeln. @han står bakom, inne i henne, och stöter så båda ser det. Ingen blundar.', t: 360, dold: 1 },
     { x: 'Framför spegeln. @a, klä av @b långsamt. Båda tittar. Säg vad du ser.', t: 150 },
     { x: '@b lutar sig mot spegeln. @a bakom, inne, och stöter så ni ser det. Ingen blundar.', mf: '@hon lutar sig mot spegeln. @han bakom, inne i henne, och stöter så ni ser det. Ingen blundar.', t: 300 }] },
-  { id: 'roller', h: 2, slut: 'Tillbaka i rollerna. Den som hade övertaget förlorar det nu.', namn: 'Roller', kort: [
-    { x: '@a är vakten. @b är tjuven som just blev påkommen. Ställ @b mot väggen och leta igenom varje ficka.' },
-    { x: 'Vakten har fångat tjuven. @a, håll fast @bs händer mot väggen och kyss halsen tills @b säger: ”Jag erkänner.”', t: 180 },
-    { x: 'Tjuven betalar. @b, ner på knä och ge @a oralsex. @a släpper dig först när @a har kommit.', t: 420, dold: 1 },
-    { x: 'Vakten har fångat tjuven igen. @a, håll @bs händer bakom ryggen och viska vad straffet blir.', t: 120 },
-    { x: 'Tjuven betalar. @b på knä och ger @a oralsex. @a släpper inte förrän @a kommer.', t: 240 }] },
+  { id: 'roller', h: 2, namn: 'Roller', slut: 'Ni lämnar rollerna. Den som hade övertaget förlorar det nu.', kort: [
+    { x: '@a är vakten. @b är tjuven. @a: ”Händerna mot väggen.” @b: ”Jag har inget på mig.”' },
+    { x: '@a letar igenom @bs fickor. Stannar med handen i fickan. @b rör sig inte.', t: 120 },
+    { x: '@a, handen glider från fickan till @bs lår. @b andas ut. @a: ”Du gömmer något.”', t: 180 },
+    { x: '@a trycker @b mot väggen och går in. @b tar emot. @a: ”Nu erkänner du.”', mf: '@han trycker @hon mot väggen och går in. Hon tar emot. Han: ”Nu erkänner du.”', t: 240 },
+    { x: '@b vänder sig om och tar @as handleder. @b: ”Jag lät dig fånga mig.” @a står still.', t: 180 }],
+  scener: [
+    { namn: 'Hotellbaren', roller: ['Främlingen', 'Den andra'], slut: 'Båda visste hela tiden.', kort: [
+      { x: 'Baren är tom. @a: ”Du ser inte ut som någon som bor här.” @b: ”Inte du heller.”' },
+      { x: '@a lägger handen på bardisken bredvid @bs. Ingen rör. @b tar en klunk och tittar bort.', t: 90 },
+      { x: '@a, fingertoppen mot @bs handled. @b drar inte undan. @a: ”Du ljuger om ditt namn.”', t: 120 },
+      { x: '@a drar @b in i hissen. Dörren stängs. @a går in mot spegeln. @b tittar på er båda.', mf: '@han drar @hon in i hissen. Han går in. Hon tittar på er i spegeln.', t: 240 },
+      { x: '@b tar @as nyckelkort ur fickan. @b: ”Jag visste vilken våning du bor på.” @a skrattar.', t: 120 }] },
+    { namn: 'Massören', roller: ['Massören', 'Kunden'], slut: 'Kunden tar över.', kort: [
+      { x: '@b ligger på mage. @a: ”Säg till om det är för hårt.” @b: ”Det är det aldrig.”' },
+      { x: '@a masserar @bs rygg. Händerna stannar vid svankryggen. @b andas långsammare.', t: 120 },
+      { x: '@a, handen glider ner under lakanet. Stannar. @b: ”Fortsätt.”', t: 180 },
+      { x: '@a rör @bs @genitalB under lakanet. @b vänder sig om. @b: ”Nu är det min tur.”', t: 240 },
+      { x: '@b sätter sig över @a. @b styr händerna. @b: ”Du är inte längre massören.”', t: 180 }] },
+    { namn: 'Förhöret', roller: ['Förhöraren', 'Den förhörde'], slut: 'Den förhörde ställer frågorna.', kort: [
+      { x: '@b sitter på stolen. @a: ”Vi har hela natten.” @b: ”Fråga då.”' },
+      { x: '@a går runt stolen. Handen på @bs axel. @b tittar rakt fram.', t: 90 },
+      { x: '@a, handen under @bs haka. Lyft blicken. @a: ”Du döljer något.”', t: 120 },
+      { x: '@a sätter sig gränsle över @b på stolen. Rör @bs @genitalB. @b stönar men svarar inte.', t: 240 },
+      { x: '@b tar @as handled. @b: ”Nu frågar jag dig. Vad vill du egentligen?” @a tystnar.', t: 180 }] },
+    { namn: 'Konstnären', roller: ['Konstnären', 'Modellen'], slut: 'Konstnären får klä av sig.', kort: [
+      { x: '@b står still. @a: ”Rör dig inte.” @b: ”Hur länge?”' },
+      { x: '@a tittar. Går ett varv. @b står kvar med armarna längs sidorna.', t: 120 },
+      { x: '@a, fingertoppen längs @bs axel. @b andas in. @a: ”Så.”', t: 180 },
+      { x: '@a kysser @bs hals. Handen på @bs @genitalB. @b rör sig inte.', t: 240 },
+      { x: '@b tar penseln ur @as hand. @b: ”Nu står du still.” @a klär av sig.', t: 180 }] },
+    { namn: 'Chefen', roller: ['Chefen', 'Konsulten'], slut: 'Konsulten sätter villkoren.', kort: [
+      { x: 'Avtalet ligger på bordet. @a: ”Det här går ut vid midnatt.” @b: ”Då har vi tid.”' },
+      { x: '@a lutar sig över bordet. @b tittar på avtalet, inte på @a.', t: 90 },
+      { x: '@a, handen på @bs lår under bordet. @b rör sig inte. @a: ”Skriv på.”', t: 120 },
+      { x: '@a drar @b upp från stolen. Går in mot väggen. @b tar emot.', mf: '@han drar @hon upp. Han går in mot väggen. Hon tar emot.', t: 240 },
+      { x: '@b tar avtalet och river det. @b: ”Nu förhandlar vi om.” @a nickar.', t: 120 }] },
+    { namn: 'Exet', roller: ['Exet', 'Den andra'], slut: 'Ingen har glömt.', kort: [
+      { x: 'Festen pågår utanför. @a: ”Vi borde inte.” @b: ”Dörren går att låsa.”' },
+      { x: '@a låser. @b står kvar vid dörren. Ingen rör den andra.', t: 90 },
+      { x: '@a, handen på @bs midja. @b lutar sig in. @a: ”Det här är dumt.”', t: 120 },
+      { x: '@a trycker @b mot dörren och går in. @b drar @a närmare.', mf: '@han trycker @hon mot dörren och går in. Hon drar honom närmare.', t: 240 },
+      { x: '@b viskar @as namn. @b: ”Jag har inte glömt hur du låter.” @a stannar.', t: 180 }] },
+    { namn: 'Livvakten', roller: ['Livvakten', 'Den skyddade'], slut: 'Den skyddade ger order.', kort: [
+      { x: '@a står vid dörren. @b: ”Ingen kommer in.” @a: ”Inte ens jag.”' },
+      { x: '@b sitter. @a står. Avståndet är en meter. Ingen rör.', t: 90 },
+      { x: '@b reser sig och lägger handen på @as bröst. @a rör sig inte. @b: ”Du får.”', t: 120 },
+      { x: '@b leder @a till sängen. @b sätter sig över och rider. @a tar emot.', mf: '@hon leder @han till sängen. Hon rider honom. Han tar emot.', t: 240 },
+      { x: '@b tar @as öra. @b: ”Du skyddar mig. Jag bestämmer resten.” @a nickar.', t: 120 }] },
+    { namn: 'Rumsservice', roller: ['Den som serverar', 'Gästen'], slut: 'Den som serverar stannar.', kort: [
+      { x: '@a knackar. Brickan i handen. @b: ”Ställ den där.” @a: ”Något mer?”' },
+      { x: '@a ställer brickan. Står kvar. @b tittar på glaset, inte på @a.', t: 90 },
+      { x: '@b tar @as handled. @b: ”Stanna.” @a sätter ner brickan.', t: 120 },
+      { x: '@b drar @a ner på sängen. @b ger @a oralsex. @a håller i lakanet.', t: 240 },
+      { x: '@a reser sig. @a: ”Jag borde gå.” @b: ”Du beställde inte det här. Jag stannar ändå.”', t: 120 }] },
+    { namn: 'Spionerna', roller: ['Spionen', 'Den andra'], slut: 'Ni byter sida.', kort: [
+      { x: '@a: ”Koden.” @b: ”Du först.” Båda ler.' },
+      { x: '@a går närmare. Handen i fickan. @b tittar på handen, inte på ansiktet.', t: 90 },
+      { x: '@a, handen på @bs midja. @b drar inte undan. @a: ”Du ljuger.”', t: 120 },
+      { x: '@a trycker @b mot väggen och går in. @b viskar en siffra.', mf: '@han trycker @hon mot väggen och går in. Hon viskar en siffra.', t: 240 },
+      { x: '@b tar @as öra. @b: ”Jag jobbar för dig nu.” @a: ”Då jobbar jag för dig.”', t: 180 }] },
+    { namn: 'Grannen', roller: ['Grannen', 'Den andra'], slut: 'Det var aldrig sockret.', kort: [
+      { x: '@b står i dörren. @b: ”Har du socker?” @a: ”Kom in.”' },
+      { x: '@b går in. Dörren stängs. @a hämtar sockret. @b tittar på köket.', t: 90 },
+      { x: '@a räcker sockret. Fingrarna rörs. @b drar inte undan. @a: ”Du behövde inte sockret.”', t: 120 },
+      { x: '@a lyfter @b upp på köksbänken. Går in. @b håller i skåpet.', mf: '@han lyfter @hon upp på bänken. Han går in. Hon håller i skåpet.', t: 240 },
+      { x: '@b tar sockret och ställer tillbaka det. @b: ”Jag kommer tillbaka i morgon.” @a nickar.', t: 120 }] },
+    { namn: 'Kungligheten', roller: ['Kungligheten', 'Tjänaren'], slut: 'Tjänaren har nyckeln.', kort: [
+      { x: '@a sitter. @a: ”Kom närmare.” @b: ”Ja.”' },
+      { x: '@b står framför. @a tittar. @b rör sig inte förrän @a säger till.', t: 90 },
+      { x: '@a, handen på @bs lår. @b andas ut. @a: ”Stanna.”', t: 120 },
+      { x: '@a drar @b ner. @b ger @a oralsex. @a håller i @bs hår.', t: 240 },
+      { x: '@b tar fram en nyckel. @b: ”Rummet är låst. Jag har den enda.” @a tystnar.', t: 120 }] },
+    { namn: 'Vakten', roller: ['Vakten', 'Tjuven'], slut: 'Tjuven blev fast med flit.', kort: [
+      { x: '@a: ”Händerna mot väggen.” @b: ”Jag har inget.”' },
+      { x: '@a letar igenom fickorna. Stannar. @b rör sig inte.', t: 90 },
+      { x: '@a, handen glider till @bs lår. @b andas ut. @a: ”Du gömmer något.”', t: 120 },
+      { x: '@a trycker @b mot väggen och går in. @b tar emot.', mf: '@han trycker @hon mot väggen och går in. Hon tar emot.', t: 240 },
+      { x: '@b vänder sig om. @b: ”Jag lät dig fånga mig.” @a står still.', t: 180 }] }
+  ] },
   { id: 'is', h: 3, slut: 'En sista isbit. Sedan bara hetta.', namn: 'Is och hetta', kort: [
     { x: '@a, låt en isbit smälta längs @bs hals. Följ med tungan.' },
     { x: '@a, isbiten mot @bs bröstvårtor. Sedan mot @bs @genitalB.', t: 120 },
