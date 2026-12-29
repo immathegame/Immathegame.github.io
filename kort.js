@@ -144,13 +144,13 @@ export const LOCKELSE = [
     { x: 'Mittemot varandra. Isär benen. Den som först går över och tar den andra har förlorat. Fortsätt tills någon ger sig.', t: 240 },
     { min: 5, x: '@b rör vid sitt eget kön tills @b kommer. @a sitter nära och får bara titta. Säg vad du ser.', t: 240 },
     { min: 5, x: '@a rör vid sitt eget kön. @b tittar. @a får komma när @a vill. @b får inte hjälpa till.', t: 180 }] },
-  { id: 'grepp', h: 3, slut: 'Håll fast varandra så hårt ni vill. Släpp inte förrän båda skakar.', namn: 'Fast grepp', kort: [
-    { x: '@a, dra @b intill dig med ett ryck. Stanna där. Säg ingenting.', t: 45 },
-    { x: '@a, pressa @b mot väggen och kyss @b som om du har väntat hela kvällen på just det här.', t: 120 },
-    { x: '@a, en hand om @bs handleder, en om höften. Håll fast, kyss hårt och rör @bs @genitalB. Hårdare än ni brukar.', t: 360 },
-    { x: '@a håller i @bs nacke, höfter och handleder, går in i @b och stöter. Släpp inte taget.', mf: '@han håller i @hennes nacke, höfter och handleder, är inne i henne och stöter. Han släpper inte taget.', t: 480, dold: 1 },
-    { x: '@a, en hand i nacken, en mellan benen. Håll fast. Rör hårt. Släpp inte.', t: 180 },
-    { x: '@a håller @b nere och går in. Stöt tills båda skakar. Släpp inte taget.', mf: '@han håller @hon nere och går in. Han stöter tills båda skakar. Han släpper inte taget.', t: 300 }] },
+  { id: 'grepp', h: 3, slut: 'Håll fast. Runka, pulla eller stöt hårt. Släpp inte förrän båda skakar.', namn: 'Fast grepp', kort: [
+    { x: '@a, dra @b intill dig med ett ryck. En hand i nacken, en om handleden. Håll kvar. Säg ingenting.', t: 45 },
+    { x: '@a, pressa @b mot väggen. Handen om handlederna ovanför huvudet. Kyss hårt. Den andra handen ner mellan benen, utanpå.', t: 120 },
+    { x: '@a, en hand om @bs handleder, en om nacken. Håll fast. Den fria handen runkar eller pullar @bs @genitalB, hårt.', t: 240 },
+    { x: '@a håller @b nere med en hand i nacken eller om handlederna. Går in och stöter hårt. Släpp inte taget.', mf: '@han håller @hon nere, handen i nacken eller om handlederna. Han är inne i henne och stöter hårt. Han släpper inte taget.', t: 360, dold: 1 },
+    { x: '@a, en hand i nacken, en mellan benen. Håll fast. Runka eller pulla @bs @genitalB hårt. Släpp inte.', t: 180 },
+    { x: '@a håller @b nere och går in. Stöt hårt tills båda skakar. Släpp inte taget.', mf: '@han håller @hon nere och går in. Han stöter hårt tills båda skakar. Han släpper inte taget.', t: 300 }] },
   { id: 'leksak', h: 3, slut: 'Leksaken på högsta. @b bestämmer inget, @a bestämmer allt, ända till slutet. Låt den sitta kvar tills @b skakar.', namn: 'Leksaker', kort: [
     { x: '@a, hämta en leksak. Låt @b känna den mot halsen och magen. Sedan mot @bs @genitalB.' },
     { x: '@a, håll leksaken mot @bs @genitalB. Ta bort den varje gång @b spänner sig. Sätt tillbaka den direkt.', t: 150 },
