@@ -5,46 +5,46 @@ const HJUL = {
   hur: { 1: ['alldeles för långsamt', 'med slutna ögon', 'som om det är förbjudet'], 2: ['utan händer', 'från fel håll först', 'tills det hörs'], 4: ['tills det inte går att ligga still', 'och stanna precis innan', 'medan du säger vad som kommer sen'], 5: ['tills rösten bryts', 'utan att be om lov', 'så hårt ni båda vill', 'tills du kommer', 'djupare'] } };
 const STUBIN = [null,
   'Håll den andras blick i fem sekunder. Skicka vidare.',
-  'Lägg din hand på den andras lår. Skicka vidare.',
+  'Lägg handen mellan den andras ben, utanpå kläderna, och tryck till. Skicka vidare.',
   'Kyss den andras hals. Skicka vidare.',
-  'Låt din hand glida in under den andras kläder. Skicka vidare.',
-  'Viska vad du vill göra med den andre. Skicka vidare.',
-  'Gör det du just viskade. Skicka vidare.'];
+  'Stick in handen under kläderna och lägg den på könet. Rör långsamt. Skicka vidare.',
+  'Ge den andre oralsex så länge du har mobilen. Skicka vidare.',
+  'Den som har mobilen är inne i den andra och stöter långsamt. Skicka vidare.'];
 const PLOTSLIGT = [
   { h: 1, x: 'Släck alla lampor utom en.' }, { h: 1, x: 'Flytta er så nära att ni delar luft.' }, { h: 1, x: 'Sätt på en låt ni borde ha haft sex till.' },
   { h: 2, x: 'Frys. Stanna exakt där ni är.', t: 20 }, { h: 2, x: '@b väljer ett plagg. @a tar av sig det.' }, { h: 2, x: 'Inga ord förrän nästa kort är klart. Bara andning och stön.', tyst: 1 },
   { h: 3, x: 'Av med ett plagg. Båda. Nu.' }, { h: 3, x: 'Byt rum. Lämna kvar något av det ni har på er.' }, { h: 3, x: '@b blundar tills nästa kort är klart.' },
-  { h: 4, x: 'Allt som är kvar av kläder ska av. Trettio sekunder.' }, { h: 4, x: '@as händer lämnar inte @bs kropp förrän nästa kort är klart.' },
-  { h: 5, x: 'Byt plats. Den som var underst tar över och styr.' }, { h: 5, x: 'Sluta. Rör er inte. Titta bara. Sära på benen.' }, { h: 6, x: 'Stanna exakt där ni är. Tjugo sekunder. Sedan djupare och hårdare. Ingen broms.' }];
+  { h: 4, min: 4, max: 4, x: 'Underkläderna är kvar. Dra ner dem en bit, men gå inte in.' }, { h: 4, x: '@as händer lämnar inte @bs kropp förrän nästa kort är klart.' },
+  { h: 5, x: 'Byt plats. Den som var underst tar över och styr.' }, { h: 5, x: 'Sluta. Rör er inte. Titta bara. Sära på benen.' }, { h: 6, x: 'Stanna exakt där ni är. Är ni inne i varandra, stanna kvar inne. Tjugo sekunder. Sedan stöt djupare och hårdare.' }];
 const EXTRA = [
   { h: 1, x: '@a, viska i @bs öra: ”Om en timme har du inget på dig, och då tar jag god tid på mig. Jag ska slicka dig tills du skakar.”' },
-  { h: 2, x: '@b mot väggen, händerna över huvudet. @a, låt händerna gå över hela framsidan, utanpå kläderna. Tryck till mellan benen.', t: 90 },
+  { h: 2, x: '@b mot väggen, händerna över huvudet. @a, låt händerna gå över hela framsidan, utanpå kläderna. Tryck till mot könet, utanpå kläderna.', t: 90 },
   { h: 2, x: '@a, ställ dig bakom @b och låt händerna gå från magen och nedåt. Stanna en centimeter ovanför byxkanten. Viska vad du vill göra sen.', t: 75 },
-  { h: 3, x: 'Gå till fönstret, bakom fördragna gardiner. @b lutar händerna mot fönsterbrädan. @a står tätt bakom, kysser nacken och låter handen gå fram och ner mellan benen.', t: 150 },
-  { h: 3, x: '@b får inte använda händerna. @a använder bara händerna och munnen. @b får bara be om mer.', t: 150 },
-  { h: 4, x: '@b lutar sig över bordskanten. @a står på knä bakom och använder munnen. Sprid benen.', t: 180 },
-  { h: 4, x: '@a, rör @b mellan benen och stanna var tionde sekund. ”Snälla, mer” är ordet som får dig att fortsätta.', t: 180 },
-  { h: 5, x: 'Upp på kanten av sängen. @a står framför och drar @b ända ut mot sig. Håll i höfterna.', t: 240 },
-  { h: 5, x: '@b lägger armarna på ryggen. @a använder munnen tills @bs ben skakar. Slicka inte upp dig förrän det är över.', t: 270 },
+  { h: 3, x: 'Gå till fönstret, bakom fördragna gardiner. @b lutar händerna mot fönsterbrädan. @a står tätt bakom, kysser nacken och lägger handen på @bs @genitalB och rör långsamt.', t: 150 },
+  { h: 3, x: '@b får inte använda händerna. @a ger @b oralsex och rör @bs @genitalB med fingrarna. @b får bara säga ”mer”.', t: 150 },
+  { h: 4, min: 4, max: 4, x: 'Dra ner @bs underkläder. @b lutar sig över bordskanten och särar på benen. @a på knä bakom, tungan på @bs @genitalB. Gå inte in.', t: 180 },
+  { h: 4, x: '@a rör @bs @genitalB med handen och stannar var tionde sekund. @b säger ”snälla, mer”. Då fortsätter @a.', t: 180 },
+  { h: 5, x: '@b på sängkanten, benen isär. @a drar @b ut mot sig, går in och stöter. Håll i höfterna.', t: 240 },
+  { h: 5, x: '@b, armarna på ryggen. @a ger @b oralsex tills @b kommer. Ta inte bort munnen förrän det är över.', t: 270 },
   { h: 6, x: 'Tre ställningar på fem minuter: @a överst, @b överst, sedan bakifrån. Ingen paus mellan bytena. Stön högt.', t: 300 },
-  { h: 6, x: '@a, håll fast @b i höfterna och ta @b hårdare än ni brukar. ”Mjukare” gäller direkt. Säg ”min” när du tar i.', t: 300 },
-  { h: 5, x: '@a, håll i @bs hår och dra @b närmare. Säg något rått i örat.', t: 120 },
-  { h: 6, x: '@a, kom medan du är kvar mot @b eller i @b. Säg det högt när det händer.', t: 180 },
+  { h: 6, x: '@a är inne i @b, håller i höfterna och stöter hårdare än ni brukar. ”Mjukare” gäller direkt. Säg ”min” när du stöter till.', t: 300 },
+  { h: 5, x: '@a håller i @bs hår, drar @b närmare och viskar: ”Jag vill känna när du kommer.”', t: 120 },
+  { h: 6, x: '@a är inne i @b. Kom där, och säg högt: ”Jag kommer.”', t: 180 },
   { h: 4, x: 'Byt vem som styr. Den som inte styrde tar över helt nästa kort.' },
   { h: 3, x: 'En av er får inte använda händerna nästa kort. Bara munnen och kroppen.' },
   { h: 5, x: 'Stanna helt. Titta på varandra i 30 sekunder. Ingen rör någon.' },
   { h: 4, x: 'Ni får bara använda munnen i två minuter. Sedan fortsätter ni som vanligt.' },
-  { h: 2, x: 'Viska något ni inte brukar säga. Bara en gång.' },
-  { h: 3, x: 'Gör om det senaste kortet, men långsammare.' },
+  { h: 2, x: '@a viskar: ”Jag har varit kåt på dig hela dagen.” Bara en gång.' },
+  { h: 3, x: 'Gör om exakt det ni just gjorde, samma ställe på kroppen, men hälften så fort.' },
   { h: 4, x: 'Den som styr får bestämma ställning nästa kort.' }];
-const UPPDRAG = ['Lägg handen på @bs lår och låt den ligga kvar.', 'Kyss @bs nacke. En enda gång.', 'Håll kvar @bs blick tre sekunder för länge.', 'Dra fingrarna genom @bs hår.', 'Flytta dig så nära att era ben rör vid varandra.', 'Bit @b i örat.', 'Stryk med tummen över @bs läppar.', 'Viska ”jag vill känna när du kommer” i @bs öra.', 'Lägg handen mellan @bs ben och stanna där.'];
+const UPPDRAG = ['Dra handen från @bs knä upp mellan benen. Låt handflatan ligga mot könet, utanpå kläderna.', 'Kyss @bs nacke. En enda gång.', 'Håll kvar @bs blick tre sekunder för länge.', 'Dra fingrarna genom @bs hår.', 'Flytta dig så nära att era ben rör vid varandra.', 'Bit @b i örat.', 'Stryk med tummen över @bs läppar.', 'Viska ”jag vill känna när du kommer” i @bs öra.', 'Lägg handen på @bs kön, utanpå kläderna, och låt den ligga kvar utan att säga något.'];
 // Banor: stegen byts av sig själva så att händerna är fria.
 const BANA = [null,
   { namn: 'Utan att röra', steg: [['Titta på varandras läppar.', 15], ['Luta er närmare.', 15], ['Närmare. Nudda inte.', 20], ['En enda kyss. Kort.', 15]] },
   { namn: 'Smygvägen', steg: [['@a, kyss halsen.', 20], ['Tillbaka upp till örat.', 20], ['@b, din tur. Lägre.', 25], ['Munnar. Nu.', 30]] },
   { namn: 'Nedför', steg: [['@a börjar vid nyckelbenet.', 25], ['Ner till magen.', 25], ['Ner till låren. Bara runt om.', 30], ['Byt. @b tar samma väg.', 45]] },
-  { namn: 'Händerna fulla', steg: [['@a, bara fingertopparna.', 30], ['Hela handen.', 30], ['Snabbare.', 30], ['Helt stilla.', 12], ['Börja om. Lägg till munnen.', 60]] },
-  { namn: 'Upp och ner', steg: [['@a, munnen. Långsamt.', 45], ['Snabbare.', 35], ['Stanna. Titta upp.', 12], ['@b, handen bakom @as huvud. Visa takten.', 50], ['Byt plats. Direkt.', 60]] },
+  { namn: 'Händerna fulla', steg: [['@a, bara fingertopparna på @bs @genitalB. Långsamma cirklar.', 30], ['Hela handen på @bs @genitalB. Samma ställe.', 30], ['Snabbare, hela handen, fortfarande på @bs @genitalB.', 30], ['Helt stilla. Handen ligger kvar på @bs @genitalB.', 12], ['Börja om, och lägg till munnen: @oralB. Handen stannar kvar.', 60]] },
+  { namn: 'Upp och ner', steg: [['@a, @oralB. Långsamt, hela tiden.', 45], ['Snabbare. Munnen stannar på @bs @genitalB.', 35], ['Stanna. Titta upp. Munnen en centimeter ifrån @bs @genitalB.', 12], ['@b, lägg handen bakom @as huvud och styr hur djupt och fort.', 50], ['Byt plats. @b, @oralA. @a styr takten med handen i håret.', 60]] },
   { namn: 'Utan nåd', steg: [['@a är inne i @b. Långsamma stötar, så djupt det går, sedan nästan ut.', 45], ['@a, sakta ner tills ni nästan ligger stilla. Stanna kvar inne.', 20], ['@a, hårdare och snabbare stötar. @b håller i @a.', 45], ['Helt stilla. @a är kvar djupt inne i @b. Ingen rör sig.', 15], ['Samma djupa stötar igen. Ännu hårdare.', 45], ['@a slutar inte stöta förrän en av er kommer.', 75]] }];
 
 export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump, dra, st, kort, timer, spara, satt, pausad, forlorar, ok, plagg }) {
@@ -103,12 +103,13 @@ export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump,
     if (sjalv) return plotsligt(b.namn, start, 2200);
     visa(fyll(), h('p.svag', {}, 'Sekvens'), h('h1.small', {}, b.namn), h('p', {}, 'Lägg mobilen där ni ser den. Den byter av sig själv, så ni har händerna fria.'), fyll(), knapp('Starta', start), lank('Nej, inte nu', klar));
   }
-  function extra(klar) { const g = S.g, k = dra(EXTRA.filter(x => x.h <= g.niva + 1 && x.h >= g.niva - 1 && ok(x.x)), x => x.x) || dra(EXTRA.filter(x => x.h <= g.niva + 1 && ok(x.x)), x => x.x) || RESERV; plotsligt('Extra hett', () => kort({ ...k, a: g.tur, rubrik: 'Extra hett' }, { oppet: true, glod: true, klar: () => { g.hetta = Math.min(100, g.hetta + 20); klar(); }, passa: klar })); }
-  function avbrott(klar) { const g = S.g, k = dra(PLOTSLIGT.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x)), x => x.x) || dra(PLOTSLIGT.filter(x => x.h <= g.niva && ok(x.x)), x => x.x) || RESERV, t = fmt(k.x, g.tur); if (k.tyst) g.tyst = 1; const gjort = () => { plagg(k.x, g.tur); klar(); }; plotsligt('Plötsligt', () => k.t ? timer({ t: k.t }, t, gjort) : (visa(fyll(), h('h1', {}, t), fyll(), knapp('Klart', gjort), tomknapp('Nej', klar)))); }
+  const valj = (lista, over) => dra(lista.filter(x => x.h <= S.g.niva + over && x.h >= S.g.niva - 1 && !(x.min > S.g.niva) && !(x.max < S.g.niva) && ok(x.x)), x => x.x) || dra(lista.filter(x => x.h <= S.g.niva + over && !(x.min > S.g.niva) && !(x.max < S.g.niva) && ok(x.x)), x => x.x) || RESERV;
+  function extra(klar) { const g = S.g, k = valj(EXTRA, 1); plotsligt('Extra hett', () => kort({ ...k, a: g.tur, rubrik: 'Extra hett' }, { oppet: true, glod: true, klar: () => { g.hetta = Math.min(100, g.hetta + 20); klar(); }, passa: klar })); }
+  function avbrott(klar) { const g = S.g, k = valj(PLOTSLIGT, 0), t = fmt(k.x, g.tur); if (k.tyst) g.tyst = 1; const gjort = () => { plagg(k.x, g.tur); klar(); }; plotsligt('Plötsligt', () => k.t ? timer({ t: k.t }, t, gjort) : (visa(fyll(), h('h1', {}, t), fyll(), knapp('Klart', gjort), tomknapp('Nej', klar)))); }
 
   // Till det självgående läget: kort som inte kräver att någon trycker.
-  const dragExtra = () => { const g = S.g; return { ...(dra(EXTRA.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x)), x => x.x) || dra(EXTRA.filter(x => x.h <= g.niva && ok(x.x)), x => x.x) || RESERV), a: g.tur, rubrik: 'Extra hett', het: 1 }; };
-  const dragAvbrott = () => { const g = S.g, k = dra(PLOTSLIGT.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x)), x => x.x) || dra(PLOTSLIGT.filter(x => x.h <= g.niva && ok(x.x)), x => x.x) || RESERV; return { t: 25, ...k, a: g.tur, rubrik: 'Plötsligt' }; };
+  const dragExtra = () => { const g = S.g; return { ...valj(EXTRA, 0), a: g.tur, rubrik: 'Extra hett', het: 1 }; };
+  const dragAvbrott = () => { const g = S.g, k = valj(PLOTSLIGT, 0); return { t: 25, ...k, a: g.tur, rubrik: 'Plötsligt' }; };
   const ALLA = { extra: [1, 4, extra], bana: [1, 4, bana], hjul: [2, 3, hjul], stubin: [1, 3, stubin], reflex: [1, 2, reflex], avbrott: [1, 2, avbrott], uppdrag: [2, 2, uppdrag] };
   function hand(klar, vilken) {
     const g = S.g; g.forut ??= []; const kan = Object.keys(ALLA).filter(k => ALLA[k][0] <= g.niva && !g.forut.includes(k) && (k !== 'uppdrag' || !g.uppdrag?.pagar));

@@ -3,8 +3,8 @@
 // Krav: a2 = @a har minst 2. Efteråt: b-1 = ett plagg mindre, b=0 = naken.
 export const PLAGG = ['Påklädd', 'Lättklädd', 'Underkläder', 'Naken'];
 export const REGLER = [
-  ['@a, ta tag i @bs kläder', 'b2', ''], ['Tryck er mot varandra med alla kläder', 'a3 b3', ''], ['En snabbis med kläderna på', 'a2 b2', ''],
-  ['@a, klä långsamt av @b', 'b1', 'b=0'], ['@a är vakten. @b är tjuven', 'b2', ''], ['@b, låt händerna gå över din egen kropp', 'b2', ''],
+  ['@a, ta tag i @bs kläder', 'b2', ''], ['Tryck er mot varandra med alla kläder', 'a3 b3', ''], ['En snabbis med kläderna på', 'a1 b1', ''],
+  ['@a, klä långsamt av @b', 'b1', 'b=1'], ['@a är vakten. @b är tjuven', 'b2', ''], ['@b, låt händerna gå över din egen kropp', 'b2', ''],
   ['@a, låt handen gå under @bs kläder', 'b1', ''], ['@b får tio sekunders försprång', 'b2', 'b-1'], ['@a, sätt dig gränsle över @b med kläderna på', 'a2 b2', ''],
   ['Bara underkläderna kvar.', 'a1 b1', 'a=1 b=1'], ['Inget emellan längre.', '', 'a=0 b=0'],
   ['@b, ta tag i @as krage', 'a3', ''], ['@b, dra upp tröjan bak', 'b3', ''], ['@b, dra upp @as tröja', 'a3', ''], ['@b, kyss insidan av @as lår, utanpå', 'a3', ''],

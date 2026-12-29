@@ -161,12 +161,23 @@ const fortsatt = () => S.g.slut ? final() : tur();
 const har = () => { const g = S.g; return g.klad ??= g.naken || g.niva > 4 ? [0, 0] : g.niva === 4 ? [1, 1] : [3, 3]; };
 const ok = (x, a = S.g.tur) => passar(x, a, har()) && textOk(x, S.kinks);
 const RESERV = { x: 'Kyss varandra tills tiden är ute.', t: 45 };
-const goren = (niva, a = S.g.tur) => { for (let n = niva; n > 0; n--) { const k = dra(GOR[n].filter(k => ok(k.x, a)), k => k.x); if (k) return k; } return RESERV; };
+const goren = (niva, a = S.g.tur) => { for (let n = niva; n > 0; n--) { const k = dra(GOR[n].filter(k => !(k.max < niva) && !(k.min > niva) && ok(k.x, a)), k => k.x); if (k) return k; } return RESERV; };
 const plagg = (x, a) => { efter(x, a, har()); spara(); };
 // Hett börjar på steg 2, Kokande på steg 3 och Utan broms på det hetaste steget.
 const golv = l => l.stegvis ? 0 : Math.min(l.kort.length - 1, [0, 0, 0, 0, l.h < 4 ? 1 : 0, 2, 3][S.g.niva]);
-function stegFor(l, a = S.g.tur) { const g = S.g; let f = Math.max(g.fas[l.id] || 0, golv(l)); while (l.kort[f] && !ok(l.kort[f].x, a)) f++; return f; }
-const kan = (l, extra = 0, a = S.g.tur) => { const g = S.g, f = stegFor(l, a); return kinkOk(l) && g.mott[l.id] !== 'sen' && f < l.kort.length && (f <= golv(l) || Math.min(6, l.h + f) <= Math.min(6, g.niva + extra)) && !(l.stegvis && g.niva > 5 && !g.fas[l.id]); };
+function stegFor(l, a = S.g.tur) {
+  const g = S.g;
+  let f = Math.max(g.fas[l.id] || 0, golv(l));
+  while (l.kort[f] && l.kort[f].max < g.niva) f++;
+  if (l.kort[f] && l.kort[f].min > g.niva) return f;
+  while (l.kort[f] && !ok(l.kort[f].x, a)) f++;
+  return f;
+}
+const kan = (l, extra = 0, a = S.g.tur) => {
+  const g = S.g, f = stegFor(l, a), k = l.kort[f];
+  if (!k || k.min > g.niva + extra || k.max < g.niva) return false;
+  return kinkOk(l) && g.mott[l.id] !== 'sen' && ((f > 0 && f <= golv(l)) || Math.min(6, l.h + f) <= Math.min(6, g.niva + extra)) && !(l.stegvis && g.niva > 5 && !g.fas[l.id]);
+};
 function lockKort(extra = 0) {
   const g = S.g, t = amne(g.trad); if (t && Math.random() < .45 && kan(t, 1) && kinkOk(t)) return { ...lockSteg(t, g.tur), rubrik: `${t.namn}, igen` };
   const k = dra(LOCKELSE.filter(l => kan(l, extra) && kinkOk(l)).flatMap(l => l.tung ? [l, l, l] : [l]), l => 'l' + l.id + stegFor(l)); return k && lockSteg(k, g.tur);
