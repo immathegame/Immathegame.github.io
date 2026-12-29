@@ -26,7 +26,7 @@ const knapp = (t, f, k = '') => h('button.knapp' + k, { onclick: f }, t), tomkna
 const fyll = () => h('div.fyll'), slump = a => a[Math.random() * a.length | 0], blanda = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 let stopp = null; // städar en pågående timer
 function visa(...barn) { stopp?.(); stopp = null; st.tyst(); scen.replaceChildren(h('div.in', {}, ...barn)); scen.scrollTop = 0; topp(); }
-function topp() { const g = S.g; $('topp').hidden = !g; st.niva(g ? g.niva : 1); st.varme(g ? Math.min(1, g.hetta / 100) * .75 + g.niva / 24 : .1); if (g) $('niva').textContent = g.slut ? (g.slut.i < g.slut.steg.length ? 'Finalen' : 'Efteråt') : g.nytt ? nyttRubrik() : NIVA[g.niva].namn; }
+function topp() { const g = S.g; $('topp').hidden = !g; st.niva(g ? g.niva : 1); st.varme(g ? Math.min(1, g.hetta / 100) * .75 + g.niva / 24 : .1); if (g) $('niva').textContent = g.slut ? (g.slut.i < g.slut.steg.length ? 'Finalen' : 'Eftervård') : g.nytt ? nyttRubrik() : NIVA[g.niva].namn; }
 const gen = n => /[sxz]$/i.test(n) ? n : n + 's';
 const fmt = (t, a) => {
   const kon = S.kon || [null, null];
@@ -320,7 +320,7 @@ function brutet(f) {
 }
 /* Den som förlorar får veta exakt vad som händer, och det händer nu. */
 function forlorar(i, rad, klar) {
-  const g = S.g; if (!sjalv() && g.niva > 1 && !g.brev && S.brev.length < 4 && Math.random() < .4) return brev(i, rad, klar);
+  const g = S.g; if (!sjalv() && g.niva > 1 && !g.brev && S.brev.length < 8 && Math.random() < .4) return brev(i, rad, klar);
   const k = dra(FORLUST.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x, i)), x => x.x) || dra(FORLUST.filter(x => x.h <= g.niva && ok(x.x, i)), x => x.x) || RESERV, text = fmt(k.x, i), gjort = () => { plagg(k.x, i); klar(); }; st.klang(); spara();
   if (sjalv()) return rull({ ...k, a: i, rubrik: rad }, { klar, passa: klar });
   visa(fyll(), h('p', {}, rad), h('h1', {}, text), fyll(), k.t ? knapp('Nu', () => timer(k, text, gjort)) : knapp('Klart', gjort), h('div.rad', {}, tomknapp('Nej', klar), tomknapp('Något annat', () => forlorar(i, rad, klar))));
@@ -328,7 +328,7 @@ function forlorar(i, rad, klar) {
 /* Skuldebrev: något konkret som ska hända inom en månad. */
 const datum = t => new Date(t).toLocaleDateString('sv-SE', { day: 'numeric', month: 'long' });
 function brev(i, rad, klar) {
-  const g = S.g; g.brev = 1; const k = dra(BREV.filter(b => b.h <= g.niva && textOk(b.x, S.kinks) && !S.brev.some(x => x.k === b.x)), b => b.x); if (!k) return klar(); const till = Date.now() + 30 * 864e5, text = fmt(k.x, i); let t = 0; st.klang(); spara();
+  const g = S.g; g.brev = 1; g.brevVem = [...new Set([...(g.brevVem || []), i])]; const k = dra(BREV.filter(b => b.h <= g.niva && textOk(b.x, S.kinks) && !S.brev.some(x => x.k === b.x)), b => b.x); if (!k) return klar(); const till = Date.now() + 30 * 864e5, text = fmt(k.x, i); let t = 0; st.klang(); spara();
   const skriv = () => { clearTimeout(t); S.brev.push({ k: k.x, text, vem: S.namn[i], till }); st.klang(); spara(); visa(fyll(), h('h1', {}, 'Underskrivet.'), h('p', {}, `Ni hittar skulden på första sidan. ${S.namn[1 - i]} kan driva in den när som helst före ${datum(till)}.`), fyll(), knapp('Fortsätt', klar)); };
   const slapp = () => { clearTimeout(t); b.classList.remove('nere'); }, b = h('button.knapp.sigill', { onpointerdown: e => { b.setPointerCapture(e.pointerId); b.classList.add('nere'); st.slag(); t = setTimeout(skriv, 1200); }, onpointerup: slapp, onpointercancel: slapp, oncontextmenu: e => e.preventDefault(), onclick: e => { if (e.detail === 0) skriv(); } }, `${S.namn[i]}, håll in för att skriva under`);
   visa(rad && h('p.svag', {}, rad), h('h2', {}, `Skuldebrev. Betalas senast ${datum(till)}.`), fyll(), h('p.stor', { style: 'font-size:clamp(28px,8.2vw,38px);line-height:1.14' }, text), fyll(), b, h('div.rad', {}, tomknapp('Nej', klar), tomknapp('Något annat', () => brev(i, rad, klar)))); stopp = () => clearTimeout(t);
@@ -553,10 +553,12 @@ function final() {
   if (k === 'skuld') return vidare(); // från en äldre version
   if (k.lock) k.lock = amne(k.lock.id); sjalv() && k.t && (g.slut.i || g.nytt) ? rull(k, { klar: vidare, passa: vidare }) : kort(k, { klar: vidare, passa: vidare });
 }
-function efterat(i = 0, lista = [...EFTERAT, ...EFTERVARD.map(e => e.x)]) {
+// Tre kort räcker: ligg kvar, något för kroppen, och en sak att ta med sig.
+function efterat(i = 0, lista = [EFTERAT[0], slump([EFTERAT[1], EFTERAT[2], EFTERVARD[4].x]), slump([EFTERAT[3], EFTERVARD[2].x])]) {
   topp(); st.niva(1); st.varme(.15);
   if (i < lista.length) { visa(fyll(), h('h1', {}, lista[i]), fyll(), knapp(i < lista.length - 1 ? 'Nästa' : 'Klart', () => efterat(i + 1, lista))); st.niva(1); st.varme(.15); return; }
-  if (!S.g.brev && S.brev.length < 4 && S.g.antal > 5) return brev(Math.random() * 2 | 0, 'Innan ni somnar', () => efterat(i, lista));
+  // Varsin skuld innan ni somnar, för den som inte redan skrivit under en i kväll.
+  const utan = blanda([0, 1]).find(v => !(S.g.brevVem || []).includes(v)); if (utan !== undefined && S.brev.length < 8 && S.g.antal > 5) return brev(utan, S.g.brevVem?.length ? `Och nu ${S.namn[utan]}` : 'Innan ni somnar', () => efterat(i, lista));
   const g = S.g, ids = Object.keys(g.mott).filter(id => g.mott[id] === 'ja' && typeof S.minne[id] === 'string'), min = Math.max(1, Math.round((Date.now() - g.start) / 60000));
   visa(h('h1', {}, ids.length ? 'Det här vågade ni ikväll' : 'Det var er kväll'), h('p.svag', {}, `${g.antal} kort${min < 600 ? ` på ${min} ${min === 1 ? 'minut' : 'minuter'}` : ''}.`), ids.length ? h('ul.lista', {}, ids.map(id => h('li', {}, h('h2', {}, S.minne[id])))) : null, fyll(), knapp('God natt', () => { minns(); S.g = null; spara(); start(); })); st.niva(1); st.varme(.15);
 }
