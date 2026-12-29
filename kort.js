@@ -612,21 +612,28 @@ export const TIPS = {
   rorliga: ['Lägg en kudde under höften.', 'Lägg er på sidan, tätt ihop.', 'Sätt er upp, ansikte mot ansikte.', 'Flytta er till sängkanten.', 'Den som är under hamnar överst.', 'Upp på knä, båda två.', 'Ställ er upp, med en rygg mot väggen.', 'Vänd er åt samma håll, tätt bakom varandra.', 'Dra upp knäna och kom närmare.', 'Byt ände på sängen.', 'Den som ligger ner lyfter höften.', 'Ner på golvet en stund.'],
   lugna: ['Sakta ner till hälften.', 'Möt blicken och håll kvar den.', 'Andas ut långsamt, samtidigt.', 'Stanna helt stilla i tio sekunder.', 'Säg ”mer” eller ”lagom”.', 'Kyss det ställe som är närmast.', 'Lägg en fri hand på den andras hjärta.', 'Lite långsammare än ni vill.'] };
 
-// Andrum: korta pauser där man visar uppskattning. Replikerna är färdiga. h = lägsta nivå.
-export const ANDRUM = [
-  { h: 2, x: 'Stanna upp. @a, säg: ”Jag har längtat efter det här.”' },
-  { h: 2, x: '@a, håll om @b. Säg: ”Du är så fin när du ler så där.”' },
-  { h: 2, x: 'Panna mot panna. Tre djupa andetag tillsammans.' },
-  { h: 2, x: '@a, ta @bs hand. Säg: ”Tack för att du vågar med mig.”' },
-  { h: 3, x: '@a, viska: ”Jag älskar hur du känns.”' },
-  { h: 3, x: 'Stanna. @a, titta på @b och säg: ”Det är du som gör mig så här.”' },
-  { h: 3, x: '@a, stryk @b över kinden. Säg: ”Ingen får mig att känna så här utom du.”' },
-  { h: 3, x: 'Ligg stilla, tätt ihop. Känn varandras hjärtslag.' },
-  { h: 4, x: '@a, säg: ”Du är så otroligt vacker just nu.” Kyss sedan @b, långsamt.' },
-  { h: 4, x: 'Sakta ner. @a, viska: ”Jag vill inte vara någon annanstans.”' },
-  { h: 4, x: '@a, säg: ”Du gör det så bra.” En gång till, närmare örat.' },
-  { h: 4, x: '@b, säg till @a vad som var skönast nyss: händerna, munnen eller orden.' },
-  { h: 4, x: 'Andas. Titta på varandra. @a, säg: ”Jag litar på dig.”' },
-  { h: 5, x: '@a, håll om @b hårt. Säg: ”Jag har dig.”' },
-  { h: 5, x: 'Stanna en stund. @a, säg: ”Jag kommer att tänka på det här i flera dagar.”' },
-  { h: 5, x: '@a, kyss @bs panna. Säg: ”Är det bra?” Vänta på svaret.' }];
+// Pauser. typ avgör när de passar: frack kommer bara direkt efter att den andra gjort något, och då säger @a det till den.
+// drick och rum kräver att någon reser sig, se kräver ögon. De hoppas över när någon är bunden eller har ögonbindel.
+export const PAUSER = [
+  { typ: 'drick', h: 4, x: 'Hämta något att dricka. Den som går gör det utan att klä på sig.', t: 60 },
+  { typ: 'drick', h: 1, x: 'Drick ur samma glas. @a håller i det åt @b.', t: 60 },
+  { typ: 'drick', h: 1, x: 'En klunk kallt vatten, @a. Kyss sedan @bs hals medan läpparna är kalla.', t: 60 },
+  { typ: 'drick', h: 2, x: 'Hämta en isbit. Skicka den mellan er med en kyss tills den är borta.', t: 75 },
+  { typ: 'retas', h: 1, x: 'Ingen får röra den andra förrän jag säger till.', t: 40 },
+  { typ: 'retas', h: 2, x: 'Ligg bredvid varandra. Nära. Händerna för er själva.', t: 40 },
+  { typ: 'retas', h: 2, x: 'Läpparna nästan ihop. Ingen kyss förrän jag säger till.', t: 30 },
+  { typ: 'retas', h: 1, x: 'Rör inte varandra. Den som gör det först får hämta vatten.', t: 45 },
+  { typ: 'se', h: 1, x: '@a, luta dig tillbaka och titta på @b. Ta god tid på dig.', t: 30 },
+  { typ: 'se', h: 3, x: '@b, sträck på dig. Långsamt. Du vet att @a tittar.', t: 25 },
+  { typ: 'se', h: 2, x: '@a, peka på det du inte kan sluta titta på.', t: 20 },
+  { typ: 'kann', h: 3, x: 'Ligg stilla. Känn varandras hjärtslag tills de har lugnat sig.', t: 40 },
+  { typ: 'kann', h: 2, x: '@a, blås svalt längs @bs nacke och rygg.', t: 25 },
+  { typ: 'rum', h: 1, x: 'Byt låt. @b väljer.', t: 40 },
+  { typ: 'rum', h: 1, x: 'Släck en lampa till.', t: 25 },
+  { typ: 'rum', h: 3, x: 'Öppna fönstret på glänt. Kryp ihop när det blir kallt.', t: 50 },
+  { typ: 'frack', h: 3, x: '@a, säg till @b: ”Jag är inte klar med dig.”', t: 20 },
+  { typ: 'frack', h: 3, x: '@a, säg till @b: ”Gör om det där sen.”', t: 20 },
+  { typ: 'frack', h: 4, x: '@a, säg till @b: ”Det där borde du ha betalt för.”', t: 20 },
+  { typ: 'frack', h: 3, x: '@a, säg till @b: ”Vem lärde dig det?”', t: 20 },
+  { typ: 'frack', h: 4, x: '@a, säg till @b: ”Akta dig. Jag kan vänja mig vid det där.”', t: 20 },
+  { typ: 'frack', h: 3, x: '@a, säg till @b: ”Du visste precis vad du gjorde.”', t: 20 }];
