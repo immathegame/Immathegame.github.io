@@ -58,6 +58,7 @@ const textAv = (k, a) => fmt(raktPar() && k.mf ? k.mf : k.x, a);
 function dra(pool, id) { if (!pool.length) return null; const m = Math.min(...pool.map(k => S.n[id(k)] || 0)), v = slump(pool.filter(k => (S.n[id(k)] || 0) === m)); S.n[id(v)] = m + 1; return v; }
 
 /* ---------- Start ---------- */
+const lage = (namnet, vad, f, k = '') => h('button.knapp.lage' + k, { onclick: () => { st.vackLjud(); f(); } }, h('b', {}, namnet), h('span', {}, vad));
 function start() {
   if (!S.ok) return visa(fyll(), h('h1.titel', {}, 'Imma'), h('p', {}, 'Ett spel för två, strax utanför det ni brukar våga.'), fyll(),
     h('p.svag.liten', {}, 'Ni är båda över 18 och vill det här. Strax väljer ni ett ord som stoppar allt.'),
@@ -68,7 +69,10 @@ function start() {
   const tillSetup = () => { if (!harNamn) return namn(setup); setup(); };
   const tillRakt = () => { if (!harNamn) return namn(() => safeword(raktPa)); safeword(raktPa); };
   visa(fyll(), h('h1.titel', {}, 'Imma'), h('p', {}, harNamn ? `Välkomna tillbaka, ${S.namn[0]} och ${S.namn[1]}.` : 'Ett spel för två, strax utanför det ni brukar våga.'), fyll(), skuldrad(),
-    knapp('Kom närmare', () => { st.vackLjud(); tillSetup(); }), tomknapp('Rakt på', () => { st.vackLjud(); tillRakt(); }), tomknapp('Testa något nytt', () => { st.vackLjud(); harNamn ? safeword(nagotNytt) : namn(() => safeword(nagotNytt)); }), harNamn && tomknapp('Byt namn', () => namn()), h('div.rad', {}, lank('Egna kort', egna), lank('Inställningar', () => meny()), lank('Favoriter', favoriter)));
+    lage('Kom närmare', 'Från första ordet till utan broms. Ungefär en timme.', () => tillSetup()),
+    lage('Rakt på', 'Hett från start, och korten rullar själva. Runt 40 minuter.', () => tillRakt(), '.tom'),
+    lage('Testa något nytt', 'En lottad sak, från förspel till avslut. Runt 30 minuter.', () => harNamn ? safeword(nagotNytt) : namn(() => safeword(nagotNytt)), '.tom'),
+    h('div.lankar', {}, harNamn && lank('Byt namn', () => namn()), lank('Egna kort', egna), lank('Inställningar', () => meny()), lank('Favoriter', favoriter)));
 }
 function setup() {
   S.intensitet = S.intensitet || 'vanligt';
