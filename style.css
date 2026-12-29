@@ -129,3 +129,4 @@ h1.small { font-size: clamp(54px, 16.5vw, 82px); line-height: .98; }
 .skuld { border-top: 1px solid var(--kant); padding: 18px 0 6px; display: flex; flex-direction: column; gap: 12px; }
 .tre.fyra { flex-wrap: wrap; border-radius: 30px; }
 .tre.fyra button { flex: 1 0 50%; }
+.tips { position: relative; font: italic 400 27px/1.15 Newsreader, serif; color: #ffc9ae; min-height: 2.3em; }

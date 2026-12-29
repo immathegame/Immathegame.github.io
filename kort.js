@@ -602,3 +602,8 @@ export const BREV = [
   { h: 4, x: 'Madrass på vardagsrumsgolvet, levande ljus, telefonerna i ett annat rum. @a gör allt, två gånger.' },
   { h: 5, x: 'En kväll på knä. @a tar emot @b så, stannar så, och reser sig först när @b är helt nöjd.' },
   { h: 5, x: '@a har butt pluggen i sig under en hel middag. Bara @b vet. Resten händer så fort ni har stängt dörren.' }];
+
+// Tips som dyker upp av sig själva i Testa något nytt. Lugna används när någon är bunden eller behöver ta det försiktigt.
+export const TIPS = {
+  rorliga: ['Lägg en kudde under höften.', 'Lägg er på sidan, tätt ihop.', 'Sätt er upp, ansikte mot ansikte.', 'Flytta er till sängkanten.', 'Den som är under hamnar överst.', 'Upp på knä, båda två.', 'Ställ er upp, med en rygg mot väggen.', 'Vänd er åt samma håll, tätt bakom varandra.', 'Dra upp knäna och kom närmare.', 'Byt ände på sängen.', 'Den som ligger ner lyfter höften.', 'Ner på golvet en stund.'],
+  lugna: ['Sakta ner till hälften.', 'Möt blicken och håll kvar den.', 'Andas ut långsamt, samtidigt.', 'Stanna helt stilla i tio sekunder.', 'Säg ”mer” eller ”lagom”.', 'Kyss det ställe som är närmast.', 'Lägg en fri hand på den andras hjärta.', 'Lite långsammare än ni vill.'] };

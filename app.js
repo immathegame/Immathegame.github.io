@@ -1,4 +1,4 @@
-import { NIVA, LOCKELSE, SANNING, SAMTAL, OPPEN, GOR, DUELL, FORBUD, MAKT, FORLUST, BREV, FINAL, EFTERAT, FRAGOR, EFTERVARD } from './kort.js';
+import { NIVA, LOCKELSE, SANNING, SAMTAL, OPPEN, GOR, DUELL, FORBUD, MAKT, FORLUST, BREV, FINAL, EFTERAT, FRAGOR, EFTERVARD, TIPS } from './kort.js';
 import * as st from './stamning.js';
 import { PLAGG, passar, efter } from './klader.js';
 import { amneOk, textOk } from './val.js';
@@ -185,27 +185,35 @@ function startaNytt(l, a, gammal) {
   spara(); tur();
 }
 const nyttRubrik = () => { const n = S.g.nytt, p = n.plan[n.i]; return p?.niva === 2 ? 'Förspel' : p?.niva === 3 ? 'Uppvärmning' : amne(n.id)?.namn || ''; };
+const LUGNA = ['bunden', 'utstrackt', 'bindel', 'blind', 'choke', 'titta', 'smisk', 'straff', 'uppvisad', 'freeuse'];
+const tipsFor = l => blanda(l.stegvis || LUGNA.includes(l.id) ? TIPS.lugna : TIPS.rorliga).slice(0, 2);
 function nyttSteg() {
   const g = S.g, n = g.nytt, l = amne(n.id), p = n.plan[n.i], nasta = () => { n.i++; g.antal++; spara(); nyttSteg(); };
   if (!l) { g.nytt = null; return tur(); }
   if (!p) { // avslutet
-    const slut = () => { g.niva = 6; g.slut = { steg: [{ x: l.slut, mf: l.mf, a: n.a, t: 300, dold: 1, rubrik: l.namn, not: l.not, lock: l }], i: 0 }; spara(); final(); };
+    const slut = () => { g.niva = 6; g.slut = { steg: [{ x: l.slut, mf: l.mf, a: n.a, t: 300, dold: 1, rubrik: l.namn, not: l.not, lock: l, tips: tipsFor(l) }], i: 0 }; spara(); final(); };
     g.niva = 6; return avMed(0, l.slut, slut);
   }
   if (p.niva) {
     g.niva = p.niva; g.tur = n.i % 2 ? 1 - n.a : n.a; const kvarPa = x => { const k = [...har()]; efter(x, g.tur, k); return k.join() === har().join(); };
     const k = dra(GOR[p.niva].filter(k => ok(k.x) && kvarPa(k.x)), k => k.x) || goren(p.niva); // kläderna sparas till ämnet
-    return kort({ ...k, t: k.t && Math.min(k.t, 75), a: g.tur }, { klar: nasta, passa: nasta });
+    const kk = { ...k, t: Math.min(k.t || 45, 75), a: g.tur }, o = { klar: nasta, passa: nasta }; return n.i && S.val.auto ? rull(kk, o) : kort(kk, o); // bara första kortet blottas för hand
   }
   g.tur = n.a; const k = l.kort[p.f], sist = p.f === l.kort.length - 1; g.niva = p.f === 0 ? 3 : sist ? 6 : p.f === 1 ? 4 : 5;
   if (!ok(k.x, n.a)) { n.i++; spara(); return nyttSteg(); }
-  const kor = () => { const kk = { ...k, a: n.a, lock: l, rubrik: `${l.namn}, steg ${p.f + 1} av ${l.kort.length}`, not: l.not }, o = { klar: nasta, passa: nyttNej }; p.f && k.t && sjalv() ? rull(kk, o) : kort(kk, o); };
+  const kor = () => { const kk = { ...k, a: n.a, lock: l, rubrik: `${l.namn}, steg ${p.f + 1} av ${l.kort.length}`, not: l.not }, o = { klar: nasta, passa: nyttNej };
+    if (!p.f || !S.val.auto) return kort(kk, o);
+    // Mitt i ett av stegen byter ni roller, om kortet går att vända på.
+    n.byt ??= 1 + (Math.random() * (l.kort.length - 1) | 0); kk.tips = tipsFor(l);
+    if (n.byt === p.f && !l.stegvis && ok(k.x, 1 - n.a) && textAv(k, n.a) !== textAv(k, 1 - n.a)) kk.byt = 1;
+    rull(kk, o); };
   p.f === 0 ? kor() : avMed(sist ? 0 : 1, k.x, kor);
 }
 // Klär av lagom mycket före nästa steg, om steget går att göra så.
 function avMed(tak, x, sen) {
   const g = S.g, k = har(), ny = k.map(v => Math.min(v, tak)); if (Math.max(...k) <= tak || !passar(x, g.nytt.a, ny)) return sen();
-  visa(fyll(), h('h1', {}, tak ? 'Av med allt utom underkläderna.' : 'Av med det sista.'), S.ord && h('p.svag', {}, `Ordet är ”${S.ord}”.`), fyll(), knapp('Kom', () => { g.klad = ny; spara(); sen(); }));
+  visa(fyll(), h('h1', {}, tak ? 'Av med allt utom underkläderna.' : 'Av med det sista.'), S.ord && h('p.svag', {}, `Ordet är ”${S.ord}”.`), fyll(), knapp('Kom', () => vidare()));
+  let kvar = 20; const id = setInterval(() => { if (!pausad && S.val.auto && --kvar <= 0) vidare(); }, 1000), vidare = () => { clearInterval(id); stopp = null; g.klad = ny; spara(); sen(); }; stopp = () => clearInterval(id); // går vidare av sig själv
 }
 function nyttNej() {
   const g = S.g, n = g.nytt, l = amne(n.id);
@@ -422,19 +430,22 @@ function rulla() {
   g.forra = ''; rull(valjKort());
 }
 function rull(k, o = {}) {
-  const g = S.g, text = k.sagt ? `”${k.x.replace(/”/g, '’')}”` : textAv(k, k.a); let kvar = speltid(k), sist = performance.now(), slag = 0, tryck = sist, las, lever = true;
+  const g = S.g, text = k.sagt ? `”${k.x.replace(/”/g, '’')}”` : textAv(k, k.a); let kvar = k.kvar || speltid(k), sist = performance.now(), slag = 0, tryck = sist, las, lever = true;
   const slut = () => { tagit(k); o.klar ? o.klar() : klarMedKort(); }, nej = () => { if (k.lock) g.mott[k.lock.id] = 'sen'; if (o.passa) return o.passa(); g.tur = 1 - g.tur; tur(); };
   const mer = () => { const nu = performance.now(); if (nu - tryck < 1200) return; tryck = nu; st.slag();
     if (k.lock) villMer(k);
     if (k.lock && !o.klar) { tagit(k); if (kan(k.lock, 1, k.a)) { g.hetta = Math.min(100, g.hetta + 8); g.antal++; spara(); return rull({ ...lockSteg(k.lock, k.a), rubrik: 'Mer' }); } }
     kvar += 60000; mer0 += 60000; svar.textContent = 'Mer då.'; svar.animate([{ opacity: 0 }, { opacity: 1, offset: .2 }, { opacity: 0 }], 2600); spara(); };
   const svar = h('span.svar', { 'aria-live': 'polite' }), hj = h('span.puls', { 'aria-hidden': 'true' }), hel = kvar, matare = h('b'), rad = k.dold ? h('span.svag.liten', {}, HEMLIG) : null; let mer0 = 0;
-  const yta = h('button.yta' + (k.het ? '.het' : '') + (text.length > 125 ? '.lang' : ''), { onclick: mer }, hj, k.rubrik && h('span.svag', {}, k.rubrik), h('span.text', {}, text), k.not && h('span.svag.liten', {}, fmt(k.not, k.a)), rad, svar);
+  const tips = k.tips ? h('span.tips', { 'aria-live': 'polite' }) : null, full = kvar; let nrTips = 0;
+  const yta = h('button.yta' + (k.het ? '.het' : '') + (text.length > 125 ? '.lang' : ''), { onclick: mer }, hj, k.rubrik && h('span.svag', {}, k.rubrik), h('span.text', {}, text), k.not && h('span.svag.liten', {}, fmt(k.not, k.a)), tips, rad, svar);
   const vand = !ok(k.x, 1 - k.a) ? null : k.lock || (/@a/.test(k.x) && /@b/.test(k.x)) ? tomknapp('Tvärtom', () => rull({ ...k, a: 1 - k.a }, o)) : null;
   visa(k.dold ? null : h('div.prickar', { 'aria-hidden': 'true' }, h('i', {}, matare)), yta, g.forbud.length ? h('p.svag.liten', {}, g.forbud.map(f => fmt(f.x, f.a)).join('. ') + '.') : null, h('div.rad', {}, tomknapp('Nej', nej), vand, tomknapp('Vidare', slut)));
   st.vibrera([40, 60, 40]); if (st.val.rost) st.las(text); spara();
   const id = setInterval(() => { const nu = performance.now(); if (pausad) { sist = nu; return; } kvar -= nu - sist; sist = nu; matare.style.transform = `scaleX(${1 - Math.max(0, kvar) / (hel + mer0)})`; if (rad) rad.textContent = kvar < SNART ? 'Snart.' : HEMLIG;
     if (nu > slag) { slag = nu + 1150 - g.niva * 60; st.slag(); hj.animate([{ transform: 'scale(1)', opacity: .5 }, { transform: 'scale(1.16)', opacity: .95 }, { transform: 'scale(1)', opacity: .5 }], { duration: 520, easing: 'ease-out' }); }
+    if (k.byt && kvar < full * .5) { st.klang(); return rull({ ...k, a: 1 - k.a, byt: 0, tips: null, kvar: Math.max(kvar, 45000), rubrik: 'Byt roller' }, o); }
+    if (tips && nrTips < k.tips.length && kvar < full * (k.byt ? .8 : [.7, .35][nrTips])) { tips.textContent = k.tips[nrTips++]; tips.animate([{ opacity: 0, filter: 'blur(10px)' }, { opacity: 1, filter: 'none' }], 700); st.klang(); if (st.val.rost) st.las(tips.textContent); }
     if (kvar <= 0) { st.klang(); slut(); } }, 100);
   navigator.wakeLock?.request('screen').then(l => { if (lever) las = l; else l.release(); }).catch(() => {});
   stopp = () => { lever = false; clearInterval(id); las?.release().catch(() => {}); };
@@ -507,7 +518,7 @@ function final() {
   const g = S.g, k = g.slut.steg[g.slut.i], vidare = () => { g.slut.i++; spara(); final(); };
   if (!k) return efterat();
   if (k === 'skuld') return vidare(); // från en äldre version
-  if (k.lock) k.lock = amne(k.lock.id); sjalv() && k.t && g.slut.i ? rull(k, { klar: vidare, passa: vidare }) : kort(k, { klar: vidare, passa: vidare });
+  if (k.lock) k.lock = amne(k.lock.id); sjalv() && k.t && (g.slut.i || g.nytt) ? rull(k, { klar: vidare, passa: vidare }) : kort(k, { klar: vidare, passa: vidare });
 }
 function efterat(i = 0, lista = [...EFTERAT, ...EFTERVARD.map(e => e.x)]) {
   topp(); st.niva(1); st.varme(.15);
