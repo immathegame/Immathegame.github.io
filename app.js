@@ -168,18 +168,30 @@ function avkladdning() {
 }
 /* ---------- Testa något nytt: ett ämne lottas och får en hel kväll, från förspel till avslut ---------- */
 const VARDAG = ['berom', 'olja', 'dusch', 'uppassad', 'service', 'tease']; // för vanliga för att vara nya
+const HELA = { bakvag: 'analsex, i små steg hela vägen' }; // där frågan i Sanning bara nämner början
+const PRICKAR = [[], [4], [0, 8], [0, 4, 8], [0, 2, 6, 8], [0, 2, 4, 6, 8], [0, 2, 3, 5, 6, 8]];
+const tarning = () => { const e = h('span.tarning', { role: 'img' }, ...Array.from({ length: 9 }, () => h('i'))); e.visa = n => { [...e.children].forEach((x, i) => x.classList.toggle('pa', PRICKAR[n].includes(i))); e.setAttribute('aria-label', `Tärningen visar ${n}`); }; return e; };
 function nagotNytt(byt) {
   const gammal = byt === true && S.g?.nytt ? S.g : null, forra = gammal?.nytt.id, mojliga = LOCKELSE.filter(l => kinkOk(l) && textOk(l.slut, S.kinks) && !S.inteNytt[l.id] && !VARDAG.includes(l.id) && l.id !== forra && gammal?.mott[l.id] !== 'sen' && (!gammal || l.kort.filter(k => passar(k.x, 0, gammal.klad)).length > 1));
   const pool = mojliga.filter(l => typeof S.minne[l.id] !== 'string'), alla = pool.length ? pool : mojliga;
   if (!alla.length) return visa(fyll(), h('h1', {}, 'Det finns inget kvar att lotta.'), h('p', {}, 'Ni har valt bort allt. Kryssa i något på startskärmen, eller ta tillbaka det ni sagt nej till.'), fyll(), knapp('Ta tillbaka allt', () => { S.inteNytt = {}; spara(); nagotNytt(byt); }), tomknapp('Tillbaka', () => { S.g = null; spara(); start(); }));
   const l = dra(alla, x => 'ny' + x.id); let a = Math.random() * 2 | 0, i = 0;
   const namnet = h('h1.small', {}, slump(alla).namn), under = h('div.in', { style: 'display:flex;flex-direction:column;gap:12px', hidden: true });
-  const vad = OPPEN.find(o => o[2] === l.id)?.[1], leder = h('button.bricka', { onclick: () => { a = 1 - a; rita(); } });
-  const forsta = h('p', {}), rita = () => { leder.replaceChildren(`${S.namn[a]} leder. `, h('em', {}, 'Tryck för att byta')); forsta.textContent = `Så här börjar det: ${textAv(l.kort[0], a)}`; };
+  const vad = HELA[l.id] || OPPEN.find(o => o[2] === l.id)?.[1], leder = h('button.bricka', { onclick: () => { a = 1 - a; rita(); } });
+  const forsta = h('p', {}), rita = () => { leder.replaceChildren(`${S.namn[a]} leder. `, h('em', {}, 'Byt')); forsta.textContent = `Så här börjar det: ${textAv(l.kort[0], a)}`; };
   rita();
-  under.append(...[vad && h('p.stor', { style: 'font-size:26px;line-height:1.15' }, vad[0].toUpperCase() + vad.slice(1) + '.'), forsta, l.not && h('p.svag.liten', {}, fmt(l.not, a)), leder,
+  // Varsin tärning, högst leder. Lika slår om av sig självt.
+  const t = [tarning(), tarning()], bord = h('div.bord', { hidden: true }, ...t.map((x, j) => h('div', {}, x, h('span', {}, S.namn[j])))); let slar = 0;
+  const kasta = h('button.bricka.kasta', { onclick: () => {
+    clearInterval(slar); let v = 0, slut = [1, 1]; do slut = slut.map(() => 1 + (Math.random() * 6 | 0)); while (slut[0] === slut[1]);
+    kasta.disabled = true; namnet.hidden = true; bord.hidden = false; bord.classList.add('rullar'); t.forEach(x => x.parentNode.classList.remove('vann'));
+    slar = setInterval(() => { if (pausad) return; if (++v < 13) { t.forEach(x => x.visa(1 + (Math.random() * 6 | 0))); st.vibrera(8); return; }
+      if (v === 13) { bord.classList.remove('rullar'); t.forEach((x, j) => x.visa(slut[j])); a = slut[0] > slut[1] ? 0 : 1; t[a].parentNode.classList.add('vann'); rita(); st.klang(); }
+      if (v > 42) { clearInterval(slar); bord.hidden = true; namnet.hidden = false; kasta.disabled = false; } }, 85); stopp = () => clearInterval(slar);
+  } }, 'Kasta tärning');
+  under.append(...[vad && h('p.stor', { style: 'font-size:26px;line-height:1.15' }, vad[0].toUpperCase() + vad.slice(1) + '.'), forsta, l.not && h('p.svag.liten', {}, fmt(l.not, a)), h('div.rad.ledrad', {}, leder, kasta),
     knapp('Vi provar', () => startaNytt(l, a, gammal)), h('div.rad', {}, tomknapp('Lotta om', () => nagotNytt(byt)), tomknapp('Aldrig den', () => { S.inteNytt[l.id] = 1; spara(); nagotNytt(byt); }))].filter(Boolean));
-  visa(h('p.svag', {}, pool.length ? 'Något ni inte har provat här' : 'Ni har provat allt. Då tar vi om något'), fyll(), namnet, fyll(), under);
+  visa(h('p.svag', {}, pool.length ? 'Något ni inte har provat här' : 'Ni har provat allt. Då tar vi om något'), fyll(), namnet, bord, fyll(), under);
   const id = setInterval(() => { if (pausad) return; if (++i < 16) { namnet.textContent = slump(alla).namn; return; } clearInterval(id); namnet.textContent = l.namn; under.hidden = false; st.klang(); }, 90); stopp = () => clearInterval(id);
 }
 function startaNytt(l, a, gammal) {
