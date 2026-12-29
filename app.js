@@ -220,10 +220,12 @@ function startaNytt(l, a, gammal, scenIdx = -1) {
 const nyttRubrik = () => { const n = S.g.nytt, p = n.plan[n.i]; return p?.niva === 2 ? 'Förspel' : p?.niva === 3 ? 'Uppvärmning' : scenFor(amne(n.id))?.namn || ''; };
 const LUGNA = ['bunden', 'utstrackt', 'bindel', 'blind', 'titta', 'smisk', 'straff', 'uppvisad', 'freeuse', 'tron', 'mycket', 'halsband'];
 const tipsFor = l => blanda(l.stegvis || LUGNA.includes(l.id) ? TIPS.lugna : TIPS.rorliga).slice(0, 2);
-// Fortsätt bara med ett ämne ur grundspelet, från nästa steg till avslut. Valet görs på kortet och gäller när kortet är klart.
-const sparbar = (k, o) => k.lock && !o.klar && !S.g.nytt && !S.g.slut;
+// Lek ett ämne ur grundspelet fullt ut, från nästa steg till sista, och kom sedan tillbaka till spelet. Gäller när kortet är klart.
+// Steg där någon kommer hoppas över, eftersom kvällen fortsätter efteråt.
+const kvarAv = (l, fran) => l.kort.map((k, f) => ({ k, f })).filter(({ k, f }) => f >= fran && (l.scener || ![k.x, k.mf, k.fm].some(x => x && tidigast(x) > 5))).map(({ f }) => ({ f }));
+const sparbar = (k, o) => k.lock && !o.klar && !S.g.nytt && !S.g.slut && kvarAv(k.lock, k.lock.kort.findIndex(x => x.x === k.x) + 1).length > 0;
 function sparKnapp(k) {
-  const text = () => S.g.spar?.id === k.lock.id ? 'Vi stannar vid det här. Ångra' : 'Fortsätt bara med det här';
+  const text = () => S.g.spar?.id === k.lock.id ? 'Ni leker den här fullt ut. Ångra' : 'Lek den här fullt ut';
   const b = lank(text(), () => { const g = S.g; g.spar = g.spar?.id === k.lock.id ? null : { id: k.lock.id, a: k.a }; spara(); b.textContent = text(); });
   return b;
 }
@@ -231,18 +233,24 @@ function sparKnapp(k) {
 function lamnaSpar() {
   const g = S.g; g.niva = Math.min(g.niva, Math.max(g.nytt.spar, Math.max(...har()) < 2 ? 4 : 1)); g.senast = g.nytt.id; g.nytt = null; g.hetta = Math.min(g.hetta, 50); g.nyss = null; spara(); tur();
 }
-const utKnapp = () => S.g.nytt?.spar && !S.g.slut ? lank('Tillbaka till hela kvällen', lamnaSpar) : null;
+// Fantasin är lekt. Går tillbaka av sig själv, så att ingen behöver trycka.
+function sparKlar(l) {
+  const g = S.g; g.fas[l.id] = l.kort.length; g.mott[l.id] = 'ja'; spara();
+  visa(fyll(), h('p.svag', {}, l.namn), h('h1', {}, 'Hela vägen.'), h('p', {}, 'Nu är ni tillbaka i spelet, med alla kort igen.'), fyll(), knapp('Tillbaka till spelet', lamnaSpar), tomknapp('Avsluta kvällen med det här', () => { g.nytt.avsluta = 1; g.forbud = []; spara(); nyttSteg(); }));
+  let kvar = 20; const id = setInterval(() => { if (!pausad && S.val.auto && --kvar <= 0) lamnaSpar(); }, 1000); stopp = () => clearInterval(id);
+}
+const utKnapp = () => S.g.nytt?.spar && !S.g.slut ? lank('Tillbaka till spelet', lamnaSpar) : null;
 function startaSpar() {
   const g = S.g, { id, a } = g.spar, l = scenFor(amne(id)), fran = g.fas[id] || 0; g.spar = null;
-  const kvar = l.kort.map((k, f) => ({ f, sent: [k.x, k.mf, k.fm].some(x => x && tidigast(x) > 5) })).filter(x => x.f >= fran);
-  const utan = l.stegvis || l.scener ? kvar : kvar.filter(x => !x.sent), plan = (utan.length ? utan : kvar.slice(-1)).map(({ f }) => ({ f })); // ingen kommer före avslutet
+  const plan = kvarAv(l, fran); if (!plan.length) return tur();
   const varm = g.niva < 3 ? [{ niva: 3 }, { niva: 3 }] : []; // hinn bli varma först
-  g.nytt = { id, a, i: 0, plan: [...varm, ...plan], spar: g.niva }; g.forbud = []; g.uppdrag = null; g.nyss = null; g.andrum = 0; spara(); nyttSteg();
+  g.nytt = { id, a, i: 0, plan: [...varm, ...plan], spar: g.niva }; g.nyss = null; g.andrum = 0; spara(); nyttSteg();
 }
 function nyttSteg() {
   const g = S.g, n = g.nytt, l = scenFor(amne(n.id)), p = n.plan[n.i], nasta = () => { n.i++; g.antal++; spara(); if (S.val.auto && !l.scen && p.f && p.f % 2 === 0 && n.plan[n.i]) { g.tur = n.i % 4 > 1 ? 1 - n.a : n.a; return andrum(nyttSteg, true); } nyttSteg(); }; // andrum efter vartannat steg
   if (!l) { g.nytt = null; return tur(); }
   if (!p) { // avslutet
+    if (n.spar && !n.avsluta) return sparKlar(l);
     // En scen slutar med avslöjandet, och sedan ett riktigt avslut.
     if (l.scen) { g.niva = 6; const sista = { ...goren(6, n.a), a: n.a, rubrik: `${l.namn}. Avslutet`, tips: blanda(TIPS.rorliga).slice(0, 2) }; sista.t = Math.max(sista.t || 0, 240); g.slut = { steg: [{ x: l.slut, mf: l.mf, fm: l.fm, a: n.a, t: 15, rubrik: l.namn }, sista], i: 0 }; spara(); return final(); }
     const slut = () => { g.niva = 6; g.slut = { steg: [{ x: l.slut, mf: l.mf, fm: l.fm, a: n.a, t: 300, dold: 1, rubrik: l.namn, not: l.not, lock: l, tips: tipsFor(l) }], i: 0 }; spara(); final(); };
@@ -274,7 +282,7 @@ function avMed(tak, x, sen) {
 function nyttNej() {
   const g = S.g, n = g.nytt, l = amne(n.id);
   const tillbaka = () => { g.mott[n.id] = 'sen'; lamnaSpar(); };
-  visa(fyll(), h('h1', {}, 'Inte det. Vad vill ni då?'), fyll(), !l.stegvis && n.i < n.plan.length - 1 && knapp('Hoppa över det här steget', () => { n.i++; spara(); nyttSteg(); }), n.spar ? tomknapp('Tillbaka till kvällen', tillbaka) : tomknapp('Testa något annat', () => { g.mott[n.id] = 'sen'; spara(); nagotNytt(true); }), tomknapp('Avsluta mjukt', () => { g.slut = { steg: [], i: 0 }; spara(); final(); }), lank('Tillbaka till steget', nyttSteg));
+  visa(fyll(), h('h1', {}, 'Inte det. Vad vill ni då?'), fyll(), !l.stegvis && n.i < n.plan.length - 1 && knapp('Hoppa över det här steget', () => { n.i++; spara(); nyttSteg(); }), n.spar ? tomknapp('Tillbaka till spelet', tillbaka) : tomknapp('Testa något annat', () => { g.mott[n.id] = 'sen'; spara(); nagotNytt(true); }), tomknapp('Avsluta mjukt', () => { g.slut = { steg: [], i: 0 }; spara(); final(); }), lank('Tillbaka till steget', nyttSteg));
 }
 function tandningKort() {
   const g = S.g;
@@ -482,10 +490,10 @@ function kort(k, o = {}) {
     const vand = !k.lock.scen && ok(k.x, 1 - k.a) && textAv(k, k.a) !== textAv(k, 1 - k.a);
     const mer = a => { villMer(k); if (kan(k.lock, 1, a)) { g.hetta = Math.min(100, g.hetta + 12); g.antal++; spara(); return kort(lockSteg(k.lock, a)); }
       const till = { ...k, a, t: MER / 1000, dold: 0 }, slut = () => { plagg(k.x, a); klarMedKort(); }; timer(till, textAv(till, a), slut); };
-    const mera = kan(k.lock, 1, k.a);
-    visa(fyll(), h('p.svag', {}, k.lock.namn), h('h1', {}, 'Vill ni ha mer?'), h('p', {}, mera ? 'Mer tar er ett steg längre. Något annat blandar alla kort igen.' : 'Mer ger er tre minuter till. Något annat blandar alla kort igen.'), fyll(),
-      knapp('Mer', () => mer(k.a)), tomknapp('Något annat', () => klarMedKort()),
-      h('div.lankar', {}, vand && lank('Mer, men byt roller', () => mer(1 - k.a)), lank('Bara det här ikväll', () => { g.spar = { id: k.lock.id, a: k.a }; klarMedKort(); })));
+    const fullt = sparbar(k, o), mera = kan(k.lock, 1, k.a) ? 'Bara ett steg till' : 'Tre minuter till';
+    visa(fyll(), h('p.svag', {}, k.lock.namn), h('h1', {}, 'Vill ni ha mer?'), fullt && h('p', {}, 'Lek den fullt ut, steg för steg. Sedan är ni tillbaka i spelet.'), fyll(),
+      fullt ? knapp('Lek den här fullt ut', () => { g.spar = { id: k.lock.id, a: k.a }; klarMedKort(); }) : knapp(mera, () => mer(k.a)), tomknapp('Vidare', () => klarMedKort()),
+      h('div.lankar', {}, fullt && lank(mera, () => mer(k.a)), vand && lank(`${mera}, byt roller`, () => mer(1 - k.a))));
   };
   const passa = () => { g.nyss = null; g.spar = null; if (k.lock) g.mott[k.lock.id] = 'sen'; if (o.passa) return o.passa(); g.tur = 1 - g.tur; tur(); };
   const ruta = h('div.kort.dolt' + (text.length > 125 ? '.lang' : '') + (o.glod ? '.het' : ''), {}, k.rubrik && h('p.svag', {}, k.rubrik), h('p.text', { tabIndex: -1 }, text), k.not && h('p.svag.liten', {}, fmt(k.not, k.a)));
