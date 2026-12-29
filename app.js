@@ -96,7 +96,6 @@ function setup() {
     { id: 'freeuse', namn: 'Tillgänglig' },
     { id: 'breeding', namn: 'Inuti' },
     { id: 'hair', namn: 'Håret' },
-    { id: 'choke', namn: 'Halsen' },
     { id: 'peg', namn: 'Leksaken in' },
     { id: 'penetration', namn: 'Precis utanför' }
   ];
@@ -189,7 +188,7 @@ function startaNytt(l, a, gammal) {
   spara(); tur();
 }
 const nyttRubrik = () => { const n = S.g.nytt, p = n.plan[n.i]; return p?.niva === 2 ? 'Förspel' : p?.niva === 3 ? 'Uppvärmning' : amne(n.id)?.namn || ''; };
-const LUGNA = ['bunden', 'utstrackt', 'bindel', 'blind', 'choke', 'titta', 'smisk', 'straff', 'uppvisad', 'freeuse'];
+const LUGNA = ['bunden', 'utstrackt', 'bindel', 'blind', 'titta', 'smisk', 'straff', 'uppvisad', 'freeuse'];
 const tipsFor = l => blanda(l.stegvis || LUGNA.includes(l.id) ? TIPS.lugna : TIPS.rorliga).slice(0, 2);
 function nyttSteg() {
   const g = S.g, n = g.nytt, l = amne(n.id), p = n.plan[n.i], nasta = () => { n.i++; g.antal++; spara(); nyttSteg(); };

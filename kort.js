@@ -128,9 +128,7 @@ export const LOCKELSE = [
     { x: '@b är bunden. @a ger @b oralsex, långsamt och med pauser, tills @b säger: ”Snälla, låt mig komma.” Fortsätt tills @b kommer, eller vänta en stund till.', t: 480, dold: 1 },
     { x: '@bs händer är bundna. @a ger @b oralsex långsamt. @b kan inte skynda på dig.', t: 180 },
     { x: '@b är bunden. @a går in i @b och bestämmer takten. @b får bara stöna.', mf: '@hon är bunden. @han går in i henne och bestämmer takten. Hon får bara stöna.', t: 300 },
-    { x: 'Vill ni byta? Om ja: nu binder @b @as händer. @a kan inte styra takten. @b ger oralsex eller går in. Om nej: stanna som det är.', mf: 'Vill ni byta? Om ja: nu binder @hon @hans händer. Han kan inte styra takten. Hon ger oralsex eller rider honom. Om nej: stanna som det är.', t: 240 },
-    { x: 'Vill ni lägga till handen om halsen? Om ja: @a lägger handen lätt om @bs hals medan händerna är bundna. Titta i ögonen. Tryck inte. Om nej: låt det vara.', t: 120 },
-    { x: '@bs händer är bundna. @a håller handen om halsen, lätt. Den andra handen rör @bs @genitalB eller är inne. Säg ”titta på mig”.', mf: '@hennes händer är bundna. @han håller handen om hennes hals, lätt. Den andra handen rör hennes fitta eller är inne. Säg ”titta på mig”.', t: 180 }] },
+    { x: 'Vill ni byta? Om ja: nu binder @b @as händer. @a kan inte styra takten. @b ger oralsex eller går in. Om nej: stanna som det är.', mf: 'Vill ni byta? Om ja: nu binder @hon @hans händer. Han kan inte styra takten. Hon ger oralsex eller rider honom. Om nej: stanna som det är.', t: 240 }] },
   { id: 'smisk', h: 3, slut: 'Tio smällar på rumpan. Räkna ner högt. På noll går @a in i @b och stöter tills en av er kommer.', mf: 'Tio smällar på rumpan. Räkna ner högt. På noll går @han in i @hon och stöter tills hon kommer.', namn: 'Smisk', not: 'På rumpan. ”Mjukare” gäller direkt om det behövs.', kort: [
     { x: '@a, lägg handen på @bs rumpa och låt den ligga kvar. Ge en lätt smäll. Låt handen ligga kvar och känn hur det känns.' },
     { x: '@a, fem smällar. Stryk med handen efter varje. @b räknar högt och säger ”hårdare” eller ”mjukare”. Sista smällen får sitta kvar.' },
