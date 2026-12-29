@@ -81,7 +81,7 @@ export const LOCKELSE = [
     { x: '@a, fortsätt. @b säger ”snälla, låt mig komma”. @a stannar igen.', t: 180 },
     { x: '@a, @oralB tills @b säger ”snälla”. Stanna. Vänta. Gör om.', t: 240 },
     { x: '@b ber en sista gång. @a svarar och stannar inte.', t: 360, dold: 1 }] },
-  { id: 'bunden', h: 3, slut: 'Lossa knuten. @b har händerna fria nu, och en hel kväll att ge igen för. Eller behåll dem bundna om ni båda vill.', namn: 'Bundna händer', not: 'Använd något mjukt. Stopp gäller alltid.', kort: [
+  { id: 'bunden', h: 3, slut: 'Lossa knuten. @b har händerna fria nu, och en hel kväll att ge igen för. Eller behåll dem bundna om ni båda vill.', namn: 'Bundna händer', not: 'Bind mjukt, med en knut som går att öppna direkt. Aldrig runt halsen, och lämna aldrig den som är bunden ensam.', kort: [
     { x: '@a, håll @bs handleder i ett lätt grepp. Kyss @b så länge du håller kvar. Dra dem ovanför huvudet.' },
     { x: '@a, bind @bs händer med något mjukt. Kyss dig sedan nedåt, och ta god tid på dig. @b kan inte skynda på dig.', t: 180 },
     { x: '@bs händer är bundna. @a ger @b oralsex och rör @bs @genitalB med fingrarna. @b kan inte styra takten.', t: 420, dold: 1 },
@@ -178,7 +178,7 @@ export const LOCKELSE = [
     { x: '@a, sätt dig gränsle över @b med kläderna på. Rulla höfterna, en gång för varje andetag.', t: 75 },
     { x: 'Bara underkläderna kvar. Tryck er mot varandra och hitta vinkeln där det känns rakt genom tyget.', t: 150 },
     { x: 'Inget emellan längre. Glid mot varandra, men gå inte in, hur nära det än är.', t: 270, dold: 1 }] },
-  { id: 'utstrackt', h: 3, tung: 1, slut: 'Lossa allt utom ena handleden. @a är överst och rör sig i @b tills det är över.', namn: 'Utsträckt', not: 'Använd något mjukt. Stopp gäller.', kort: [
+  { id: 'utstrackt', h: 3, tung: 1, slut: 'Lossa allt utom ena handleden. @a är överst och rör sig i @b tills det är över.', namn: 'Utsträckt', not: 'Bind mjukt, med en knut som går att öppna direkt. Aldrig runt halsen, och lämna aldrig den som är bunden ensam.', kort: [
     { x: '@b, lägg dig på rygg som ett X. @a, håll fast en handled i taget och kyss insidan av den. Dra dem uppåt.' },
     { x: '@a, bind @bs handleder vid sänggaveln. Dra sedan en fingertopp från handen ner till höften, på båda sidor. Stanna mellan benen.' },
     { x: 'Händer och fötter bundna. @a, rör @b överallt i två varv. Hoppa över @bs @genitalB i det första. I det andra ger du @b oralsex.' },
@@ -193,12 +193,12 @@ export const LOCKELSE = [
     { x: '@a, flytta dig uppåt tills knäna är på var sida om @bs ansikte. Håll i sänggaveln och sänk dig långsamt mot munnen.', t: 180 },
     { x: '@a på tronen. @b har bara munnen. @a rör höfterna i sin egen takt och trycker ner när det känns bra.', t: 300, dold: 1 },
     { x: '@a, vänd dig om på tronen, luta dig fram och ge tillbaka med munnen. Eller stanna där tills du kommer.', t: 420, dold: 1 }] },
-  { id: 'kyssen', h: 4, tung: 1, stegvis: 1, slut: '@a, den förbjudna kyssen en gång till, med handen framifrån, tills @b inte kan hålla tyst.', namn: 'Den förbjudna kyssen', not: 'Mycket glidmedel. Stanna om det gör ont.', kort: [
+  { id: 'kyssen', h: 4, tung: 1, stegvis: 1, slut: '@a, den förbjudna kyssen en gång till, med handen framifrån, tills @b inte kan hålla tyst.', namn: 'Den förbjudna kyssen', not: 'Duscha först. Gå inte direkt därifrån till framsidan med mun eller fingrar.', kort: [
     { x: '@b på mage. @a, kyss längs hela ryggraden, från nacken ner till svanskotan. Stanna där lite för länge.' },
     { x: '@a, fortsätt förbi svanskotan. Kyss den rundaste delen av @b och låt tungan snudda där emellan. Långsamt.', t: 150 },
     { x: '@a, sära varsamt med händerna och låt tungan cirkla, mjukt och brett. @b får gömma ansiktet i kudden och stöna.', t: 240, dold: 1 },
     { x: '@b på knä med kinden mot madrassen. @a, tungan där bak och handen där fram, i samma takt. Slicka tills @b skakar.', t: 360, dold: 1 }] },
-  { id: 'bakvag', h: 4, tung: 1, stegvis: 1, slut: '@a tätt bakom @b, samma väg som nyss. @b bestämmer djupet, och @a rör @bs @genitalB framifrån hela tiden. Ta det långsamt.', namn: 'Bakvägen', not: 'Mycket glidmedel. Gör det ont stannar ni.', kort: [
+  { id: 'bakvag', h: 4, tung: 1, stegvis: 1, slut: '@a tätt bakom @b, samma väg som nyss. @b bestämmer djupet, och @a rör @bs @genitalB framifrån hela tiden. Ta det långsamt.', namn: 'Bakvägen', not: 'Mycket glidmedel. Gör det ont stannar ni. Gå aldrig direkt därifrån till framsidan.', kort: [
     { x: '@b på mage. @a, varm olja över ländryggen, skinkorna och vägen däremellan. Massera långsamt.' },
     { x: '@a, glidmedel på ett finger. Cirkla runt, runt, tills @b andas ut och lutar sig mot dig. Tryck in lite.', t: 210 },
     { x: '@a, ett finger, helt stilla. @b tar in det i sin egen takt. Den andra handen är upptagen framifrån och rör där det känns bäst.', t: 300, dold: 1 },
@@ -217,7 +217,7 @@ export const LOCKELSE = [
     { x: '@a, viska: ”Jag vill komma in i dig.” @b drar @a närmare eller särar på benen.' },
     { x: '@a är inuti @b och säger högt när det närmar sig. @b får be om det.', t: 240 },
     { x: '@a, stanna inuti @b när du kommer. Håll kvar en stund.', t: 360, dold: 1 }] },
-  { id: 'choke', h: 3, tung: 1, slut: '@a, handen om @bs hals. Lätt.', namn: 'Halsen', not: 'Lätt tryck. Släpp direkt om det känns fel.', kort: [
+  { id: 'choke', h: 3, tung: 1, slut: '@a, handen om @bs hals. Lätt.', namn: 'Halsen', not: 'Låt handen vila, tryck inte. Tryck mot halsen kan skada utan förvarning, och då hinner ingen säga safewordet.', kort: [
     { x: '@a, lägg handen löst om @bs hals. Kyss @b. Känn pulsen.' },
     { x: '@a, lägg handen mjukt om @bs hals medan du rör @bs @genitalB. Lätt tryck, eller inget alls.', t: 180 },
     { x: 'Håll kvar handen när det närmar sig. Släpp trycket men stanna nära. Fortsätt röra.', t: 360, dold: 1 }] },

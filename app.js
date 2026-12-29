@@ -6,7 +6,7 @@ import { handelser } from './handelser.js';
 
 const $ = id => document.getElementById(id), scen = $('scen'), ark = $('ark'), svart = $('svart');
 const KEY = 'imma.v1';
-const tom = () => ({ ok: false, namn: [], kon: [null, null], egna: [], n: {}, minne: {}, brev: [], sist: null, intensitet: 'vanligt', lage: 'lang', kinks: {}, favoriter: {}, val: { ljud: true, vib: true, rost: false, auto: true }, g: null });
+const tom = () => ({ ok: false, namn: [], kon: [null, null], egna: [], n: {}, minne: {}, brev: [], sist: null, intensitet: 'vanligt', lage: 'lang', kinks: {}, favoriter: {}, ord: '', val: { ljud: true, vib: true, rost: false, auto: true }, g: null });
 let S = tom();
 try { S = { ...S, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* börja om */ }
 for (const k of Object.keys(S)) if (!(k in tom())) delete S[k]; // rensa sådant som äldre versioner sparat
@@ -48,7 +48,7 @@ function dra(pool, id) { if (!pool.length) return null; const m = Math.min(...po
 /* ---------- Start ---------- */
 function start() {
   if (!S.ok) return visa(fyll(), h('h1.titel', {}, 'Imma'), h('p', {}, 'Ett spel för två, strax utanför det ni brukar våga.'), fyll(),
-    h('p.svag.liten', {}, 'Ni är båda över 18 och vill det här. Säger någon ”stopp” så stannar ni, vad kortet än säger. Ett nej kostar ingenting.'),
+    h('p.svag.liten', {}, 'Ni är båda över 18 och vill det här. Strax väljer ni ett ord som stoppar allt.'),
     knapp('Vi är med', () => { st.vackLjud(); S.ok = true; spara(); start(); }));
   if (S.g) return visa(fyll(), h('h1', {}, 'Ni är inte klara med varandra.'), h('p.svag', {}, S.g.slut ? 'Finalen väntar.' : `Senast var ni på ”${NIVA[S.g.niva].namn}”.`), fyll(),
     knapp('Fortsätt', () => { st.vackLjud(); fortsatt(); }), tomknapp('Avsluta den kvällen', () => { minns(); S.g = null; spara(); start(); }));
@@ -83,7 +83,20 @@ function setup() {
     { id: 'penetration', namn: 'Precis utanför' }
   ];
   const kinks = kinkLista.map(k => h('label', { style: 'display:flex;align-items:center;gap:10px;min-height:36px;' }, h('input', { type: 'checkbox', checked: S.kinks[k.id] !== false, onchange: e => { S.kinks[k.id] = e.target.checked; spara(); } }), k.namn));
-  visa(h('h1', {}, 'Hur vill ni ha det ikväll?'), h('h2', {}, 'Intensitet'), h('div', {}, ...intens), h('h2', {}, 'Läge'), h('div', {}, ...lage), h('h2', {}, 'Innehåll (avmarkera det ni vill hoppa över)'), h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;' }, ...kinks), fyll(), knapp('Börja', () => { st.vackLjud(); nyKvall(); }));
+  visa(h('h1', {}, 'Hur vill ni ha det ikväll?'), h('h2', {}, 'Intensitet'), h('div', {}, ...intens), h('h2', {}, 'Läge'), h('div', {}, ...lage), h('h2', {}, 'Innehåll (avmarkera det ni vill hoppa över)'), h('div', { style: 'display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;' }, ...kinks), fyll(), knapp('Börja', () => { st.vackLjud(); safeword(nyKvall); }));
+}
+/* Varje kväll börjar med att båda är överens om ett ord som stoppar allt. */
+function safeword(klar) {
+  const FARDIGA = ['Rött', 'Ananas', 'Paus'], eget = S.ord && !FARDIGA.includes(S.ord) ? S.ord : '';
+  const falt = h('input.falt', { value: eget, maxLength: 16, autocomplete: 'off', placeholder: 'Eller ert eget ord', 'aria-label': 'Eget safeword', oninput: () => valj(falt.value.trim(), true) });
+  const b = FARDIGA.map(o => h('button', { role: 'radio', onclick: () => { falt.value = ''; valj(o); } }, o));
+  const rad = h('p', { 'aria-live': 'polite' }), k = knapp('Vi är överens', () => { spara(); klar(); });
+  const valj = o => { S.ord = o; b.forEach(x => x.setAttribute('aria-checked', String(x.textContent === o))); k.disabled = !o; rad.textContent = o ? `Säger någon ”${o}” stannar ni direkt. Inga frågor, inget dåligt samvete.` : 'Välj ett ord som ni aldrig säger annars.'; };
+  visa(h('h1', {}, 'Ett ord som stoppar allt'), h('div.tre', { role: 'radiogroup', 'aria-label': 'Safeword' }, b), falt, rad,
+    h('p.svag.liten', {}, 'En del kort leker med makt, smärta och motstånd. Där kan ett ”nej” höra till leken. Ordet gör det aldrig.'),
+    h('p.svag.liten', {}, 'Går det inte att prata gäller två klapp. Ni kan också trycka Nej på vilket kort som helst, eller pausa.'),
+    h('p.svag.liten', {}, 'Ni är båda vuxna, nyktra nog att välja och med för att ni vill.'), fyll(), k);
+  valj(S.ord || '');
 }
 function favoriter() {
   S.favoriter = S.favoriter || {};
@@ -358,7 +371,7 @@ function makt(varv = 0) {
 /* Båda håller ett finger på skärmen samtidigt. */
 function troskel() {
   const g = S.g, sista = g.niva >= g.max, nere = [false, false]; let t = 0;
-  const vidare = () => { st.klang(); if (sista) return byggFinal(); g.niva++; g.hetta = 0; const k = har(), tak = g.niva >= 5 ? 0 : g.niva === 4 ? 1 : 3, av = Math.max(...k) > tak; g.klad = k.map(x => Math.min(x, tak)); spara(); visa(fyll(), h('h1', { style: 'font-size:clamp(56px,17vw,84px)' }, NIVA[g.niva].namn), h('p', {}, NIVA[g.niva].rad), av && h('p.stor', { style: 'font-size:28px' }, tak ? 'Av med allt utom underkläderna.' : 'Av med det sista.'), fyll(), knapp('Kom', tur)); };
+  const vidare = () => { st.klang(); if (sista) return byggFinal(); g.niva++; g.hetta = 0; const k = har(), tak = g.niva >= 5 ? 0 : g.niva === 4 ? 1 : 3, av = Math.max(...k) > tak; g.klad = k.map(x => Math.min(x, tak)); spara(); visa(fyll(), h('h1', { style: 'font-size:clamp(56px,17vw,84px)' }, NIVA[g.niva].namn), h('p', {}, NIVA[g.niva].rad), S.ord && g.niva >= 4 && h('p.svag', {}, `Ordet är ”${S.ord}”.`), av && h('p.stor', { style: 'font-size:28px' }, tak ? 'Av med allt utom underkläderna.' : 'Av med det sista.'), fyll(), knapp('Kom', tur)); };
   const satt = (i, v) => { if (nere[i] === v) return; nere[i] = v; b[i].classList.toggle('nere', v); b[i].setAttribute('aria-pressed', v); clearInterval(t); if (nere[0] && nere[1]) { let n = 0; st.slag(); t = setInterval(() => { st.slag(); if (++n >= 3) { clearInterval(t); vidare(); } }, 700); } };
   const b = [0, 1].map(i => h('button', { 'aria-pressed': 'false', onpointerdown: e => { if (e.pointerType === 'mouse') return satt(i, !nere[i]); e.currentTarget.setPointerCapture(e.pointerId); satt(i, true); }, onpointerup: e => e.pointerType !== 'mouse' && satt(i, false), onpointercancel: () => satt(i, false), oncontextmenu: e => e.preventDefault(), onclick: e => { if (e.detail === 0) satt(i, !nere[i]); } }, S.namn[i]));
   visa(h('h1', {}, sista ? 'Redo för finalen?' : `Vill ni vidare till ”${NIVA[g.niva + 1].namn}”?`), h('p.svag', {}, 'Lägg varsitt finger här och håll kvar. Den som vill vänta släpper.'), h('div.tum', {}, b), tomknapp('Vi dröjer oss kvar', () => { g.hetta = 45; tur(); }), !sista && g.niva > 1 && lank('Ta finalen redan här', () => { g.max = g.niva; troskel(); }));
@@ -395,7 +408,7 @@ function efterat(i = 0, lista = [...EFTERAT, ...EFTERVARD.map(e => e.x)]) {
 const stang = () => { ark.hidden = true; ark.replaceChildren(); };
 const oppna = (...b) => { ark.replaceChildren(h('div', {}, ...b)); ark.hidden = false; ark.scrollTop = 0; ark.querySelector('button')?.focus({ preventScroll: true }); };
 function regler() {
-  oppna(h('h1', {}, 'Reglerna'), h('ul.lista', {}, ['Skärmen är öppen för er båda. Bara hemliga uppdrag läser ni en i taget.', 'Gör, Chansa eller Sanning. Ni turas om. Sanning kan leda till något direkt, eller bara berätta hur du vill ha det.', 'Varje kort gör er varmare. När det inte går att hålla emot längre väljer ni tillsammans om ni går vidare.', 'Ibland händer det något mellan korten. Häng med.', 'Från ”Hett” byter korten av sig själva. Tryck var som helst för mer.', 'Bryter någon ett förbud trycker ni på det. Spelet säger direkt vad den som föll ska göra.', 'Säg nej när du vill. Ingen frågar varför, och det kommer inte tillbaka ikväll.', 'Ett skuldebrev ska betalas inom en månad. Det går alltid att säga nej, både när det skrivs och när det drivs in.', 'Säger någon ”stopp” så stannar ni. Pausknappen uppe till höger släcker skärmen.'].map(x => h('li', {}, x))), fyll(), knapp('Stäng', stang));
+  oppna(h('h1', {}, 'Reglerna'), h('ul.lista', {}, ['Skärmen är öppen för er båda. Bara hemliga uppdrag läser ni en i taget.', 'Gör, Chansa eller Sanning. Ni turas om. Sanning kan leda till något direkt, eller bara berätta hur du vill ha det.', 'Varje kort gör er varmare. När det inte går att hålla emot längre väljer ni tillsammans om ni går vidare.', 'Ibland händer det något mellan korten. Häng med.', 'Från ”Hett” byter korten av sig själva. Tryck var som helst för mer.', 'Bryter någon ett förbud trycker ni på det. Spelet säger direkt vad den som föll ska göra.', 'Säg nej när du vill. Ingen frågar varför, och det kommer inte tillbaka ikväll.', 'Ett skuldebrev ska betalas inom en månad. Det går alltid att säga nej, både när det skrivs och när det drivs in.', `Säger någon ${S.ord ? `”${S.ord}”` : '”stopp”'} så stannar ni direkt. Två klapp betyder samma sak.`, 'Pausknappen uppe till höger släcker skärmen.'].map(x => h('li', {}, x))), fyll(), knapp('Stäng', stang));
 }
 function meny() {
   const g = S.g, vx = (n, t) => { const b = h('button.kryss', { role: 'switch', 'aria-checked': String(S.val[n]), onclick: () => { S.val[n] = st.val[n] = !S.val[n]; b.setAttribute('aria-checked', S.val[n]); st.vackLjud(); spara(); } }, h('i'), h('span', {}, t)); return b; };
