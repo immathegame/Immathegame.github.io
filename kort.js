@@ -19,7 +19,7 @@ export const LOCKELSE = [
     { x: '@a, viska beröm direkt mot @bs @genitalB medan du rör långsamt. Säg vad du ser och hur det känns.', t: 180 },
     { x: '@a, beröm @b högt medan du ger @b oralsex. ”Så jävla skön när du rör dig så.”', t: 240 }] },
   { id: 'ord', h: 2, slut: '”Snabbare.” ”Djupare.” ”Sluta inte. Spruta i mig.” Säg dem högt, om och om igen, tills ingen av er håller ihop.', namn: 'Dirty talk', kort: [
-    { x: '@a, viska i @bs öra: ”Jag har tänkt på hur du smakar hela dagen.” @b viskar tillbaka: ”Visa mig. Slicka mig.”', mf: '@hon viskar i @hans öra: ”Jag har tänkt på hur du smakar hela dagen.” Han viskar tillbaka: ”Visa mig. Slicka min kuk.”' },
+    { x: '@a, viska i @bs öra: ”Jag har tänkt på hur du smakar hela dagen.” @b viskar tillbaka: ”Visa mig. Slicka mig.”', mf: '@hon viskar i @hans öra: ”Jag har tänkt på hur du smakar hela dagen.” Han viskar tillbaka: ”Slicka min kuk som en klubba. Du får inte stoppa in den i munnen ännu.”' },
     { x: '@a, viska: ”Först halsen. Sedan magen. Sedan stannar jag inte förrän du skakar.” Kyss @b på varje ställe du nämner.', t: 90 },
     { x: '@a rör @bs @genitalB. @b säger ”mer, hårdare” varje gång det ska gå snabbare. Tyst betyder långsammare. @a styr hur länge.', mf: '@hon rör @hans kuk. Han säger ”mer, hårdare, runka mig” varje gång det ska gå snabbare. Tyst betyder långsammare. Hon styr hur länge.', t: 240 },
     { x: '@a, säg tre snuskiga saker du vill göra med @b ikväll. @b väljer en, och ni gör den nu.', t: 120 }] },
@@ -58,8 +58,11 @@ export const LOCKELSE = [
     { x: '@a, bind för @bs ögon. Rör vid @b på fem ställen: läppar, hals, mage, höft och insidan av låret. Pausa tio sekunder mellan varje.', t: 150 },
     { x: '@bs ögon är förbundna. @a växlar mellan varm andedräkt mot halsen, händer över höfterna och läppar mellan låren. Säg aldrig vad som kommer härnäst.', t: 420, dold: 1 },
     { x: 'Ögonbindeln på. @a, få @b att gissa om nästa beröring är hand, läppar eller tänder. Gissar @b fel blir det en smäll på rumpan.', t: 480, dold: 1 },
-    { x: 'Ögonbindeln på. @a, använd bara munnen. @b får gissa var den är. Fel gissning = en lätt smäll.', t: 150 },
-    { x: '@a, bind för ögonen igen. Ge @b oralsex tills @b nästan kommer. Ta bort munnen. Vänta. Börja om.', t: 240 }] },
+    { x: 'Ögonbindeln på. @a, @b vet inte om nästa sak mot @bs @genitalB är leksaken, din hand, din mun eller ditt kön. Säg inget. Låt @b vänta.', t: 180 },
+    { x: 'Ögonbindeln på. @a sätter sig gränsle över @bs ansikte. Håll @as @genitalA precis ovanför @bs läppar, utan att nudda. Låt @b känna värmen. Sänk dig när @b ber.', t: 180 },
+    { x: '@a, bind för ögonen igen. Leksaken mot @bs @genitalB. Ta bort den precis när @b är nära. Vänta. Sätt tillbaka den.', t: 240 },
+    { x: 'Ögonbindeln på. @a, viska i @bs öra vad du ska göra härnäst. Gör det inte. Vänta. Gör något annat.', t: 120 },
+    { x: 'Ögonbindeln på. @a, isbit mot @bs hals, bröstvårtor och @genitalB. @b vet inte var den hamnar.', t: 180 }] },
   { id: 'spegel', h: 2, slut: 'Tillbaka till spegeln. Se er själva tills ni kommer.', namn: 'Spegeln', kort: [
     { x: 'Ställ er framför en spegel. @a, stå bakom @b, håll om höfterna och möt blicken i glaset.' },
     { x: '@a, klä långsamt av @b till underkläderna, framför spegeln. Ingen av er får titta bort.', t: 180 },
