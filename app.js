@@ -267,7 +267,7 @@ function tandningKort() {
 }
 function fortsattNy() {
   const g = S.g, l = amne(S.sist?.id);
-  if (!l || !kinkOk(l)) { spara(); return tur(); }
+  if (!l || l.baraNytt || !kinkOk(l)) { spara(); return tur(); }
   g.niva = Math.max(g.niva, 2); gilla(l.id); g.fas[l.id] = Math.max(0, Math.min(S.sist.steg, l.kort.length - 1) - (l.stegvis ? 2 : 0)); spara();
   visa(fyll(), h('p.svag', {}, 'Sist stannade ni vid'), h('h1.small', {}, l.namn), h('p.stor', {}, 'Inte ikväll.'), fyll(), knapp('Kom', tur), lank('Börja om från början', () => { S.sist = null; nyKvall(); }));
 }
@@ -405,8 +405,8 @@ function oppen() {
   const g = S.g, a = g.tur, b = 1 - a, pool = OPPEN.filter(([n, , id]) => n <= g.niva && amneOk(id, S.kinks) && g.mott[id] !== 'sen' && !(id === 'klader' && Math.min(...har()) < 2)); if (!pool.length) return samtal();
   const [, vad, id] = dra(pool, x => 'o' + x[2]), fraga = `Är du öppen för ${vad}?`, SVAR = [['Ja', 2], ['Nyfiken', 1], ['Nej', 0]];
   const stall = (vem, forst) => visa(h('p.svag', {}, forst === undefined ? `${S.namn[vem]}, vad säger du?` : `${S.namn[1 - vem]} sa ${forst === 2 ? 'ja' : 'nyfiken'}. ${S.namn[vem]}, och du?`), fyll(), h('h1', {}, fraga), fyll(), h('div', {}, SVAR.map(([t, v]) => h('button.val', { onclick: () => forst === undefined && v ? stall(b, v) : klar(forst ?? 0, v) }, h('b', {}, t)))), lank('Hoppa över', () => { g.tur = b; tur(); }));
-  const klar = (x, y) => { const ja = x && y; if (ja) { gilla(id); if (g.mott[id] !== 'sen') g.mott[id] = 'ja'; } else g.mott[id] = 'sen'; spara(); if (ja) st.klang();
-    visa(fyll(), h('p.svag', {}, vad[0].toUpperCase() + vad.slice(1)), h('h1', {}, ja ? x + y === 4 ? 'Ni vill båda.' : 'Ni är nyfikna.' : 'Inte ikväll.'), h('p', {}, ja ? 'Det kan dyka upp när ni är varma nog.' : 'Då vet ni det. Det kommer inte upp mer ikväll.'), fyll(), knapp('Fortsätt', () => klarMedKort())); };
+  const klar = (x, y) => { const ja = x && y; if (ja) { if (!amne(id)?.baraNytt) { gilla(id); if (g.mott[id] !== 'sen') g.mott[id] = 'ja'; } } else g.mott[id] = 'sen'; spara(); if (ja) st.klang();
+    visa(fyll(), h('p.svag', {}, vad[0].toUpperCase() + vad.slice(1)), h('h1', {}, ja ? x + y === 4 ? 'Ni vill båda.' : 'Ni är nyfikna.' : 'Inte ikväll.'), h('p', {}, ja ? amne(id)?.baraNytt ? 'Det finns i Testa något nytt, en kväll när ni vill ge det tid.' : 'Det kan dyka upp när ni är varma nog.' : 'Då vet ni det. Det kommer inte upp mer ikväll.'), fyll(), knapp('Fortsätt', () => klarMedKort())); };
   stall(a);
 }
 function sanning() {
@@ -579,7 +579,7 @@ function byggFinal() {
   if (val.length + extra < 2) return startaFinal(val[0] || (sex ? 'fram' : null));
   const valKnapp = (t, v) => h('button.val', { onclick: () => startaFinal(v) }, h('b', {}, t));
   // Överraska oss: allt ni gillat, och sådant som inte hunnit komma. Aldrig bortvalt eller nekat.
-  const nytt = LOCKELSE.filter(l => !l.baraNytt && g.mott[l.id] !== 'sen' && !val.includes(l) && kinkOk(l) && textOk(l.slut, S.kinks) && gar(l.slut));
+  const nytt = LOCKELSE.filter(l => !l.scener && g.mott[l.id] !== 'sen' && !val.includes(l) && kinkOk(l) && textOk(l.slut, S.kinks) && gar(l.slut));
   const alla = [...val, ...nytt, ...(sex ? ['fram', 'bak', ...(g.max >= 6 ? ['rider'] : [])] : [])];
   visa(h('p.svag', {}, 'Finalen'), fyll(), h('h1', {}, 'Hur vill ni avsluta?'), h('p.svag', {}, 'Ett val. Det är det som händer nu.'), fyll(),
     h('div', {}, ...val.slice(0, 3).map(l => valKnapp(l.namn, l)), sex && valKnapp('Han går in framifrån', 'fram'), sex && valKnapp('Han tar henne bakifrån', 'bak'), sex && g.max >= 6 && valKnapp('Hon rider', 'rider')),
