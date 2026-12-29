@@ -179,7 +179,7 @@ export const LOCKELSE = [
     { x: '@a, sätt dig gränsle över @b med kläderna på. Rulla höfterna, en gång för varje andetag.', t: 75 },
     { x: 'Bara underkläderna kvar. Tryck er mot varandra och hitta vinkeln där det känns rakt genom tyget.', t: 150 },
     { x: 'Inget emellan längre. Glid mot varandra, men gå inte in, hur nära det än är.', t: 270, dold: 1 }] },
-  { id: 'utstrackt', h: 3, tung: 1, slut: 'Lossa allt utom ena handleden. @a är överst och rör sig i @b tills det är över.', namn: 'Utsträckt', not: 'Bind mjukt, med en knut som går att öppna direkt. Aldrig runt halsen, och lämna aldrig den som är bunden ensam.', kort: [
+  { id: 'utstrackt', h: 3, tung: 1, slut: 'Lossa allt utom ena handleden. @a är överst och rör sig i @b tills det är över.', mf: '@hon är överst och rider @han tills det är över. En handled kan vara kvar bunden.', namn: 'Utsträckt', not: 'Bind mjukt, med en knut som går att öppna direkt. Aldrig runt halsen, och lämna aldrig den som är bunden ensam.', kort: [
     { x: '@b, lägg dig på rygg som ett X. @a, håll fast en handled i taget och kyss insidan av den. Dra dem uppåt.' },
     { x: '@a, bind @bs handleder vid sänggaveln. Dra sedan en fingertopp från handen ner till höften, på båda sidor. Stanna mellan benen.' },
     { x: 'Händer och fötter bundna. @a, rör @b överallt i två varv. Hoppa över @bs @genitalB i det första. I det andra ger du @b oralsex.' },
@@ -199,23 +199,23 @@ export const LOCKELSE = [
     { x: '@a, fortsätt förbi svanskotan. Kyss den rundaste delen av @b och låt tungan snudda där emellan. Långsamt.', t: 150 },
     { x: '@a, sära varsamt med händerna och låt tungan cirkla, mjukt och brett. @b får gömma ansiktet i kudden och stöna.', t: 240, dold: 1 },
     { x: '@b på knä med kinden mot madrassen. @a, tungan där bak och handen där fram, i samma takt. Slicka tills @b skakar.', t: 360, dold: 1 }] },
-  { id: 'bakvag', h: 4, tung: 1, stegvis: 1, slut: '@a tätt bakom @b, samma väg som nyss. @b bestämmer djupet, och @a rör @bs @genitalB framifrån hela tiden. Ta det långsamt.', namn: 'Bakvägen', not: 'Mycket glidmedel. Gör det ont stannar ni. Gå aldrig direkt därifrån till framsidan.', kort: [
+  { id: 'bakvag', h: 4, tung: 1, stegvis: 1, slut: '@a tätt bakom @b, samma väg som nyss. @b bestämmer djupet, och @a rör @bs @genitalB framifrån hela tiden. Ta det långsamt.', mf: '@han tätt bakom @hon, inne där bak. Hon bestämmer hur djupt. Han rör @hennes fitta framifrån.', namn: 'Bakvägen', not: 'Mycket glidmedel. Gör det ont stannar ni. Gå aldrig direkt därifrån till framsidan.', kort: [
     { x: '@b på mage. @a, varm olja över ländryggen, skinkorna och vägen däremellan. Massera långsamt.' },
     { x: '@a, glidmedel på ett finger. Cirkla runt, runt, tills @b andas ut och lutar sig mot dig. Tryck in lite.', t: 210 },
     { x: '@a, ett finger, helt stilla. @b tar in det i sin egen takt. Den andra handen är upptagen framifrån och rör där det känns bäst.', t: 300, dold: 1 },
     { x: '@a, två fingrar eller leksak. @b lutar sig mot det. Den andra handen framifrån.', t: 300, dold: 1 },
     { x: 'Ligg på sidan, @a tätt bakom, med kropp eller leksak. @b styr hur djupt. @a rör sig först vid ”nu”. Ta det så djupt ni vill.', t: 540, dold: 1 }] },
-  { id: 'smycke', h: 4, tung: 1, stegvis: 1, slut: 'Smycket sitter kvar till sista stund. @a, dra ut det långsamt precis när det händer för @b.', namn: 'Smycket', not: 'Plugg med bred bas. Mycket glidmedel. Ut direkt om det gör ont.', kort: [
-    { x: '@a, hämta smycket. Värm det i handen och dra det långsamt längs insidan av @bs lår och mellan skinkorna.' },
-    { x: '@b på mage. @a, glidmedel, och låt smycket vila mot rätt ställe utan att trycka. @b lutar sig mot det när det är dags.', t: 210 },
-    { x: 'Smycket är på plats. @b, gå ett varv genom rummet. @a sitter kvar och tittar. Känn hur det sitter.', t: 90 },
-    { x: 'Låt smycket sitta kvar medan ni tar varandra. Allt känns trängre och mer intensivt nu. Dra ut det när @b kommer.', t: 480, dold: 1 }] },
-  { id: 'freeuse', h: 4, tung: 1, slut: '@b är tillgänglig. @a tar när @a vill.', namn: 'Tillgänglig', kort: [
+  { id: 'smycke', h: 4, tung: 1, stegvis: 1, slut: 'Butt pluggen sitter kvar till sista stund. @a, dra ut den långsamt precis när @b kommer.', namn: 'Butt plug', not: 'Butt plug med bred bas. Mycket glidmedel. Ut direkt om det gör ont.', kort: [
+    { x: '@a, hämta butt pluggen. Värm den i handen och dra den långsamt längs insidan av @bs lår och mellan skinkorna.' },
+    { x: '@b på mage. @a, glidmedel, och låt butt pluggen vila mot hålet utan att trycka. @b lutar sig mot den när det är dags.', t: 210 },
+    { x: 'Butt pluggen är inne. @b, gå ett varv genom rummet. @a sitter kvar och tittar.', t: 90 },
+    { x: 'Låt butt pluggen sitta kvar medan ni har sex. Dra ut den när @b kommer.', t: 480, dold: 1 }] },
+  { id: 'freeuse', h: 4, tung: 1, slut: '@b är tillgänglig. @a tar när @a vill.', mf: '@hon är tillgänglig. @han går in i henne när han vill.', namn: 'Tillgänglig', kort: [
     { x: '@a, säg till @b: ”Ikväll tar jag dig när jag vill. Du säger inte nej.”' },
     { x: '@a, ta @b när som helst. @b håller stilla och tar emot.', t: 180 },
     { x: '@b ligger stilla. @a väljer ställning, går in och håller @b kvar. @b får stöna men inte flytta på @a.', t: 360, dold: 1 },
     { x: '@a går in i @b igen, utan att fråga. @b tar emot.', t: 360, dold: 1 }] },
-  { id: 'creampie', h: 5, tung: 1, slut: '@a, kom medan du är kvar inuti @b, om ni båda vill.', namn: 'Inuti', kort: [
+  { id: 'creampie', h: 5, tung: 1, slut: '@a, kom medan du är kvar inuti @b, om ni båda vill.', mf: '@han är inne i @hon. Han kommer i henne om ni båda vill, och stannar kvar.', namn: 'Inuti', kort: [
     { x: '@a, viska: ”Jag vill komma in i dig.” @b drar @a närmare eller särar på benen.' },
     { x: '@a är inuti @b och säger högt när det närmar sig. @b får be om det.', t: 240 },
     { x: '@a, stanna inuti @b när du kommer. Håll kvar en stund.', t: 360, dold: 1 }] },
@@ -223,7 +223,7 @@ export const LOCKELSE = [
     { x: '@a, lägg handen löst om @bs hals. Kyss @b. Känn pulsen.' },
     { x: '@a, lägg handen mjukt om @bs hals medan du rör @bs @genitalB. Lätt tryck, eller inget alls.', t: 180 },
     { x: 'Håll kvar handen när det närmar sig. Släpp trycket men stanna nära. Fortsätt röra.', t: 360, dold: 1 }] },
-  { id: 'breeding', h: 5, tung: 1, slut: '@a, säg det när du kommer in i @b.', namn: 'Fyll mig', kort: [
+  { id: 'breeding', h: 5, tung: 1, slut: '@a, säg det när du kommer in i @b.', mf: '@han är inne i @hon och säger det högt när han kommer i henne.', namn: 'Fyll mig', kort: [
     { x: '@a, viska: ”Jag vill fylla dig.” @b drar @a intill sig eller lägger sig på rygg.' },
     { x: '@a rör sig i @b och säger ”jag fyller dig”.', t: 240 },
     { x: 'Stanna inuti. Säg det när det händer.', t: 360, dold: 1 }] },
@@ -346,7 +346,7 @@ export const SAMTAL = [
 export const OPPEN = [
   [1, 'sex framför en spegel', 'spegel'], [1, 'sex i duschen', 'dusch'], [1, 'en snabbis med kläderna på', 'klader'], [1, 'rollspel', 'roller'], [1, 'råa ord', 'ord'], [1, 'ögonbindel', 'bindel'],
   [2, 'is mot huden', 'is'], [2, 'att den ena bestämmer allt i en kvart', 'order'], [2, 'att få ett sugmärke', 'marken'], [2, 'att bli kallad något särskilt', 'titel'], [2, 'att gnida er mot varandra utan att gå hela vägen', 'utanpa'], [2, 'oralsex åt varandra samtidigt', 'mun'], [2, 'leksaker', 'leksak'], [2, 'lätt smisk', 'smisk'],
-  [3, 'att få händerna bundna', 'bunden'], [3, 'att bli bunden vid sängen', 'utstrackt'], [3, 'att hållas kvar på gränsen länge', 'vanta'], [3, 'att fortsätta efter att du har kommit', 'mycket'], [3, 'att röra dig själv medan den andra tittar', 'titta'], [3, 'att fantisera om en tredje person', 'fantasi'], [3, 'att någon sitter på den andras ansikte', 'tron'], [3, 'ett finger där bak', 'bakvag'], [3, 'en tunga där bak', 'kyssen'], [3, 'en plugg', 'smycke']];
+  [3, 'att få händerna bundna', 'bunden'], [3, 'att bli bunden vid sängen', 'utstrackt'], [3, 'att hållas kvar på gränsen länge', 'vanta'], [3, 'att fortsätta efter att du har kommit', 'mycket'], [3, 'att röra dig själv medan den andra tittar', 'titta'], [3, 'att fantisera om en tredje person', 'fantasi'], [3, 'att någon sitter på den andras ansikte', 'tron'], [3, 'ett finger där bak', 'bakvag'], [3, 'en tunga där bak', 'kyssen'], [3, 'en butt plug', 'smycke']];
 
 export const GOR = [null, [
   { x: '@a, titta på @bs mun, sedan halsen, sedan långsamt hela vägen ner. @b får inte titta bort.', t: 45 },
@@ -386,21 +386,21 @@ export const GOR = [null, [
   { x: '@a, använd munnen på @b. Sluta tvärt efter en minut, bit lätt i låret, börja om djupare.', t: 180, dold: 1 },
   { x: '@b, händerna under kudden. Rör inte @a tillbaka, hur mycket du än vill.', t: 210, dold: 1 },
   { x: 'Samtidigt, med munnen. Den som stannar först får ta över och göra allt jobb.', t: 240 },
-  { x: '@a överst. @b styr ingenting: varken tempo, vinkel eller djup.', t: 240 },
+  { x: '@a överst och rör @bs @genitalB. @b styr ingenting.', mf: '@hon rider @han. Han ligger still. Hon bestämmer tempo och hur djupt han är inne.', t: 240 },
   { x: '@a, för @b ända fram till kanten. Backa helt. Gör om det.', t: 270 },
   { x: '@a, lås @bs händer över huvudet och ta god tid på dig med resten.', t: 210, dold: 1 },
   { x: '@b på knä framför @a. @a lägger handen bakom @bs huvud och visar exakt hur.', t: 240 },
   { x: '@a, håll @b nere mot madrassen och viska: ”Ligg still.” Sluta inte förrän @b inte klarar att lyda.', t: 240 },
-  { x: 'Upp ur sängen. @b händerna mot väggen, ryggen mot @a. Ta för dig bakifrån.', t: 240 }], [
+  { x: '@b händerna mot väggen. @a bakom, munnen i nacken och handen mellan @bs ben.', mf: '@hon händerna mot väggen. @han bakom henne, inne i henne, och stöter.', t: 240 }], [
   { x: '@a, så långsamt att @b börjar tigga. Sänk tempot ett hack till.', t: 300, dold: 1 },
-  { x: '@a överst. Halvvägs rullar ni runt utan att pausa så att @b tar över.', t: 360 },
+  { x: '@a överst och rör @b. Halvvägs byter ni plats, utan paus.', mf: '@hon sätter sig på @han och rider. Halvvägs rullar de runt så @han är överst, kvar inne i henne.', t: 360 },
   { x: 'Så djupt och nära det går. Helt stilla. Den som rör sig först får ta emot resten.', t: 300, dold: 1 },
-  { x: '@b på mage med en kudde under höften. @a ovanpå, hud mot hud, munnen mot örat.', t: 360 },
+  { x: '@b på mage, kudde under höften. @a ovanpå, munnen mot örat, handen under @b mellan benen.', mf: '@hon på mage, kudde under höften. @han ovanpå, inne i henne, munnen mot örat.', t: 360 },
   { x: '@a får allt. @b slutar inte förrän @a inte kan säga en hel mening.', t: 360, dold: 1 },
-  { x: '@a tätt bakom @b, på sidan. En hand håller om höften, den andra arbetar framifrån.', t: 360 },
+  { x: '@a och @b på sidan, tätt. @a rör @bs @genitalB, den andra handen om höften.', mf: '@hon på sidan. @han tätt bakom, inne i henne. En hand om höften, den andra på @hennes fitta.', t: 360 },
   { x: '@b får inte tystna, inte blunda och inte dra sig undan. @a, gör det omöjligt att lyda.', t: 420, dold: 1 },
   { x: '@b räknar högt. @a följer takten. @b får ändra hur fort det ska gå när som helst.', t: 300 },
-  { x: '@a bakom @b. En hand stadigt i nacken, den andra i håret eller om höften.', t: 360, dold: 1 },
+  { x: '@b på rygg. @a mellan benen, en hand på magen, munnen på @bs @genitalB.', mf: '@han står bakom @hon och är inne i henne. En hand i nacken, den andra om höften. Han stöter långsamt.', t: 360, dold: 1 },
   { x: '@a, ta @b till kanten och stanna. Två gånger. Tredje gången släpper du inte förrän det är över.', t: 420 }]];
 
 export const DUELL = [
@@ -444,8 +444,8 @@ export const FINAL = [null,
   { x: 'Allt nästan är slut nu. Ge varandra kyssen ni har väntat på.', t: 180, dold: 1 },
   { x: 'Händer, läppar, hud. Ingen tid, inga regler, bara så långt ni båda vill.', t: 300, dold: 1 },
   { x: 'Inget mer nästan. Ta varandra dit ni har varit på väg hela kvällen, med händer och mun.', t: 420, dold: 1 },
-  { x: 'Först den ena, sedan den andra. Ingen slutar förrän båda har fått allt.', t: 600, dold: 1 },
-  { x: 'Släpp allt ni har hållit tillbaka. Lägg bort mobilen. Den säger inte till den här gången.' }];
+  { x: 'Först den ena, sedan den andra. Ingen slutar förrän båda har fått allt.', mf: '@han är inne i @hon och stöter tills hon kommer. Sedan rider hon honom tills han kommer.', t: 180, dold: 1 },
+  { x: 'Släpp allt ni har hållit tillbaka. Lägg bort mobilen. Den säger inte till den här gången.', mf: '@hon rider @han, eller ligger under honom med honom inne. Sluta inte förrän båda har kommit.', t: 180, dold: 1 }];
 
 export const EFTERAT = [
   'Ligg kvar. Andas tills ni är i samma takt.',
@@ -471,4 +471,4 @@ export const BREV = [
   { h: 4, x: '@a håller @b på gränsen en hel kväll, från soffan till sängen. Först efter midnatt får @b komma.' },
   { h: 4, x: 'Madrass på vardagsrumsgolvet, levande ljus, telefonerna i ett annat rum. @a gör allt, två gånger.' },
   { h: 5, x: 'En kväll på knä. @a tar emot @b så, stannar så, och reser sig först när @b är helt nöjd.' },
-  { h: 5, x: '@a har smycket på sig under en hel middag. Bara @b vet. Resten händer så fort ni har stängt dörren.' }];
+  { h: 5, x: '@a har butt pluggen i sig under en hel middag. Bara @b vet. Resten händer så fort ni har stängt dörren.' }];

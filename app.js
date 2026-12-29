@@ -39,13 +39,21 @@ const fmt = (t, a) => {
     return { namn, noun: 'kön', egen: 'sitt kön', din: 'ditt kön' };
   };
   const A = sida('a'), B = sida('b');
+  const mi = kon.indexOf('man'), ki = kon.indexOf('kvinna');
+  const han = mi >= 0 && ki >= 0 ? (S.namn[mi] || '') : '', hon = mi >= 0 && ki >= 0 ? (S.namn[ki] || '') : '';
   return t
+    .replace(/@hennes/g, hon ? gen(hon) : '')
+    .replace(/@hans/g, han ? gen(han) : '')
+    .replace(/@han\b/g, han)
+    .replace(/@hon\b/g, hon)
     .replace(/@dinA/g, A.din).replace(/@dinB/g, B.din)
     .replace(/@egenA/g, A.egen).replace(/@egenB/g, B.egen)
     .replace(/@genitalA/g, A.noun).replace(/@genitalB/g, B.noun)
     .replace(/@oralA/g, `ge ${A.namn} oralsex`).replace(/@oralB/g, `ge ${B.namn} oralsex`)
     .replace(/@(as|bs|a|b)(?![a-zåäö])/g, (_, k) => ({ a: S.namn[a], b: S.namn[1 - a], as: gen(S.namn[a]), bs: gen(S.namn[1 - a]) })[k]);
 };
+const raktPar = () => { const k = S.kon || []; return k.includes('man') && k.includes('kvinna'); };
+const textAv = (k, a) => fmt(raktPar() && k.mf ? k.mf : k.x, a);
 // Dra det som har visats minst gånger, så att inget upprepas i onödan.
 function dra(pool, id) { if (!pool.length) return null; const m = Math.min(...pool.map(k => S.n[id(k)] || 0)), v = slump(pool.filter(k => (S.n[id(k)] || 0) === m)); S.n[id(v)] = m + 1; return v; }
 
@@ -231,7 +239,7 @@ function oppen() {
   const g = S.g, a = g.tur, b = 1 - a, pool = OPPEN.filter(([n, , id]) => n <= g.niva && amneOk(id, S.kinks) && g.mott[id] !== 'sen' && !(id === 'klader' && Math.min(...har()) < 2)); if (!pool.length) return samtal();
   const [, vad, id] = dra(pool, x => 'o' + x[2]), fraga = `Är du öppen för ${vad}?`, SVAR = [['Ja', 2], ['Nyfiken', 1], ['Nej', 0]];
   const stall = (vem, forst) => visa(h('p.svag', {}, forst === undefined ? `${S.namn[vem]}, vad säger du?` : `${S.namn[1 - vem]} sa ${forst === 2 ? 'ja' : 'nyfiken'}. ${S.namn[vem]}, och du?`), fyll(), h('h1', {}, fraga), fyll(), h('div', {}, SVAR.map(([t, v]) => h('button.val', { onclick: () => forst === undefined && v ? stall(b, v) : klar(forst ?? 0, v) }, h('b', {}, t)))), lank('Hoppa över', () => { g.tur = b; tur(); }));
-  const klar = (x, y) => { const ja = x && y; if (ja) g.trad = id; else g.mott[id] = 'sen'; spara(); if (ja) st.klang();
+  const klar = (x, y) => { const ja = x && y; if (ja) { g.trad = id; if (g.mott[id] !== 'sen') g.mott[id] = 'ja'; } else g.mott[id] = 'sen'; spara(); if (ja) st.klang();
     visa(fyll(), h('p.svag', {}, vad[0].toUpperCase() + vad.slice(1)), h('h1', {}, ja ? x + y === 4 ? 'Ni vill båda.' : 'Ni är nyfikna.' : 'Inte ikväll.'), h('p', {}, ja ? 'Det kan dyka upp när ni är varma nog.' : 'Då vet ni det. Det kommer inte upp mer ikväll.'), fyll(), knapp('Fortsätt', () => klarMedKort())); };
   stall(a);
 }
@@ -265,7 +273,7 @@ function klarMedKort(poang = 1) {
 
 /* Ett kort: blottas på olika sätt, sedan text, eventuell timer, klart eller passa. */
 function kort(k, o = {}) {
-  const g = S.g, text = fmt(k.x, k.a);
+  const g = S.g, text = textAv(k, k.a);
   const klar = () => {
     tagit(k); if (o.klar) return o.klar();
     const om = k.lock && [k.a, 1 - k.a].map(a => kan(k.lock, 1, a)); if (!om || !(om[0] || om[1])) return klarMedKort();
@@ -321,13 +329,13 @@ function rulla() {
   const g = S.g;
   if (g.oppnad !== g.niva) { g.oppnad = g.niva; const forst = !g.rullat; g.rullat = 1; const kor = () => kort(valjKort(), { klar: () => klarMedKort() }); // första kortet på varje nivå blottas för hand
     return forst ? visa(fyll(), h('h1', {}, 'Nu behöver ni händerna till annat.'), h('p', {}, 'Lägg mig där ni ser mig. Jag byter kort själv.'), h('p.svag', {}, 'Vill ni ha mer, tryck var som helst.'), fyll(), knapp('Kom', kor)) : kor(); }
-  if ((g.lugnt || 0) >= 2) { g.lugnt = 0; const v = slump(['extra', 'extra', 'bana', 'bana', 'avbrott', ...(S.kinks?.dominance !== false && MAKT[g.niva].some(x => ok(x)) ? ['makt'] : []), ...(g.stillat || g.niva > 5 ? [] : ['stilla'])].filter(x => x !== g.forra)); g.forra = v;
-    if (v === 'bana') return H.bana(tur, true); if (v === 'stilla') { g.stillat = 1; return H.stilla(tur); }
+  if ((g.lugnt || 0) >= 2) { g.lugnt = 0; const v = slump(['extra', 'extra', 'bana', 'bana', 'avbrott', ...(S.kinks?.dominance !== false && MAKT[g.niva].some(x => ok(x)) ? ['makt'] : [])].filter(x => x !== g.forra)); g.forra = v;
+    if (v === 'bana') return H.bana(tur, true);
     return rull(v === 'extra' ? H.dragExtra() : v === 'avbrott' ? H.dragAvbrott() : { x: slump(MAKT[g.niva].filter(x => ok(x))), a: g.tur, t: 120, rubrik: `${S.namn[g.tur]} bestämmer`, sagt: 1 }); }
   g.forra = ''; rull(valjKort());
 }
 function rull(k, o = {}) {
-  const g = S.g, text = k.sagt ? `”${k.x.replace(/”/g, '’')}”` : fmt(k.x, k.a); let kvar = speltid(k), sist = performance.now(), slag = 0, tryck = sist, las, lever = true;
+  const g = S.g, text = k.sagt ? `”${k.x.replace(/”/g, '’')}”` : textAv(k, k.a); let kvar = speltid(k), sist = performance.now(), slag = 0, tryck = sist, las, lever = true;
   const slut = () => { tagit(k); o.klar ? o.klar() : klarMedKort(); }, nej = () => { if (k.lock) g.mott[k.lock.id] = 'sen'; if (o.passa) return o.passa(); g.tur = 1 - g.tur; tur(); };
   const mer = () => { const nu = performance.now(); if (nu - tryck < 1200) return; tryck = nu; st.slag();
     if (k.lock) villMer(k);
@@ -373,12 +381,28 @@ const H = handelser({ forlorar, ok, plagg, S, h, visa, knapp, tomknapp, lank, fy
 
 /* ---------- Final och efteråt ---------- */
 function byggFinal() {
-  const g = S.g, s = [], a = g.tur;
+  const g = S.g, val = starkast().filter(l => textOk(l.slut, S.kinks) && (!l.stegvis || (g.fas[l.id] || 0) >= l.kort.length - 1)), sex = g.max >= 5 && raktPar();
+  const extra = sex ? (g.max >= 6 ? 3 : 2) : 0;
+  if (val.length + extra < 2) return startaFinal(val[0] || (sex ? 'fram' : null));
+  const valKnapp = (t, v) => h('button.val', { onclick: () => startaFinal(v) }, h('b', {}, t));
+  const alla = [...val, ...(sex ? ['fram', 'bak', ...(g.max >= 6 ? ['rider'] : [])] : [])];
+  visa(h('p.svag', {}, 'Finalen'), fyll(), h('h1', {}, 'Hur vill ni avsluta?'), h('p.svag', {}, 'Ett val. Det är det som händer nu.'), fyll(),
+    h('div', {}, ...val.map(l => valKnapp(l.namn, l)), sex && valKnapp('Han går in framifrån', 'fram'), sex && valKnapp('Han tar henne bakifrån', 'bak'), sex && g.max >= 6 && valKnapp('Hon rider', 'rider')),
+    lank('Överraska oss', () => startaFinal(alla[Math.random() * alla.length | 0])));
+}
+function startaFinal(val) {
+  const g = S.g, s = [], a = g.tur, sex = {
+    fram: { x: '@a mellan @bs ben, med munnen och händerna, tills @b kommer.', mf: '@hon ligger på rygg och särar på benen. @han går in i henne framifrån och stöter tills hon kommer.', rubrik: 'Framifrån' },
+    bak: { x: '@b på knä. @a bakom, munnen i nacken och handen mellan @bs ben, tills @b kommer.', mf: '@hon på knä, händerna i madrassen. @han står bakom henne, är inne och stöter tills hon kommer. En hand i nacken.', rubrik: 'Bakifrån' },
+    rider: { x: '@a sitter över @b och rör @bs @genitalB tills @b kommer.', mf: '@hon sätter sig på @han och rider tills han kommer. Hon bestämmer takten och hur djupt.', rubrik: 'Hon rider' },
+  };
   if (g.forbud.length) s.push({ x: 'Alla förbud är hävda. Gör genast det ni inte fick.', a, t: 90 });
-  // Det ni ville ha mer av under kvällen avgör hur den slutar.
-  starkast().filter(l => textOk(l.slut, S.kinks) && (!l.stegvis || (g.fas[l.id] || 0) >= l.kort.length - 1)).slice(0, 2).reverse().forEach((l, i, v) => { if (g.max >= 5) s.push({ x: l.slut, a: i % 2 ? a : 1 - a, t: 300, dold: 1, rubrik: i === v.length - 1 && g.mer?.[l.id] ? `${l.namn}. Det ni inte kunde låta bli.` : l.namn, not: l.not, lock: l }); else if (l.h + 1 <= g.max) { const f = Math.min(l.kort.length - 1, g.max - l.h); if (ok(l.kort[f].x)) s.push({ ...l.kort[f], a: i % 2 ? a : 1 - a, rubrik: l.namn, not: l.not, lock: l }); } });
-  if (s.length < 3) s.push({ ...goren(g.max, 1 - a), a: 1 - a });
-  s.push({ ...FINAL[g.max], a, rubrik: 'Sista kortet' });
+  if (val && sex[val]) s.push({ ...sex[val], a });
+  else if (val && val.id) {
+    if (g.max >= 5) s.push({ x: val.slut, mf: val.mf, a, t: 300, dold: 1, rubrik: g.mer?.[val.id] ? `${val.namn}. Det ni inte kunde låta bli.` : val.namn, not: val.not, lock: val });
+    else { const f = Math.min(val.kort.length - 1, Math.max(0, g.max - val.h)), k = val.kort[f]; s.push(k && ok(k.x) ? { ...k, a, rubrik: val.namn, not: val.not, lock: val } : { x: val.slut, mf: val.mf, a, rubrik: val.namn, not: val.not, lock: val }); }
+  } else s.push({ ...goren(g.max, 1 - a), a: 1 - a });
+  if (s.length < 2) s.push({ ...FINAL[g.max], a, rubrik: 'Sista kortet' });
   g.forbud = []; g.slut = { steg: s, i: 0 }; g.hetta = 100; spara(); final();
 }
 function final() {

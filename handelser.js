@@ -45,7 +45,7 @@ const BANA = [null,
   { namn: 'Nedför', steg: [['@a börjar vid nyckelbenet.', 25], ['Ner till magen.', 25], ['Ner till låren. Bara runt om.', 30], ['Byt. @b tar samma väg.', 45]] },
   { namn: 'Händerna fulla', steg: [['@a, bara fingertopparna.', 30], ['Hela handen.', 30], ['Snabbare.', 30], ['Helt stilla.', 12], ['Börja om. Lägg till munnen.', 60]] },
   { namn: 'Upp och ner', steg: [['@a, munnen. Långsamt.', 45], ['Snabbare.', 35], ['Stanna. Titta upp.', 12], ['@b, handen bakom @as huvud. Visa takten.', 50], ['Byt plats. Direkt.', 60]] },
-  { namn: 'Utan nåd', steg: [['Långsamt och djupt.', 45], ['Sakta ner till nästan stilla.', 20], ['Hårdare. Snabbare.', 45], ['Helt stilla. Rör ingenting.', 15], ['Samma takt tillbaka. Ännu hårdare.', 45], ['Sluta inte förrän ni inte orkar.', 75]] }];
+  { namn: 'Utan nåd', steg: [['@a är inne i @b. Långsamma stötar, så djupt det går, sedan nästan ut.', 45], ['@a, sakta ner tills ni nästan ligger stilla. Stanna kvar inne.', 20], ['@a, hårdare och snabbare stötar. @b håller i @a.', 45], ['Helt stilla. @a är kvar djupt inne i @b. Ingen rör sig.', 15], ['Samma djupa stötar igen. Ännu hårdare.', 45], ['@a slutar inte stöta förrän en av er kommer.', 75]] }];
 
 export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump, dra, st, kort, timer, spara, satt, pausad, forlorar, ok, plagg }) {
   const nivaer = o => { const min = Math.max(1, S.g.niva - 2); const vald = Object.keys(o).filter(n => n <= S.g.niva && n >= min); return (vald.length ? vald : Object.keys(o).filter(n => n <= S.g.niva)).flatMap(n => o[n]).filter(x => ok(x)); };
@@ -109,7 +109,7 @@ export function handelser({ S, h, visa, knapp, tomknapp, lank, fyll, fmt, slump,
   // Till det självgående läget: kort som inte kräver att någon trycker.
   const dragExtra = () => { const g = S.g; return { ...(dra(EXTRA.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x)), x => x.x) || dra(EXTRA.filter(x => x.h <= g.niva && ok(x.x)), x => x.x) || RESERV), a: g.tur, rubrik: 'Extra hett', het: 1 }; };
   const dragAvbrott = () => { const g = S.g, k = dra(PLOTSLIGT.filter(x => x.h <= g.niva && x.h >= g.niva - 1 && ok(x.x)), x => x.x) || dra(PLOTSLIGT.filter(x => x.h <= g.niva && ok(x.x)), x => x.x) || RESERV; return { t: 25, ...k, a: g.tur, rubrik: 'Plötsligt' }; };
-  const ALLA = { extra: [1, 4, extra], bana: [1, 4, bana], hjul: [2, 3, hjul], stubin: [1, 3, stubin], reflex: [1, 2, reflex], stilla: [3, 3, stilla], avbrott: [1, 2, avbrott], uppdrag: [2, 2, uppdrag] };
+  const ALLA = { extra: [1, 4, extra], bana: [1, 4, bana], hjul: [2, 3, hjul], stubin: [1, 3, stubin], reflex: [1, 2, reflex], avbrott: [1, 2, avbrott], uppdrag: [2, 2, uppdrag] };
   function hand(klar, vilken) {
     const g = S.g; g.forut ??= []; const kan = Object.keys(ALLA).filter(k => ALLA[k][0] <= g.niva && !g.forut.includes(k) && (k !== 'uppdrag' || !g.uppdrag?.pagar));
     const k = vilken || slump(kan.flatMap(x => Array(ALLA[x][1]).fill(x))); g.forut = [k, ...g.forut].slice(0, 4); spara(); ALLA[k][2](klar);
