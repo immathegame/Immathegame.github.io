@@ -424,9 +424,11 @@ function byggFinal() {
   const extra = sex ? (g.max >= 6 ? 3 : 2) : 0;
   if (val.length + extra < 2) return startaFinal(val[0] || (sex ? 'fram' : null));
   const valKnapp = (t, v) => h('button.val', { onclick: () => startaFinal(v) }, h('b', {}, t));
-  const alla = [...val, ...(sex ? ['fram', 'bak', ...(g.max >= 6 ? ['rider'] : [])] : [])];
+  // Överraska oss: allt ni gillat, och sådant som inte hunnit komma. Aldrig bortvalt, nekat eller oförberett.
+  const nytt = LOCKELSE.filter(l => !g.mott[l.id] && l.id !== 'choke' && !l.stegvis && kinkOk(l) && textOk(l.slut, S.kinks) && ok(l.slut));
+  const alla = [...val, ...nytt, ...(sex ? ['fram', 'bak', ...(g.max >= 6 ? ['rider'] : [])] : [])];
   visa(h('p.svag', {}, 'Finalen'), fyll(), h('h1', {}, 'Hur vill ni avsluta?'), h('p.svag', {}, 'Ett val. Det är det som händer nu.'), fyll(),
-    h('div', {}, ...val.map(l => valKnapp(l.namn, l)), sex && valKnapp('Han går in framifrån', 'fram'), sex && valKnapp('Han tar henne bakifrån', 'bak'), sex && g.max >= 6 && valKnapp('Hon rider', 'rider')),
+    h('div', {}, ...val.slice(0, 3).map(l => valKnapp(l.namn, l)), sex && valKnapp('Han går in framifrån', 'fram'), sex && valKnapp('Han tar henne bakifrån', 'bak'), sex && g.max >= 6 && valKnapp('Hon rider', 'rider')),
     lank('Överraska oss', () => startaFinal(alla[Math.random() * alla.length | 0])));
 }
 function startaFinal(val) {
