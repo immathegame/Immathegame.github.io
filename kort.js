@@ -120,7 +120,7 @@ export const LOCKELSE = [
       { x: '@a ställer brickan. Står kvar. @b tittar på glaset, inte på @a.', t: 90 },
       { x: '@b tar @as handled. @b: ”Stanna.” @a sätter ner brickan.', t: 120 },
       { x: '@b drar @a ner på sängen. @b ger @a oralsex. @a håller i lakanet.', t: 240 },
-      { x: '@a reser sig. @a: ”Jag borde gå.” @b: ”Du beställde inte det här. Jag stannar ändå.”', t: 120 }] },
+      { x: '@a reser sig. @a: ”Jag borde gå.” @b: ”Jag har inte bett om notan.”', t: 120 }] },
     { namn: 'Spionerna', roller: ['Spionen', 'Den andra'], slut: 'Ni byter sida.', kort: [
       { x: '@a: ”Koden.” @b: ”Du först.” Båda ler.' },
       { x: '@a går närmare. Handen i fickan. @b tittar på handen, inte på ansiktet.', t: 90 },
