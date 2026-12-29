@@ -176,9 +176,17 @@ function nagotNytt(byt) {
   const pool = mojliga.filter(l => typeof S.minne[l.id] !== 'string'), alla = pool.length ? pool : mojliga;
   if (!alla.length) return visa(fyll(), h('h1', {}, 'Det finns inget kvar att lotta.'), h('p', {}, 'Ni har valt bort allt. Kryssa i något på startskärmen, eller ta tillbaka det ni sagt nej till.'), fyll(), knapp('Ta tillbaka allt', () => { S.inteNytt = {}; spara(); nagotNytt(byt); }), tomknapp('Tillbaka', () => { S.g = null; spara(); start(); }));
   const l = dra(alla, x => 'ny' + x.id); let a = Math.random() * 2 | 0, i = 0;
+  let scenIdx = l.scener?.length ? l.scener.indexOf(dra(l.scener, x => 'sc' + l.id + x.namn)) : -1;
+  const geScen = () => scenIdx >= 0 ? { ...l, ...l.scener[scenIdx], basNamn: l.namn, scen: true } : l;
+  let aktiv = geScen();
   const namnet = h('h1.small', {}, slump(alla).namn), under = h('div.in', { style: 'display:flex;flex-direction:column;gap:12px', hidden: true });
   const vad = HELA[l.id] || OPPEN.find(o => o[2] === l.id)?.[1], leder = h('button.bricka', { onclick: () => { a = 1 - a; rita(); } });
-  const forsta = h('p', {}), rita = () => { leder.replaceChildren(`${S.namn[a]} leder. `, h('em', {}, 'Byt')); forsta.textContent = `Så här börjar det: ${textAv(l.kort[0], a)}`; };
+  const forsta = h('p', {}), rollRad = h('p.svag', { hidden: !aktiv.roller }), rita = () => {
+    namnet.textContent = aktiv.namn;
+    if (aktiv.roller) { rollRad.hidden = false; rollRad.textContent = `${S.namn[a]}: ${aktiv.roller[0]}. ${S.namn[1 - a]}: ${aktiv.roller[1]}.`; }
+    leder.replaceChildren(`${S.namn[a]} leder. `, h('em', {}, 'Byt'));
+    forsta.textContent = `Så här börjar det: ${textAv(aktiv.kort[0], a)}`;
+  };
   rita();
   // Varsin tärning, högst leder. Lika slår om av sig självt.
   const t = [tarning(), tarning()], bord = h('div.bord', { hidden: true }, ...t.map((x, j) => h('div', {}, x, h('span', {}, S.namn[j])))); let slar = 0;
@@ -189,21 +197,29 @@ function nagotNytt(byt) {
       if (v === 13) { bord.classList.remove('rullar'); t.forEach((x, j) => x.visa(slut[j])); a = slut[0] > slut[1] ? 0 : 1; t[a].parentNode.classList.add('vann'); rita(); st.klang(); }
       if (v > 42) { clearInterval(slar); bord.hidden = true; namnet.hidden = false; kasta.disabled = false; } }, 85); stopp = () => clearInterval(slar);
   } }, 'Kasta tärning');
-  under.append(...[vad && h('p.stor', { style: 'font-size:26px;line-height:1.15' }, vad[0].toUpperCase() + vad.slice(1) + '.'), forsta, l.not && h('p.svag.liten', {}, fmt(l.not, a)), h('div.rad.ledrad', {}, leder, kasta),
-    knapp('Vi provar', () => startaNytt(l, a, gammal)), h('div.rad', {}, tomknapp('Lotta om', () => nagotNytt(byt)), tomknapp('Aldrig den', () => { S.inteNytt[l.id] = 1; spara(); nagotNytt(byt); }))].filter(Boolean));
+  const bytKnapp = l.scener?.length > 1 && tomknapp('Byt scenario', () => {
+    const valbara = l.scener.filter((_, idx) => idx !== scenIdx);
+    scenIdx = l.scener.indexOf(dra(valbara, x => 'sc' + l.id + x.namn));
+    aktiv = geScen(); rita(); st.klang();
+  });
+  under.append(...[vad && h('p.stor', { style: 'font-size:26px;line-height:1.15' }, vad[0].toUpperCase() + vad.slice(1) + '.'), rollRad, forsta, l.not && h('p.svag.liten', {}, fmt(l.not, a)), h('div.rad.ledrad', {}, leder, kasta),
+    knapp('Vi provar', () => startaNytt(l, a, gammal, scenIdx)), bytKnapp, h('div.rad', {}, tomknapp('Lotta om', () => nagotNytt(byt)), tomknapp('Aldrig den', () => { S.inteNytt[l.id] = 1; spara(); nagotNytt(byt); }))].filter(Boolean));
   visa(h('p.svag', {}, pool.length ? 'Något ni inte har provat här' : 'Ni har provat allt. Då tar vi om något'), fyll(), namnet, bord, fyll(), under);
-  const id = setInterval(() => { if (pausad) return; if (++i < 16) { namnet.textContent = slump(alla).namn; return; } clearInterval(id); namnet.textContent = l.namn; under.hidden = false; st.klang(); }, 90); stopp = () => clearInterval(id);
+  const id = setInterval(() => { if (pausad) return; if (++i < 16) { namnet.textContent = slump(alla).namn; return; } clearInterval(id); namnet.textContent = aktiv.namn; under.hidden = false; st.klang(); }, 90); stopp = () => clearInterval(id);
 }
-function startaNytt(l, a, gammal) {
-  const steg = l.kort.map((k, f) => ({ f })), forspel = gammal ? [] : [{ niva: 2 }, { niva: 2 }, { niva: 3 }, { niva: 3 }]; // redan varma vid byte
-  S.g = { niva: 2, max: 6, hetta: 0, tur: a, forbud: [], mott: gammal?.mott || {}, fas: {}, mer: {}, trad: null, antal: gammal?.antal || 0, slut: null, forra: '', klad: gammal?.klad || [3, 3], start: gammal?.start || Date.now(), lage: 'nytt', styr: null, nytt: { id: l.id, a, i: 0, plan: [...forspel, ...steg] } };
+function startaNytt(l, a, gammal, scenIdx = -1) {
+  const scen = { ...(gammal?.scen || {}) };
+  if (scenIdx >= 0 && l.scener?.[scenIdx]) scen[l.id] = scenIdx;
+  const s = scenIdx >= 0 && l.scener?.[scenIdx] ? { ...l, ...l.scener[scenIdx], basNamn: l.namn, scen: true } : l;
+  const steg = s.kort.map((k, f) => ({ f })), forspel = gammal ? [] : [{ niva: 2 }, { niva: 2 }, { niva: 3 }, { niva: 3 }]; // redan varma vid byte
+  S.g = { niva: 2, max: 6, hetta: 0, tur: a, forbud: [], mott: gammal?.mott || {}, fas: {}, mer: {}, trad: null, antal: gammal?.antal || 0, slut: null, forra: '', klad: gammal?.klad || [3, 3], start: gammal?.start || Date.now(), lage: 'nytt', styr: null, scen, nytt: { id: l.id, a, i: 0, plan: [...forspel, ...steg] } };
   spara(); tur();
 }
-const nyttRubrik = () => { const n = S.g.nytt, p = n.plan[n.i]; return p?.niva === 2 ? 'Förspel' : p?.niva === 3 ? 'Uppvärmning' : amne(n.id)?.namn || ''; };
+const nyttRubrik = () => { const n = S.g.nytt, p = n.plan[n.i]; return p?.niva === 2 ? 'Förspel' : p?.niva === 3 ? 'Uppvärmning' : scenFor(amne(n.id))?.namn || ''; };
 const LUGNA = ['bunden', 'utstrackt', 'bindel', 'blind', 'titta', 'smisk', 'straff', 'uppvisad', 'freeuse', 'tron', 'mycket', 'halsband'];
 const tipsFor = l => blanda(l.stegvis || LUGNA.includes(l.id) ? TIPS.lugna : TIPS.rorliga).slice(0, 2);
 function nyttSteg() {
-  const g = S.g, n = g.nytt, l = amne(n.id), p = n.plan[n.i], nasta = () => { n.i++; g.antal++; spara(); if (S.val.auto && p.f && p.f % 2 === 0 && n.plan[n.i]) { g.tur = n.i % 4 > 1 ? 1 - n.a : n.a; return andrum(nyttSteg, true); } nyttSteg(); }; // andrum efter vartannat steg
+  const g = S.g, n = g.nytt, l = scenFor(amne(n.id)), p = n.plan[n.i], nasta = () => { n.i++; g.antal++; spara(); if (S.val.auto && p.f && p.f % 2 === 0 && n.plan[n.i]) { g.tur = n.i % 4 > 1 ? 1 - n.a : n.a; return andrum(nyttSteg, true); } nyttSteg(); }; // andrum efter vartannat steg
   if (!l) { g.nytt = null; return tur(); }
   if (!p) { // avslutet
     const slut = () => { g.niva = 6; g.slut = { steg: [{ x: l.slut, mf: l.mf, a: n.a, t: 300, dold: 1, rubrik: l.namn, not: l.not, lock: l, tips: tipsFor(l) }], i: 0 }; spara(); final(); };
@@ -262,28 +278,53 @@ const goren = (niva, a = S.g.tur) => { for (let n = niva; n > 0; n--) { const k 
 const plagg = (x, a) => { efter(x, a, har()); spara(); };
 // Hett börjar på steg 2, Kokande på steg 3 och Utan broms på det hetaste steget.
 const golv = l => l.stegvis ? 0 : Math.round((l.kort.length - 1) * [0, 0, 0, 0, l.h < 4 ? .3 : 0, .6, .85][S.g.niva]); // andel av ämnets längd
+// Slumpar en scen om ämnet har scener (t.ex. Roller), och låter er byta till en annan när som helst.
+function scenFor(l) {
+  if (!l?.scener?.length) return l;
+  if (!S.g) return l;
+  S.g.scen ??= {};
+  if (S.g.scen[l.id] === undefined || !l.scener[S.g.scen[l.id]]) {
+    const s = dra(l.scener, x => 'sc' + l.id + x.namn);
+    S.g.scen[l.id] = l.scener.indexOf(s);
+    spara();
+  }
+  const s = l.scener[S.g.scen[l.id]];
+  return { ...l, namn: s.namn, slut: s.slut, kort: s.kort, roller: s.roller, basNamn: l.namn, scen: true };
+}
+function bytScen(l) {
+  const bas = amne(l.id);
+  if (!bas?.scener?.length) return l;
+  S.g.scen ??= {};
+  const nu = S.g.scen[bas.id];
+  const valbara = bas.scener.filter((_, i) => i !== nu);
+  const ny = dra(valbara, x => 'sc' + bas.id + x.namn) || bas.scener[0];
+  S.g.scen[bas.id] = bas.scener.indexOf(ny);
+  S.g.fas[bas.id] = 0;
+  spara();
+  return scenFor(bas);
+}
 function stegFor(l, a = S.g.tur) {
-  const g = S.g;
-  let f = Math.max(g.fas[l.id] || 0, golv(l));
-  while (l.kort[f] && l.kort[f].max < g.niva) f++;
-  if (l.kort[f] && l.kort[f].min > g.niva) return f;
-  while (l.kort[f] && !ok(l.kort[f].x, a)) f++;
+  const g = S.g, s = scenFor(l);
+  let f = Math.max(g.fas[s.id] || 0, golv(s));
+  while (s.kort[f] && s.kort[f].max < g.niva) f++;
+  if (s.kort[f] && s.kort[f].min > g.niva) return f;
+  while (s.kort[f] && !ok(s.kort[f].x, a)) f++;
   return f;
 }
 const kan = (l, extra = 0, a = S.g.tur) => {
-  const g = S.g, f = stegFor(l, a), k = l.kort[f];
+  const g = S.g, s = scenFor(l), f = stegFor(s, a), k = s.kort[f];
   if (!k || k.min > g.niva + extra || k.max < g.niva) return false;
-  return kinkOk(l) && g.mott[l.id] !== 'sen' && ((f > 0 && f <= golv(l)) || Math.min(6, l.h + f) <= Math.min(6, g.niva + extra)) && !(l.stegvis && g.niva > 5 && !g.fas[l.id]);
+  return kinkOk(s) && g.mott[s.id] !== 'sen' && ((f > 0 && f <= golv(s)) || Math.min(6, s.h + f) <= Math.min(6, g.niva + extra)) && !(s.stegvis && g.niva > 5 && !g.fas[s.id]);
 };
 // Allt ni gillat delar på var tredje kort, aldrig samma ämne två gånger i rad. Resten lottas fritt, så att nya saker får plats.
 const gilla = id => { const g = S.g; g.trad = id; g.gillar = [...new Set([...(g.gillar || []), id])]; };
 function lockKort(extra = 0) {
-  const g = S.g, t = Math.random() < .35 && slump((g.gillar || [g.trad]).map(amne).filter(l => l && !l.baraNytt && l.id !== g.senast && kinkOk(l) && kan(l, 1))); if (t) return { ...lockSteg(t, g.tur), rubrik: `${t.namn}, igen` };
+  const g = S.g, t = Math.random() < .35 && slump((g.gillar || [g.trad]).map(amne).filter(l => l && !l.baraNytt && l.id !== g.senast && kinkOk(l) && kan(l, 1))); if (t) { const s = scenFor(t); return { ...lockSteg(s, g.tur), rubrik: `${s.namn}, igen` }; }
   const k = dra(LOCKELSE.filter(l => !l.baraNytt && kan(l, extra) && kinkOk(l) && l.id !== g.senast).flatMap(l => l.tung ? [l, l, l] : [l]), l => 'l' + l.id + stegFor(l)); return k && lockSteg(k, g.tur);
 }
 const kinkOk = l => amneOk(l.id, S.kinks);
-function lockSteg(l, a) { const f = stegFor(l, a); return { ...l.kort[f], a, lock: l, rubrik: l.namn, not: l.not }; }
-function tagit(k) { const g = S.g; plagg(k.x, k.a); g.nyss = k.paus ? null : { vem: g.niva > 2 ? utforare(k) : null, id: k.lock?.id }; if (!k.lock) return; const id = k.lock.id, f = k.lock.kort.findIndex(x => x.x === k.x); g.mott[id] = 'ja'; g.senast = id; if (f >= 0) g.fas[id] = Math.max(g.fas[id] || 0, f + 1); S.minne[id] = k.lock.namn; }
+function lockSteg(l, a) { const s = scenFor(l), f = stegFor(s, a); return { ...s.kort[f], a, lock: s, rubrik: s.namn, not: s.not }; }
+function tagit(k) { const g = S.g; plagg(k.x, k.a); g.nyss = k.paus ? null : { vem: g.niva > 2 ? utforare(k) : null, id: k.lock?.id }; if (!k.lock) return; const id = k.lock.id, s = scenFor(amne(id)), f = s.kort.findIndex(x => x.x === k.x); g.mott[id] = 'ja'; g.senast = id; if (f >= 0) g.fas[id] = Math.max(g.fas[id] || 0, f + 1); S.minne[id] = k.lock.basNamn || k.lock.namn; }
 function villMer(k) { const g = S.g; g.mer ??= {}; g.mer[k.lock.id] = (g.mer[k.lock.id] || 0) + 1; gilla(k.lock.id); }
 function eget(typ) { const k = dra(S.egna.filter(e => e.typ === typ && e.niva <= S.g.niva && e.niva >= S.g.niva - 1), e => e.id); return k && { x: k.x, a: S.g.tur, t: k.t || 0, rubrik: 'Ert eget kort' }; }
 function tur() {
@@ -414,15 +455,16 @@ function kort(k, o = {}) {
     S.favoriter = S.favoriter || {};
     const id = k.lock.id;
     const b = lank(S.favoriter[id] ? 'Sparad som favorit' : 'Spara favorit', () => {
-      if (S.favoriter[id]) delete S.favoriter[id]; else { S.favoriter[id] = true; S.minne[id] = k.lock.namn; }
+      if (S.favoriter[id]) delete S.favoriter[id]; else { S.favoriter[id] = true; S.minne[id] = k.lock.basNamn || k.lock.namn; }
       b.textContent = S.favoriter[id] ? 'Sparad som favorit' : 'Spara favorit';
       spara();
     });
     return b;
   };
+  const bytScenKnapp = () => k.lock?.scen ? lank('Byt scenario', () => { const s = bytScen(k.lock); if (g.nytt?.id === s.id) { const forspel = g.nytt.plan.filter(x => x.niva); g.nytt.plan = [...forspel, ...s.kort.map((_, f) => ({ f }))]; g.nytt.i = forspel.length; spara(); return nyttSteg(); } kort(lockSteg(s, k.a), { ...o, oppet: true }); }) : null;
   const fram = () => {
     ruta.classList.remove('dolt'); if (st.val.rost) st.las(text);
-    under.replaceChildren(...(k.t ? [knapp(slump(['Börja', 'Nu', 'Gör det']), () => timer(k, text, klar)), h('div.rad', {}, tomknapp('Nej', passa), tomknapp('Redan gjort', klar))] : [knapp('Klart', klar), tomknapp('Nej', passa)]), ...(st.rost() ? [lank('Läs upp', () => st.las(text))] : []), ...(k.lock ? [favKnapp()] : []));
+    under.replaceChildren(...(k.t ? [knapp(slump(['Börja', 'Nu', 'Gör det']), () => timer(k, text, klar)), h('div.rad', {}, tomknapp('Nej', passa), tomknapp('Redan gjort', klar))] : [knapp('Klart', klar), tomknapp('Nej', passa)]), ...(st.rost() ? [lank('Läs upp', () => st.las(text))] : []), ...(k.lock ? [favKnapp(), bytScenKnapp()].filter(Boolean) : []));
   };
   visa(ruta, under);
   if (o.oppet) return fram();
@@ -472,7 +514,8 @@ function rull(k, o = {}) {
   const rakna = NEDRAKNING.includes(k.lock?.id), tips = k.tips || rakna ? h('span.tips', { 'aria-live': 'polite' }) : null, full = kvar; let nrTips = 0;
   const yta = h('button.yta' + (k.het ? '.het' : '') + (text.length > 125 ? '.lang' : ''), { onclick: mer }, hj, k.rubrik && h('span.svag', {}, k.rubrik), h('span.text', {}, text), k.not && h('span.svag.liten', {}, fmt(k.not, k.a)), tips, rad, svar);
   const vand = !ok(k.x, 1 - k.a) ? null : k.lock || (/@a/.test(k.x) && /@b/.test(k.x)) ? tomknapp('Tvärtom', () => rull({ ...k, a: 1 - k.a }, o)) : null;
-  visa(k.dold ? null : h('div.prickar', { 'aria-hidden': 'true' }, h('i', {}, matare)), yta, g.forbud.length ? h('p.svag.liten', {}, g.forbud.map(f => fmt(f.x, f.a)).join('. ') + '.') : null, h('div.rad', {}, tomknapp('Nej', nej), vand, tomknapp('Vidare', slut)));
+  const bytSc = k.lock?.scen ? tomknapp('Byt scenario', () => { const s = bytScen(k.lock); if (g.nytt?.id === s.id) { const forspel = g.nytt.plan.filter(x => x.niva); g.nytt.plan = [...forspel, ...s.kort.map((_, f) => ({ f }))]; g.nytt.i = forspel.length; spara(); return nyttSteg(); } rull(lockSteg(s, k.a), o); }) : null;
+  visa(k.dold ? null : h('div.prickar', { 'aria-hidden': 'true' }, h('i', {}, matare)), yta, g.forbud.length ? h('p.svag.liten', {}, g.forbud.map(f => fmt(f.x, f.a)).join('. ') + '.') : null, h('div.rad', {}, tomknapp('Nej', nej), vand, bytSc, tomknapp('Vidare', slut)));
   st.vibrera([40, 60, 40]); if (st.val.rost) st.las(text); spara();
   const id = setInterval(() => { const nu = performance.now(); if (pausad) { sist = nu; return; } kvar -= nu - sist; sist = nu; matare.style.transform = `scaleX(${1 - Math.max(0, kvar) / (hel + mer0)})`; if (rad) rad.textContent = kvar < SNART ? 'Snart.' : HEMLIG;
     if (nu > slag) { slag = nu + 1150 - g.niva * 60; st.slag(); hj.animate([{ transform: 'scale(1)', opacity: .5 }, { transform: 'scale(1.16)', opacity: .95 }, { transform: 'scale(1)', opacity: .5 }], { duration: 520, easing: 'ease-out' }); }
