@@ -25,7 +25,9 @@ function h(tag, p, ...barn) {
 const knapp = (t, f, k = '') => h('button.knapp' + k, { onclick: f }, t), tomknapp = (t, f) => knapp(t, f, '.tom'), lank = (t, f) => h('button.lank', { onclick: f }, t);
 const fyll = () => h('div.fyll'), slump = a => a[Math.random() * a.length | 0], blanda = a => a.map(x => [Math.random(), x]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 let stopp = null; // städar en pågående timer
-function visa(...barn) { stopp?.(); stopp = null; st.tyst(); scen.replaceChildren(h('div.in', {}, ...barn)); scen.scrollTop = 0; topp(); }
+function visa(...barn) { stopp?.(); stopp = null; st.tyst(); scen.replaceChildren(h('div.in', {}, ...barn)); scen.scrollTop = 0; topp(); rymma(); }
+// Långa korttexter krymper tills knapparna får plats på skärmen.
+function rymma() { const t = scen.querySelector('.kort .text, .yta .text, .hjarta ~ .stor'); if (!t || scen.scrollHeight <= scen.clientHeight + 1) return; const kortet = t.closest('.kort'); if (kortet) kortet.style.minHeight = '0'; let px = parseFloat(getComputedStyle(t).fontSize); while (scen.scrollHeight > scen.clientHeight + 1 && px > 20) t.style.fontSize = (px -= 1.5) + 'px'; }
 function topp() { const g = S.g; $('topp').hidden = !g; st.niva(g ? g.niva : 1); st.varme(g ? Math.min(1, g.hetta / 100) * .75 + g.niva / 24 : .1); if (g) $('niva').textContent = g.slut ? (g.slut.i < g.slut.steg.length ? 'Finalen' : 'Eftervård') : g.nytt ? nyttRubrik() : NIVA[g.niva].namn; }
 const gen = n => /[sxz]$/i.test(n) ? n : n + 's';
 const fmt = (t, a) => {
@@ -512,7 +514,7 @@ function kort(k, o = {}) {
   const bytScenKnapp = () => k.lock?.scen ? lank('Byt scenario', () => { const s = bytScen(k.lock); if (g.nytt?.id === s.id) { const forspel = g.nytt.plan.filter(x => x.niva); g.nytt.plan = [...forspel, ...s.kort.map((_, f) => ({ f }))]; g.nytt.i = forspel.length; spara(); return nyttSteg(); } kort(lockSteg(s, k.a), { ...o, oppet: true }); }) : null;
   const fram = () => {
     ruta.classList.remove('dolt'); if (st.val.rost) st.las(text);
-    under.replaceChildren(...(k.t ? [knapp(slump(['Börja', 'Nu', 'Gör det']), () => timer(k, text, klar)), h('div.rad', {}, tomknapp('Nej', passa), tomknapp('Redan gjort', klar))] : [knapp('Klart', klar), tomknapp('Nej', passa)]), ...(st.rost() ? [lank('Läs upp', () => st.las(text))] : []), ...(k.lock ? [sparbar(k, o) ? sparKnapp(k) : utKnapp(), favKnapp(), bytScenKnapp()].filter(Boolean) : []));
+    under.replaceChildren(...(k.t ? [knapp(slump(['Börja', 'Nu', 'Gör det']), () => timer(k, text, klar)), h('div.rad', {}, tomknapp('Nej', passa), tomknapp('Redan gjort', klar))] : [knapp('Klart', klar), tomknapp('Nej', passa)]), ...(st.rost() ? [lank('Läs upp', () => st.las(text))] : []), ...(k.lock ? [sparbar(k, o) ? sparKnapp(k) : utKnapp(), favKnapp(), bytScenKnapp()].filter(Boolean) : [])); rymma();
   };
   visa(ruta, under);
   if (o.oppet) return fram();
@@ -563,7 +565,7 @@ function rull(k, o = {}) {
   const yta = h('button.yta' + (k.het ? '.het' : '') + (text.length > 108 ? '.lang' : ''), { onclick: mer }, hj, k.rubrik && h('span.svag', {}, k.rubrik), h('span.text', {}, text), k.not && h('span.svag.liten', {}, fmt(k.not, k.a)), tips, rad, svar);
   const vand = k.lock?.scen || !ok(k.x, 1 - k.a) || textAv(k, k.a) === textAv(k, 1 - k.a) ? null : k.lock || (/@a/.test(k.x) && /@b/.test(k.x)) ? tomknapp('Tvärtom', () => rull({ ...k, a: 1 - k.a }, o)) : null;
   const bytSc = k.lock?.scen ? tomknapp('Byt scenario', () => { const s = bytScen(k.lock); if (g.nytt?.id === s.id) { const forspel = g.nytt.plan.filter(x => x.niva); g.nytt.plan = [...forspel, ...s.kort.map((_, f) => ({ f }))]; g.nytt.i = forspel.length; spara(); return nyttSteg(); } rull(lockSteg(s, k.a), o); }) : null;
-  visa(k.dold ? null : h('div.prickar', { 'aria-hidden': 'true' }, h('i', {}, matare)), yta, g.forbud.length ? h('p.svag.liten', {}, g.forbud.map(f => fmt(f.x, f.a)).join('. ') + '.') : null, h('div.rad', {}, tomknapp('Nej', nej), vand, bytSc, tomknapp('Vidare', slut)), sparbar(k, o) ? sparKnapp(k, innerHeight < 700 && (text.length > 90 || k.not) ? lank : tomknapp) : k.lock ? utKnapp() : null);
+  visa(k.dold ? null : h('div.prickar', { 'aria-hidden': 'true' }, h('i', {}, matare)), yta, g.forbud.length ? h('p.svag.liten', {}, g.forbud.map(f => fmt(f.x, f.a)).join('. ') + '.') : null, h('div.fot', {}, h('div.rad', {}, tomknapp('Nej', nej), vand, bytSc, tomknapp('Vidare', slut)), sparbar(k, o) ? sparKnapp(k, innerHeight < 700 && (text.length > 90 || k.not) ? lank : tomknapp) : k.lock ? utKnapp() : null));
   st.vibrera([40, 60, 40]); if (st.val.rost) st.las(text); spara();
   const id = setInterval(() => { const nu = performance.now(); if (pausad) { sist = nu; return; } kvar -= nu - sist; sist = nu; matare.style.transform = `scaleX(${1 - Math.max(0, kvar) / (hel + mer0)})`; if (rad) rad.textContent = kvar < SNART ? 'Snart.' : HEMLIG;
     if (nu > slag) { slag = nu + 1150 - g.niva * 60; st.slag(); hj.animate([{ transform: 'scale(1)', opacity: .5 }, { transform: 'scale(1.16)', opacity: .95 }, { transform: 'scale(1)', opacity: .5 }], { duration: 520, easing: 'ease-out' }); }
